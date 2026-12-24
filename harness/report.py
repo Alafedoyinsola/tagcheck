@@ -1,0 +1,188 @@
+"""Turn results.json into one static HTML report with audio players."""
+import html
+import json
+import sys
+from pathlib import Path
+
+E = html.escape
+
+
+def _ok(rec):
+    return rec and "error" not in rec
+
+
+def leaked(rec):
+    p = (rec.get("prism") or {}).get("tag_read_aloud_p")
+    return bool(rec.get("leaked_tags_wordmatch")) or (p is not None and p > 0.5)
+
+
+def pct(a, b):
+    return f"{round(100 * a / b)}%" if b else "n/a"
+
+
+def verdicts(res):
+    R = res["results"]
+    takes = lambda grp: [t for r in R.values() if r["case"]["group"] in grp for t in r["takes"] if _ok(t)]
+    v = {}
+
+    tagged = [t for r in R.values() if r["case"]["group"] in ("emotion", "sound", "fade", "fade_split")
+              or r["case"]["id"].startswith("lang_") and r["case"].get("emotion") for t in r["takes"] if _ok(t)]
+    n_leak = sum(leaked(t) for t in tagged)
+    v["tags_silent"] = ("Holds" if n_leak == 0 else "Mixed" if n_leak / max(len(tagged), 1) < 0.1 else "Fails",
+                        f"A tag word was heard in {n_leak} of {len(tagged)} tagged clips.")
+
+    emo = [t for t in takes(("emotion",)) if t.get("emotion_check")]
+    met = sum(t["emotion_check"]["met"] for t in emo)
+    v["emotion_works"] = ("Holds" if met / max(len(emo), 1) >= 0.8 else "Mixed" if met / max(len(emo), 1) >= 0.5 else "Fails",
+                          f"{met} of {len(emo)} emotion takes moved the delivery the expected way vs the untagged twin ({pct(met, len(emo))}).")
+
+    per_tag = {}
+    for r in R.values():
+        if r["case"]["group"] == "emotion":
+            for t in r["takes"]:
+                if _ok(t) and t.get("emotion_check"):
+                    a = per_tag.setdefault(r["case"]["emotion"], [0, 0])
+                    a[0] += t["emotion_check"]["met"]
+                    a[1] += 1
+    ranked = sorted(per_tag.items(), key=lambda kv: -kv[1][0] / max(kv[1][1], 1))
+    top3 = {k for k, _ in ranked[:3]}
+    v["reliable"] = ("Holds" if top3 == {"happy", "angry", "shout"} else "Mixed" if top3 & {"happy", "angry", "shout"} else "Fails",
+                     "Most reliable in our takes: " + ", ".join(f"{k} {a}/{n}" for k, (a, n) in ranked) if ranked else "No takes.")
+
+    snd = [t for t in takes(("sound",)) if t.get("sound_check")]
+    heard = sum(t["sound_check"]["heard_something"] for t in snd)
+    v["sound_placed"] = ("Holds" if heard / max(len(snd), 1) >= 0.8 else "Mixed" if heard / max(len(snd), 1) >= 0.5 else "Fails",
+                         f"An extra audible gap appeared at the tag position in {heard} of {len(snd)} sound-tag takes.")
+
+    bad = takes(("bad_tag",))
+    spoken = sum(leaked(t) or bool(t.get("tts", {}).get("warnings")) for t in bad)
+    v["bad_tag_spoken"] = ("Holds" if spoken == len(bad) and bad else "Mixed" if spoken else "Fails",
+                           f"{spoken} of {len(bad)} unsupported tags were read aloud or flagged in warnings.")
+
+    fades = []
+    for r in R.values():
+        if r["case"]["group"] == "fade":
+            for t in r["takes"]:
+                fc = [x for x in (t.get("fade_check") or []) if x and x.get("voiced_ratio") is not None]
+                if len(fc) >= 2:
+                    fades.append(fc[-1]["voiced_ratio"] - fc[0]["voiced_ratio"])
+    if fades:
+        rising = sum(d > 0.1 for d in fades)
+        v["fade"] = ("Holds" if rising == len(fades) else "Mixed" if rising else "Fails",
+                     f"In one long whisper request, the last sentence was clearly more voiced (less whispered) than the first in {rising} of {len(fades)} languages.")
+    else:
+        v["fade"] = ("Not tested", "No usable timing data.")
+
+    nums = {r["case"]["id"]: r["takes"][0] for r in R.values() if r["case"]["group"] == "numbers"}
+    parts = []
+    for lang in ("en", "hi"):
+        w, s = nums.get(f"num_{lang}_date_words"), nums.get(f"num_{lang}_date_slash")
+        if _ok(w) and _ok(s):
+            parts.append(f"{lang}: words CER {w['cer']} vs slash CER {s['cer']}")
+    v["numbers"] = ("See detail", "; ".join(parts) or "No data.")
+
+    langs = [r for r in R.values() if r["case"]["group"] == "language"]
+    fails = [r["case"]["id"] for r in langs if not _ok(r["takes"][0])]
+    v["languages"] = ("Holds" if not fails else "Mixed",
+                      f"{len(langs) - len(fails)} of {len(langs)} language clips generated." + (f" Failed: {', '.join(fails)}" if fails else ""))
+    return v
+
+
+BADGE = {"Holds": "#1f7a4d", "Mixed": "#a86b00", "Fails": "#b3261e"}
+
+
+def player(rec):
+    f = rec.get("wav_file")
+    return f'<audio controls preload="none" src="{E(f)}"></audio>' if f else ""
+
+
+def row(case, rec, extra=""):
+    if not _ok(rec):
+        return f"<tr><td>{E(case['id'])}</td><td colspan=6 class=err>{E(rec.get('error', 'missing'))}</td></tr>"
+    pr = rec.get("prism") or {}
+    flag = " class=flag" if leaked(rec) or (pr.get("severity") or 0) >= 3 else ""
+    return (f"<tr{flag}><td>{E(case['id'])}<br><small>take {rec['take']}</small></td>"
+            f"<td><div class=txt>{E(case['text'])}</div><div class=heard>heard: {E(rec['stt']['transcript'])}</div></td>"
+            f"<td>{rec['cer']}</td><td>{E(pr.get('severity_label', '-'))}<br><small>same meaning p={pr.get('same_meaning_p', '-')}</small></td>"
+            f"<td>{'yes' if leaked(rec) else 'no'}</td><td>{extra}</td><td>{player(rec)}</td></tr>")
+
+
+def table(title, intro, items):
+    head = "<tr><th>Case</th><th>Sent / heard</th><th>CER</th><th>Prism</th><th>Tag heard?</th><th>Check</th><th>Audio</th></tr>"
+    return f"<section><h2>{E(title)}</h2><p>{intro}</p><table>{head}{''.join(items)}</table></section>"
+
+
+def write(res, run_dir):
+    R = res["results"]
+    v = verdicts(res)
+    cards = "".join(
+        f"<tr><td>{E(res['claims'][k])}</td><td><span class=badge style='background:{BADGE.get(s, '#555')}'>{E(s)}</span></td><td>{E(d)}</td></tr>"
+        for k, (s, d) in v.items())
+
+    def rows(group, fmt=lambda c, t: ""):
+        out = []
+        for r in R.values():
+            if r["case"]["group"] == group:
+                for t in r["takes"]:
+                    out.append(row(r["case"], t, fmt(r["case"], t) if _ok(t) else ""))
+        return out
+
+    def emo_fmt(c, t):
+        ec = t.get("emotion_check")
+        if not ec:
+            return ""
+        d = ec["deltas"]
+        return (f"<b>{'met' if ec['met'] else 'not met'}</b><br><small>{E(ec['expected'])}<br>"
+                f"loud {d['loudness_db']:+} dB, pitch {d['pitch_pct']:+}%, pace {d['speech_time_pct']:+}%, voiced {d['voiced_ratio']:+}</small>")
+
+    def snd_fmt(c, t):
+        s = t.get("sound_check") or {}
+        return (f"<b>{'heard' if s.get('heard_something') else 'not found'}</b><br><small>gap {s.get('gap_s')} s vs "
+                f"{s.get('baseline_gap_s')} s untagged, {s.get('gap_loudness_db')} dB</small>")
+
+    def fade_fmt(c, t):
+        fc = t.get("fade_check") or []
+        return "<small>" + "<br>".join(
+            f"s{i + 1}: voiced {x['voiced_ratio']}, {x['loudness_db']} dB" if x else f"s{i + 1}: n/a"
+            for i, x in enumerate(fc)) + "</small>"
+
+    def split_fmt(c, t):
+        return f"<small>voiced {t['audio']['voiced_ratio']}, {t['audio']['loudness_db']} dB</small>"
+
+    def warn_fmt(c, t):
+        w = t.get("tts", {}).get("warnings")
+        return f"<small>warnings: {E(json.dumps(w, ensure_ascii=False))}</small>" if w else "<small>no warnings</small>"
+
+    banner = ("<div class=dry>DRY RUN: synthetic tones and fake transcripts, not real model output. "
+              "For testing the pipeline only.</div>") if res["dry_run"] else ""
+    n_clips = sum(len(r["takes"]) for r in R.values())
+    chars = sum(t.get("tts", {}).get("chars", 0) for r in R.values() for t in r["takes"])
+    doc = f"""<!DOCTYPE html><html lang=en><head><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1">
+<title>TagCheck report</title><style>
+body{{font:15px/1.5 system-ui,sans-serif;max-width:1180px;margin:2rem auto;padding:0 1rem;color:#1d1d1f}}
+h1{{margin-bottom:.2rem}} .sub{{color:#555;margin-top:0}} table{{border-collapse:collapse;width:100%;margin:.5rem 0 2rem}}
+td,th{{border-bottom:1px solid #e3e3e3;padding:.45rem;vertical-align:top;text-align:left}} th{{background:#f6f6f6}}
+.badge{{color:#fff;border-radius:4px;padding:.1rem .5rem;font-weight:600;white-space:nowrap}}
+.txt{{font-weight:500}} .heard{{color:#555}} .flag{{background:#fff4f2}} .err{{color:#b3261e}}
+.dry{{background:#b3261e;color:#fff;padding:.7rem 1rem;border-radius:6px;font-weight:600}} audio{{width:210px}}
+small{{color:#666}}</style></head><body>{banner}
+<h1>TagCheck</h1><p class=sub>Round-trip test of Sarvam's latest TTS model against its own docs: text &rarr; speech &rarr; Saaras ({E(res['stt_model'])}) &rarr; Sarvam Prism.
+{n_clips} clips, {chars} characters sent.</p>
+<h2>Do the docs' claims hold?</h2><table><tr><th>Claim from the docs</th><th>Verdict</th><th>What we measured</th></tr>{cards}</table>
+<p><small>CER = character error rate between the words we sent (tags removed) and what Saaras heard. "Tag heard" = a tag word found in the transcript, by word match or Sarvam Prism (p &gt; 0.5).
+Emotion and sound checks compare each clip with an untagged twin using simple loudness, pitch and timing measures: they are heuristics, not an emotion classifier. Listen to the clips.</small></p>
+{table("Emotion tags", "Each emotion line, tagged, compared with the same words untagged.", rows("emotion", emo_fmt))}
+{table("Sound tags", "Is there a new, audible gap where the sound tag sits?", rows("sound", snd_fmt))}
+{table("Unsupported tags", "The docs say these are read as words.", rows("bad_tag", warn_fmt))}
+{table("Whisper fade: one request", "Four sentences, one whisper tag. Does the whisper fade (voiced share rising)?", rows("fade", fade_fmt))}
+{table("Whisper fade: one request per sentence", "The docs' fix: tag every sentence in its own request.", rows("fade_split", split_fmt))}
+{table("Dates and numbers", "'3 November' vs '3/11'.", rows("numbers"))}
+{table("Languages", "Text from Sarvam Translate, spoken neutral and happy.", rows("language", emo_fmt))}
+{table("Untagged twins", "Baselines used for the comparisons above.", rows("baseline"))}
+</body></html>"""
+    (Path(run_dir) / "report.html").write_text(doc, encoding="utf-8")
+
+
+if __name__ == "__main__":
+    d = Path(sys.argv[1])
+    write(json.loads((d / "results.json").read_text(encoding="utf-8")), d)
