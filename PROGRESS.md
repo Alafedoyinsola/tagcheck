@@ -10,3 +10,4 @@
   - Holds: tags not spoken (0 of 93 clips), sound tags placed (24 of 24), whisper fades in a long request (2 of 2 languages), "3/11" heard as "three by eleven" so write dates in words, all 22 language clips near word-perfect.
   - Mixed: emotion tags moved delivery the expected way in 31 of 48 takes; whisper changed clearly in only 1 of 6 with the voices we used; 4 of 5 unsupported tags were read aloud or flagged (`<excited>` silently became happy, with a warning).
 - Fixed our own scoring bugs found in the first run: Hindi vowel signs split words; emotions now judged on the opening words; reliability ranking marked inconclusive.
+- Published the day 1 report with all 148 clips (MP3) on GitHub Pages: https://alafedoyinsola.github.io/tagcheck/

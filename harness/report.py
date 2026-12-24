@@ -114,7 +114,7 @@ def table(title, intro, items):
     return f"<section><h2>{E(title)}</h2><p>{intro}</p><table>{head}{''.join(items)}</table></section>"
 
 
-def write(res, run_dir):
+def write(res, run_dir, out_name="report.html", note=""):
     R = res["results"]
     v = verdicts(res)
     cards = "".join(
@@ -167,7 +167,7 @@ td,th{{border-bottom:1px solid #e3e3e3;padding:.45rem;vertical-align:top;text-al
 .badge{{color:#fff;border-radius:4px;padding:.1rem .5rem;font-weight:600;white-space:nowrap}}
 .txt{{font-weight:500}} .heard{{color:#555}} .flag{{background:#fff4f2}} .err{{color:#b3261e}}
 .dry{{background:#b3261e;color:#fff;padding:.7rem 1rem;border-radius:6px;font-weight:600}} audio{{width:210px}}
-small{{color:#666}}</style></head><body>{banner}
+small{{color:#666}}</style></head><body>{banner}{note}
 <h1>TagCheck</h1><p class=sub>Round-trip test of Sarvam's latest TTS model against its own docs: text &rarr; speech &rarr; Saaras ({E(res['stt_model'])}) &rarr; Sarvam Prism.
 {n_clips} clips, {chars} characters sent.</p>
 <h2>Do the docs' claims hold?</h2><table><tr><th>Claim from the docs</th><th>Verdict</th><th>What we measured</th></tr>{cards}</table>
@@ -182,7 +182,7 @@ Emotion and sound checks compare each clip with an untagged twin using simple lo
 {table("Languages", "Text from Sarvam Translate, spoken neutral and happy.", rows("language", emo_fmt))}
 {table("Untagged twins", "Baselines used for the comparisons above.", rows("baseline"))}
 </body></html>"""
-    (Path(run_dir) / "report.html").write_text(doc, encoding="utf-8")
+    (Path(run_dir) / out_name).write_text(doc, encoding="utf-8")
 
 
 if __name__ == "__main__":

@@ -4,6 +4,8 @@
 
 Built for the Sarvam AI Year-End Hackathon, Beta Testers track.
 
+**Live report with every clip: https://alafedoyinsola.github.io/tagcheck/** (148 clips, verdict per claim, all voices AI-generated)
+
 Sarvam's latest TTS model performs a script: you add emotion tags such as `<whisper>` or `<happy>` and sound tags such as `[LAUGH]`. Its docs make specific claims, for example "tags are not spoken", "whisper fades in long requests" and "happy, angry and shout are the most reliable". TagCheck turns each claim into test cases, runs them through a round trip and writes one report with a verdict per claim, the numbers behind it, and every clip so you can listen.
 
 ## How it works
@@ -64,6 +66,7 @@ Open `runs/day1/report.html`. Clips and API answers are cached in `runs/<name>/c
 - `harness/sarvam.py`: REST client for TTS, STT, Prism and Translate
 - `harness/audio.py`, `harness/textscore.py`: measurements
 - `harness/run.py`: the round trip; `harness/report.py`: the HTML report
+- `harness/publish.py`: copies a run to `docs/` (report + MP3 clips) for GitHub Pages
 - `PROGRESS.md`: daily build log
 
 ## Licence
