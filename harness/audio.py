@@ -49,8 +49,12 @@ def pitch_track(x, sr, fmin=70, fmax=450):
     return f0, energy
 
 
-def features(wav_bytes):
+def features(wav_bytes, start=None, end=None):
     x, sr = load(wav_bytes)
+    if start is not None:
+        x = x[int(start * sr): int(end * sr)]
+        if len(x) < sr * 0.2:
+            return None
     frames, hop = _frames(x, sr)
     e = np.sqrt((frames ** 2).mean(axis=1))
     speech = e > max(e.max() * 0.05, 1e-4)

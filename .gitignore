@@ -5,3 +5,4 @@ runs/*/cache/
 .venv/
 runs/dry-run/
 runs/smoke/
+runs/

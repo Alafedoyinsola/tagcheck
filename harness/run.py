@@ -14,6 +14,7 @@ import argparse
 import hashlib
 import json
 import os
+import re
 import sys
 from pathlib import Path
 
@@ -147,6 +148,25 @@ def emotion_check(emo, f, b):
     return {"expected": why, "met": bool(ok), "deltas": deltas}
 
 
+SENT_RE = re.compile(r"(?<=[.!?\u0964])\s+")
+
+
+def first_sentence_features(case, rec, wav):
+    words = rec.get("stt", {}).get("words") or []
+    # The opening sentence(s), at least 4 words, so a short "Shh." is not judged alone.
+    n = 0
+    for sent in SENT_RE.split(T.strip_tags(case["spoken"]).strip()):
+        n += len(T.normalize(sent))
+        if n >= 4:
+            break
+    if not wav or n == 0 or len(words) < n:
+        return None
+    a, b = words[0].get("start"), words[n - 1].get("end")
+    if a is None or b is None:
+        return None
+    return audio.features(wav, a, b)
+
+
 def gap_after(words, n):
     if n <= 0 or n >= len(words):
         return None
@@ -224,6 +244,17 @@ def main():
             print(f"[{i}/{len(all_cases)}] {case['id']} take {t}: {status}", flush=True)
         results[case["id"]] = {"case": case, "takes": recs}
 
+    # Rescore from cached transcripts and audio, so fixes to scoring cost no credits.
+    for cid, r in results.items():
+        case = r["case"]
+        for t, rec in enumerate(r["takes"]):
+            if "error" in rec:
+                continue
+            ref, heard = T.strip_tags(case["spoken"]), rec["stt"]["transcript"]
+            rec["cer"], rec["wer"] = T.cer(ref, heard), T.wer(ref, heard)
+            rec["leaked_tags_wordmatch"] = T.leaked_tags(case["text"], case["spoken"], heard)
+            rec["first_sentence_audio"] = first_sentence_features(case, rec, wavs.get((cid, t)))
+
     for cid, r in results.items():
         case = r["case"]
         base = results.get(case.get("baseline", ""), {}).get("takes", [{}])[0]
@@ -231,7 +262,10 @@ def main():
             if "error" in rec:
                 continue
             if case.get("emotion") and case["group"] != "fade_split":
-                rec["emotion_check"] = emotion_check(case["emotion"], rec.get("audio"), base.get("audio"))
+                # Docs: an emotion is strongest in its own sentence, so judge the first sentence.
+                rec["emotion_check"] = emotion_check(case["emotion"], rec.get("first_sentence_audio"),
+                                                     base.get("first_sentence_audio"))
+                rec["emotion_check_whole_clip"] = emotion_check(case["emotion"], rec.get("audio"), base.get("audio"))
             if case["group"] == "sound":
                 rec["sound_check"] = sound_check(case, rec, wavs.get((cid, t)), base)
             if case["group"] == "fade":

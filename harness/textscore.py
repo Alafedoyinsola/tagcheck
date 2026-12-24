@@ -26,7 +26,10 @@ def strip_tags(text):
 
 def normalize(text):
     text = unicodedata.normalize("NFC", text).lower()
-    text = re.sub(r"[^\w\s]", " ", text)  # \w keeps Indic letters and marks
+    text = text.replace("'", "").replace("\u2019", "")  # it's -> its
+    # Drop punctuation and symbols only. Python's \w would also drop Indic
+    # vowel signs (category M), which split Hindi words in two.
+    text = "".join(" " if unicodedata.category(ch)[0] in "PS" else ch for ch in text)
     return text.split()
 
 

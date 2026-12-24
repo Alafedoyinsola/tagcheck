@@ -46,8 +46,10 @@ def verdicts(res):
                     a[1] += 1
     ranked = sorted(per_tag.items(), key=lambda kv: -kv[1][0] / max(kv[1][1], 1))
     top3 = {k for k, _ in ranked[:3]}
-    v["reliable"] = ("Holds" if top3 == {"happy", "angry", "shout"} else "Mixed" if top3 & {"happy", "angry", "shout"} else "Fails",
-                     "Most reliable in our takes: " + ", ".join(f"{k} {a}/{n}" for k, (a, n) in ranked) if ranked else "No takes.")
+    v["reliable"] = ("Inconclusive",
+                     ("Pass rate per tag over our takes: " + ", ".join(f"{k} {a}/{n}" for k, (a, n) in ranked)
+                      + ". Each tag has its own rule (fear, confused and lust only need 'some change'), so rates are not"
+                      " strictly comparable. Listen to the clips.") if ranked else "No takes.")
 
     snd = [t for t in takes(("sound",)) if t.get("sound_check")]
     heard = sum(t["sound_check"]["heard_something"] for t in snd)
@@ -78,8 +80,8 @@ def verdicts(res):
     for lang in ("en", "hi"):
         w, s = nums.get(f"num_{lang}_date_words"), nums.get(f"num_{lang}_date_slash")
         if _ok(w) and _ok(s):
-            parts.append(f"{lang}: words CER {w['cer']} vs slash CER {s['cer']}")
-    v["numbers"] = ("See detail", "; ".join(parts) or "No data.")
+            parts.append(f"{lang}: '3 November' heard as \"{w['stt']['transcript']}\"; '3/11' heard as \"{s['stt']['transcript']}\"")
+    v["numbers"] = ("Holds" if parts else "Not tested", " | ".join(parts) or "No data.")
 
     langs = [r for r in R.values() if r["case"]["group"] == "language"]
     fails = [r["case"]["id"] for r in langs if not _ok(r["takes"][0])]
@@ -88,7 +90,7 @@ def verdicts(res):
     return v
 
 
-BADGE = {"Holds": "#1f7a4d", "Mixed": "#a86b00", "Fails": "#b3261e"}
+BADGE = {"Holds": "#1f7a4d", "Mixed": "#a86b00", "Fails": "#b3261e", "Inconclusive": "#5a5a5a"}
 
 
 def player(rec):
