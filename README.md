@@ -4,7 +4,7 @@
 
 Built for the Sarvam AI Year-End Hackathon, Beta Testers track.
 
-**Live report with every clip: https://alafedoyinsola.github.io/tagcheck/** (148 clips, verdict per claim, all voices AI-generated)
+**Live report with every clip: https://alafedoyinsola.github.io/tagcheck/** (204 clips, verdict per claim, all voices AI-generated)
 
 Sarvam's latest TTS model performs a script: you add emotion tags such as `<whisper>` or `<happy>` and sound tags such as `[LAUGH]`. Its docs make specific claims, for example "tags are not spoken", "whisper fades in long requests" and "happy, angry and shout are the most reliable". TagCheck turns each claim into test cases, runs them through a round trip and writes one report with a verdict per claim, the numbers behind it, and every clip so you can listen.
 
@@ -38,6 +38,7 @@ text with tags ──► Sarvam TTS (Bulbul) ──► audio
 | A sound tag is heard where it is placed | Word timestamps: is there a new, audible gap at the tag? |
 | Unsupported tags are read as words | `[YAWN]`, `[/LAUGH]`, SSML, `(whispering)`, `<excited>` |
 | Whisper fades after its sentence | One long whisper request vs one request per sentence |
+| The soft, whisper-like voices whisper best | Each of the 7 voices, one sentence with and without `<whisper>`, English and Hindi, 3 takes, ranked |
 | Write "3 November", not "3/11" | Both forms, English and Hindi |
 | Works in 11 languages | A neutral and a happy line in each |
 
