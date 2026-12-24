@@ -234,7 +234,7 @@ def main():
 
     results, wavs = {}, {}
     for i, case in enumerate(all_cases, 1):
-        takes = args.takes if case["group"] in ("emotion", "sound") else 1
+        takes = args.takes if case["group"] in ("emotion", "sound", "voice_sweep") else 1
         recs = []
         for t in range(takes):
             rec, wav = run_case(client, case, cache, args.dry_run, t)

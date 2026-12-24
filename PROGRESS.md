@@ -11,3 +11,9 @@
   - Mixed: emotion tags moved delivery the expected way in 31 of 48 takes; whisper changed clearly in only 1 of 6 with the voices we used; 4 of 5 unsupported tags were read aloud or flagged (`<excited>` silently became happy, with a warning).
 - Fixed our own scoring bugs found in the first run: Hindi vowel signs split words; emotions now judged on the opening words; reliability ranking marked inconclusive.
 - Published the day 1 report with all 148 clips (MP3) on GitHub Pages: https://alafedoyinsola.github.io/tagcheck/
+
+## Day 2: Dec 25 (IST)
+- Whisper voice sweep: the docs' 7 "soft and whisper-like" voices, one short sentence each in English and Hindi, 3 takes, vs the same voice untagged (56 clips).
+  - Whisper worked in 35 of 42 one-sentence takes, against 1 of 6 for our three-sentence lines: the earlier weak result was the fade the docs warn about, not the voices.
+  - Strength varies about 3x: voiced share fell by 0.47 for roopa_hi_narration and by 0.14 for simran_hi_latenight.
+- Report: new "Which voices actually whisper?" ranking and verdict; republished at https://alafedoyinsola.github.io/tagcheck/

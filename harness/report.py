@@ -74,6 +74,8 @@ def verdicts(res):
                      f"In one long whisper request, the last sentence was clearly more voiced (less whispered) than the first in {rising} of {len(fades)} languages.")
     else:
         v["fade"] = ("Not tested", "No usable timing data.")
+    whisper_long = [t for r in R.values() if r["case"]["group"] == "emotion" and r["case"].get("emotion") == "whisper"
+                    for t in r["takes"] if _ok(t) and t.get("emotion_check")]
 
     nums = {r["case"]["id"]: r["takes"][0] for r in R.values() if r["case"]["group"] == "numbers"}
     parts = []
@@ -83,11 +85,54 @@ def verdicts(res):
             parts.append(f"{lang}: '3 November' heard as \"{w['stt']['transcript']}\"; '3/11' heard as \"{s['stt']['transcript']}\"")
     v["numbers"] = ("Holds" if parts else "Not tested", " | ".join(parts) or "No data.")
 
+    ranking = voice_ranking(res)
+    if ranking:
+        passed = [v for v in ranking if v["met"] > 0]
+        clear = [v for v in ranking if v["met"] / max(v["n"], 1) >= 0.5]
+        met = sum(a["met"] for a in ranking)
+        n = sum(a["n"] for a in ranking)
+        v["voices_whisper"] = ("Holds" if clear and len(clear) < len(ranking) else "Mixed" if passed else "Fails",
+                               f"{len(clear)} of {len(ranking)} soft voices whispered clearly in at least half their takes "
+                               f"({met} of {n} takes overall), but strength varied: voiced share fell by "
+                               f"{-ranking[0]['voiced']:.2f} for {ranking[0]['voice']} and by {-ranking[-1]['voiced']:.2f} "
+                               f"for {ranking[-1]['voice']}.")
+        v["_whisper_short"] = (met, n)
+
+    if "_whisper_short" in v and whisper_long and v["fade"][0] != "Not tested":
+        m, n = v.pop("_whisper_short")
+        ml = sum(t["emotion_check"]["met"] for t in whisper_long)
+        v["fade"] = (v["fade"][0], v["fade"][1] + f" Whisper passed in {m} of {n} one-sentence takes (voice sweep) "
+                     f"but only {ml} of {len(whisper_long)} three-sentence takes.")
+    v.pop("_whisper_short", None)
+
     langs = [r for r in R.values() if r["case"]["group"] == "language"]
     fails = [r["case"]["id"] for r in langs if not _ok(r["takes"][0])]
     v["languages"] = ("Holds" if not fails else "Mixed",
                       f"{len(langs) - len(fails)} of {len(langs)} language clips generated." + (f" Failed: {', '.join(fails)}" if fails else ""))
     return v
+
+
+def voice_ranking(res):
+    """Per voice: whisper pass rate and mean change vs its own untagged twin."""
+    acc = {}
+    for r in res["results"].values():
+        if r["case"]["group"] != "voice_sweep":
+            continue
+        for t in r["takes"]:
+            ec = t.get("emotion_check") if _ok(t) else None
+            if not ec:
+                continue
+            a = acc.setdefault(r["case"]["voice"], {"voice": r["case"]["voice"], "met": 0, "n": 0, "loud": [], "voiced": []})
+            a["met"] += ec["met"]
+            a["n"] += 1
+            a["loud"].append(ec["deltas"]["loudness_db"])
+            a["voiced"].append(ec["deltas"]["voiced_ratio"])
+    out = []
+    for a in acc.values():
+        a["loud"] = round(sum(a["loud"]) / len(a["loud"]), 2)
+        a["voiced"] = round(sum(a["voiced"]) / len(a["voiced"]), 3)
+        out.append(a)
+    return sorted(out, key=lambda a: (-a["met"] / max(a["n"], 1), a["voiced"], a["loud"]))
 
 
 BADGE = {"Holds": "#1f7a4d", "Mixed": "#a86b00", "Fails": "#b3261e", "Inconclusive": "#5a5a5a"}
@@ -155,6 +200,16 @@ def write(res, run_dir, out_name="report.html", note=""):
         w = t.get("tts", {}).get("warnings")
         return f"<small>warnings: {E(json.dumps(w, ensure_ascii=False))}</small>" if w else "<small>no warnings</small>"
 
+    rk = voice_ranking(res)
+    ranking_html = ""
+    if rk:
+        trs = "".join(f"<tr><td>{i + 1}</td><td>{E(a['voice'])}</td><td>{a['met']}/{a['n']}</td>"
+                      f"<td>{a['loud']:+} dB</td><td>{a['voiced']:+}</td></tr>" for i, a in enumerate(rk))
+        ranking_html = ("<section><h2>Which voices actually whisper?</h2><p>The docs' soft and whisper-like voices, "
+                        "each saying one sentence with and without &lt;whisper&gt; (English and Hindi, several takes). "
+                        "A take passes if it is 3 dB quieter or clearly less voiced than the same voice untagged. "
+                        "Lower voiced share = more breath, less voice.</p><table><tr><th>#</th><th>Voice</th><th>Passed</th>"
+                        f"<th>Mean loudness change</th><th>Mean voiced-share change</th></tr>{trs}</table></section>")
     banner = ("<div class=dry>DRY RUN: synthetic tones and fake transcripts, not real model output. "
               "For testing the pipeline only.</div>") if res["dry_run"] else ""
     n_clips = sum(len(r["takes"]) for r in R.values())
@@ -178,6 +233,8 @@ Emotion and sound checks compare each clip with an untagged twin using simple lo
 {table("Unsupported tags", "The docs say these are read as words.", rows("bad_tag", warn_fmt))}
 {table("Whisper fade: one request", "Four sentences, one whisper tag. Does the whisper fade (voiced share rising)?", rows("fade", fade_fmt))}
 {table("Whisper fade: one request per sentence", "The docs' fix: tag every sentence in its own request.", rows("fade_split", split_fmt))}
+{ranking_html}
+{table("Whisper voice sweep: every take", "One short sentence per request, tagged vs untagged, for each soft voice.", rows("voice_sweep", emo_fmt))}
 {table("Dates and numbers", "'3 November' vs '3/11'.", rows("numbers"))}
 {table("Languages", "Text from Sarvam Translate, spoken neutral and happy.", rows("language", emo_fmt))}
 {table("Untagged twins", "Baselines used for the comparisons above.", rows("baseline"))}

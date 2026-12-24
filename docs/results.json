@@ -10,7 +10,8 @@
   "bad_tag_spoken": "Tags outside the 12, closed sound tags and SSML are read as words.",
   "fade": "An emotion is strongest in its sentence and can fade after it, whisper most of all. Send each important sentence as its own request.",
   "numbers": "Write dates as '3 November', not '3/11'.",
-  "languages": "Works in 11 languages: hi, en, bn, ta, te, gu, kn, ml, mr, pa, od."
+  "languages": "Works in 11 languages: hi, en, bn, ta, te, gu, kn, ml, mr, pa, od.",
+  "voices_whisper": "Some voices whisper clearly and others only speak more softly. Start with the soft and whisper-like voices."
  },
  "results": {
   "emo_en_happy": {
@@ -13449,6 +13450,6782 @@
       "pitch_hz": 180.7,
       "pitch_spread_hz": 59.4,
       "voiced_ratio": 0.631
+     }
+    }
+   ]
+  },
+  "sweep_simran_hi_latenight_en": {
+   "case": {
+    "id": "sweep_simran_hi_latenight_en",
+    "group": "voice_sweep",
+    "claim": "voices_whisper",
+    "lang": "en-IN",
+    "voice": "simran_hi_latenight",
+    "text": "<whisper>Don't make a sound, the guard is right outside the door.",
+    "spoken": "Don't make a sound, the guard is right outside the door.",
+    "emotion": "whisper",
+    "baseline": "base_sweep_simran_hi_latenight_en"
+   },
+   "takes": [
+    {
+     "id": "sweep_simran_hi_latenight_en",
+     "take": 0,
+     "tts": {
+      "request_id": "20261224_47241f66-41de-45bf-a2db-326e7cb62165",
+      "warnings": [],
+      "latency_s": 20.23,
+      "chars": 65
+     },
+     "stt": {
+      "transcript": "Do not make a sound. The guard is right outside the door.",
+      "words": [
+       {
+        "end": 0.128,
+        "start": 0.026,
+        "text": "Do"
+       },
+       {
+        "end": 0.449,
+        "start": 0.129,
+        "text": "not"
+       },
+       {
+        "end": 0.689,
+        "start": 0.454,
+        "text": "make"
+       },
+       {
+        "end": 0.754,
+        "start": 0.689,
+        "text": "a"
+       },
+       {
+        "end": 1.385,
+        "start": 0.754,
+        "text": "sound."
+       },
+       {
+        "end": 1.886,
+        "start": 1.809,
+        "text": "The"
+       },
+       {
+        "end": 2.305,
+        "start": 1.886,
+        "text": "guard"
+       },
+       {
+        "end": 2.527,
+        "start": 2.305,
+        "text": "is"
+       },
+       {
+        "end": 2.866,
+        "start": 2.551,
+        "text": "right"
+       },
+       {
+        "end": 3.409,
+        "start": 2.867,
+        "text": "outside"
+       },
+       {
+        "end": 3.497,
+        "start": 3.41,
+        "text": "the"
+       },
+       {
+        "end": 3.969,
+        "start": 3.497,
+        "text": "door."
+       }
+      ],
+      "request_id": "20261224_f836c545-1e6b-4119-97fb-1560f4ade3ef",
+      "latency_s": 1.52
+     },
+     "cer": 0.023,
+     "wer": 0.182,
+     "leaked_tags_wordmatch": [],
+     "prism": {
+      "same_meaning_p": 0.9731041193008423,
+      "severity": 0,
+      "severity_label": "identical",
+      "tag_read_aloud_p": 0.02225196734070778
+     },
+     "audio": {
+      "duration_s": 4.08,
+      "speech_s": 3.053,
+      "loudness_db": -15.92,
+      "peak_db": -0.45,
+      "pitch_hz": 175.0,
+      "pitch_spread_hz": 51.9,
+      "voiced_ratio": 0.732
+     },
+     "wav_file": "audio/sweep_simran_hi_latenight_en_t0_257dd482747e.mp3",
+     "first_sentence_audio": {
+      "duration_s": 3.471,
+      "speech_s": 2.654,
+      "loudness_db": -16.01,
+      "peak_db": -0.45,
+      "pitch_hz": 177.8,
+      "pitch_spread_hz": 48.9,
+      "voiced_ratio": 0.707
+     },
+     "emotion_check": {
+      "expected": "quieter by 3 dB or less voiced",
+      "met": false,
+      "deltas": {
+       "loudness_db": -2.31,
+       "voiced_ratio": -0.06,
+       "speech_time_pct": 3.1,
+       "pitch_pct": 0.0,
+       "pitch_spread_pct": 28.3
+      }
+     },
+     "emotion_check_whole_clip": {
+      "expected": "quieter by 3 dB or less voiced",
+      "met": false,
+      "deltas": {
+       "loudness_db": -2.0,
+       "voiced_ratio": -0.054,
+       "speech_time_pct": 5.5,
+       "pitch_pct": -0.8,
+       "pitch_spread_pct": 26.3
+      }
+     }
+    },
+    {
+     "id": "sweep_simran_hi_latenight_en",
+     "take": 1,
+     "tts": {
+      "request_id": "20261224_a92dd63a-87c7-455a-ae7e-7197a9475b88",
+      "warnings": [],
+      "latency_s": 25.2,
+      "chars": 65
+     },
+     "stt": {
+      "transcript": "Do not make a sound. The guard is right outside the door.",
+      "words": [
+       {
+        "text": "Do",
+        "start": 0.032,
+        "end": 0.204
+       },
+       {
+        "text": "not",
+        "start": 0.204,
+        "end": 0.53
+       },
+       {
+        "text": "make",
+        "start": 0.553,
+        "end": 0.811
+       },
+       {
+        "text": "a",
+        "start": 0.811,
+        "end": 0.875
+       },
+       {
+        "text": "sound.",
+        "start": 0.875,
+        "end": 1.493
+       },
+       {
+        "text": "The",
+        "start": 1.97,
+        "end": 2.064
+       },
+       {
+        "text": "guard",
+        "start": 2.065,
+        "end": 2.447
+       },
+       {
+        "text": "is",
+        "start": 2.448,
+        "end": 2.63
+       },
+       {
+        "text": "right",
+        "start": 2.671,
+        "end": 2.934
+       },
+       {
+        "text": "outside",
+        "start": 2.934,
+        "end": 3.448
+       },
+       {
+        "text": "the",
+        "start": 3.45,
+        "end": 3.528
+       },
+       {
+        "text": "door.",
+        "start": 3.528,
+        "end": 3.992
+       }
+      ],
+      "request_id": "20261224_56e67c7b-1aae-4236-b9cd-dd40d7fe51c8",
+      "latency_s": 0.84
+     },
+     "cer": 0.023,
+     "wer": 0.182,
+     "leaked_tags_wordmatch": [],
+     "prism": {
+      "same_meaning_p": 0.9729262590408325,
+      "severity": 0,
+      "severity_label": "identical",
+      "tag_read_aloud_p": 0.022251633927226067
+     },
+     "audio": {
+      "duration_s": 4.16,
+      "speech_s": 2.804,
+      "loudness_db": -15.59,
+      "peak_db": -0.52,
+      "pitch_hz": 164.6,
+      "pitch_spread_hz": 43.6,
+      "voiced_ratio": 0.726
+     },
+     "wav_file": "audio/sweep_simran_hi_latenight_en_t1_bc6a4ed303bd.mp3",
+     "first_sentence_audio": {
+      "duration_s": 3.496,
+      "speech_s": 2.514,
+      "loudness_db": -15.73,
+      "peak_db": -0.52,
+      "pitch_hz": 165.8,
+      "pitch_spread_hz": 50.0,
+      "voiced_ratio": 0.702
+     },
+     "emotion_check": {
+      "expected": "quieter by 3 dB or less voiced",
+      "met": false,
+      "deltas": {
+       "loudness_db": -2.03,
+       "voiced_ratio": -0.065,
+       "speech_time_pct": -2.3,
+       "pitch_pct": -6.7,
+       "pitch_spread_pct": 31.2
+      }
+     },
+     "emotion_check_whole_clip": {
+      "expected": "quieter by 3 dB or less voiced",
+      "met": false,
+      "deltas": {
+       "loudness_db": -1.67,
+       "voiced_ratio": -0.06,
+       "speech_time_pct": -3.1,
+       "pitch_pct": -6.7,
+       "pitch_spread_pct": 6.1
+      }
+     }
+    },
+    {
+     "id": "sweep_simran_hi_latenight_en",
+     "take": 2,
+     "tts": {
+      "request_id": "20261224_b8c4763f-2db8-4b4d-8e37-b3691d8ef6f5",
+      "warnings": [],
+      "latency_s": 22.55,
+      "chars": 65
+     },
+     "stt": {
+      "transcript": "Do not make a sound. The guard is right outside the door.",
+      "words": [
+       {
+        "end": 0.171,
+        "start": 0.03,
+        "text": "Do"
+       },
+       {
+        "end": 0.513,
+        "start": 0.171,
+        "text": "not"
+       },
+       {
+        "end": 0.785,
+        "start": 0.516,
+        "text": "make"
+       },
+       {
+        "end": 0.85,
+        "start": 0.845,
+        "text": "a"
+       },
+       {
+        "end": 1.413,
+        "start": 0.85,
+        "text": "sound."
+       },
+       {
+        "end": 1.813,
+        "start": 1.737,
+        "text": "The"
+       },
+       {
+        "end": 2.237,
+        "start": 1.821,
+        "text": "guard"
+       },
+       {
+        "end": 2.426,
+        "start": 2.242,
+        "text": "is"
+       },
+       {
+        "end": 2.766,
+        "start": 2.427,
+        "text": "right"
+       },
+       {
+        "end": 3.312,
+        "start": 2.767,
+        "text": "outside"
+       },
+       {
+        "end": 3.407,
+        "start": 3.33,
+        "text": "the"
+       },
+       {
+        "end": 3.815,
+        "start": 3.407,
+        "text": "door."
+       }
+      ],
+      "request_id": "20261224_8d648e45-5b60-40b3-a2cc-488b41636ecb",
+      "latency_s": 0.43
+     },
+     "cer": 0.023,
+     "wer": 0.182,
+     "leaked_tags_wordmatch": [],
+     "prism": {
+      "same_meaning_p": 0.9729253649711609,
+      "severity": 0,
+      "severity_label": "identical",
+      "tag_read_aloud_p": 0.02333146333694458
+     },
+     "audio": {
+      "duration_s": 3.92,
+      "speech_s": 2.973,
+      "loudness_db": -17.76,
+      "peak_db": -0.42,
+      "pitch_hz": 162.1,
+      "pitch_spread_hz": 48.9,
+      "voiced_ratio": 0.718
+     },
+     "wav_file": "audio/sweep_simran_hi_latenight_en_t2_16ded11ad49d.mp3",
+     "first_sentence_audio": {
+      "duration_s": 3.377,
+      "speech_s": 2.614,
+      "loudness_db": -17.94,
+      "peak_db": -0.42,
+      "pitch_hz": 163.3,
+      "pitch_spread_hz": 29.2,
+      "voiced_ratio": 0.702
+     },
+     "emotion_check": {
+      "expected": "quieter by 3 dB or less voiced",
+      "met": true,
+      "deltas": {
+       "loudness_db": -4.24,
+       "voiced_ratio": -0.065,
+       "speech_time_pct": 1.6,
+       "pitch_pct": -8.2,
+       "pitch_spread_pct": -23.4
+      }
+     },
+     "emotion_check_whole_clip": {
+      "expected": "quieter by 3 dB or less voiced",
+      "met": true,
+      "deltas": {
+       "loudness_db": -3.84,
+       "voiced_ratio": -0.068,
+       "speech_time_pct": 2.8,
+       "pitch_pct": -8.1,
+       "pitch_spread_pct": 19.0
+      }
+     }
+    }
+   ]
+  },
+  "base_sweep_simran_hi_latenight_en": {
+   "case": {
+    "id": "base_sweep_simran_hi_latenight_en",
+    "group": "baseline",
+    "claim": "voices_whisper",
+    "lang": "en-IN",
+    "voice": "simran_hi_latenight",
+    "text": "Don't make a sound, the guard is right outside the door.",
+    "spoken": "Don't make a sound, the guard is right outside the door."
+   },
+   "takes": [
+    {
+     "id": "base_sweep_simran_hi_latenight_en",
+     "take": 0,
+     "tts": {
+      "request_id": "20261224_88f13401-dd85-4add-acea-423518f1ea6e",
+      "warnings": [],
+      "latency_s": 25.75,
+      "chars": 56
+     },
+     "stt": {
+      "transcript": "Do not make a sound. The guard is right outside the door.",
+      "words": [
+       {
+        "end": 0.166,
+        "start": 0.044,
+        "text": "Do"
+       },
+       {
+        "end": 0.465,
+        "start": 0.166,
+        "text": "not"
+       },
+       {
+        "end": 0.793,
+        "start": 0.492,
+        "text": "make"
+       },
+       {
+        "end": 0.846,
+        "start": 0.793,
+        "text": "a"
+       },
+       {
+        "end": 1.416,
+        "start": 0.846,
+        "text": "sound."
+       },
+       {
+        "end": 1.925,
+        "start": 1.851,
+        "text": "The"
+       },
+       {
+        "end": 2.309,
+        "start": 1.925,
+        "text": "guard"
+       },
+       {
+        "end": 2.525,
+        "start": 2.31,
+        "text": "is"
+       },
+       {
+        "end": 2.876,
+        "start": 2.528,
+        "text": "right"
+       },
+       {
+        "end": 3.392,
+        "start": 2.876,
+        "text": "outside"
+       },
+       {
+        "end": 3.482,
+        "start": 3.395,
+        "text": "the"
+       },
+       {
+        "end": 3.834,
+        "start": 3.482,
+        "text": "door."
+       }
+      ],
+      "request_id": "20261224_4d2c7096-a7c4-4115-a744-6ea666c4c8ea",
+      "latency_s": 1.51
+     },
+     "cer": 0.023,
+     "wer": 0.182,
+     "leaked_tags_wordmatch": [],
+     "prism": {
+      "same_meaning_p": 0.9731041193008423,
+      "severity": 0,
+      "severity_label": "identical",
+      "tag_read_aloud_p": 0.02225196734070778
+     },
+     "audio": {
+      "duration_s": 4.0,
+      "speech_s": 2.893,
+      "loudness_db": -13.92,
+      "peak_db": -0.57,
+      "pitch_hz": 176.4,
+      "pitch_spread_hz": 41.1,
+      "voiced_ratio": 0.786
+     },
+     "wav_file": "audio/base_sweep_simran_hi_latenight_en_t0_98904965ab10.mp3",
+     "first_sentence_audio": {
+      "duration_s": 3.438,
+      "speech_s": 2.574,
+      "loudness_db": -13.7,
+      "peak_db": -0.57,
+      "pitch_hz": 177.8,
+      "pitch_spread_hz": 38.1,
+      "voiced_ratio": 0.767
+     }
+    }
+   ]
+  },
+  "sweep_simran_hi_latenight_hi": {
+   "case": {
+    "id": "sweep_simran_hi_latenight_hi",
+    "group": "voice_sweep",
+    "claim": "voices_whisper",
+    "lang": "hi-IN",
+    "voice": "simran_hi_latenight",
+    "text": "<whisper>आवाज़ मत करना, पहरेदार दरवाज़े के ठीक बाहर है।",
+    "spoken": "आवाज़ मत करना, पहरेदार दरवाज़े के ठीक बाहर है।",
+    "emotion": "whisper",
+    "baseline": "base_sweep_simran_hi_latenight_hi"
+   },
+   "takes": [
+    {
+     "id": "sweep_simran_hi_latenight_hi",
+     "take": 0,
+     "tts": {
+      "request_id": "20261224_050d0a8f-ebf5-46da-96d2-7d75d21c5e3b",
+      "warnings": [],
+      "latency_s": 23.44,
+      "chars": 55
+     },
+     "stt": {
+      "transcript": "आवाज़ मत करना पहरेदार दरवाज़े के ठीक बाहर है",
+      "words": [
+       {
+        "text": "आवाज़",
+        "start": 0.027,
+        "end": 0.501
+       },
+       {
+        "text": "मत",
+        "start": 0.501,
+        "end": 0.751
+       },
+       {
+        "text": "करना",
+        "start": 0.753,
+        "end": 1.237
+       },
+       {
+        "text": "पहरेदार",
+        "start": 1.481,
+        "end": 2.079
+       },
+       {
+        "text": "दरवाज़े",
+        "start": 2.102,
+        "end": 2.606
+       },
+       {
+        "text": "के",
+        "start": 2.643,
+        "end": 2.832
+       },
+       {
+        "text": "ठीक",
+        "start": 2.864,
+        "end": 3.278
+       },
+       {
+        "text": "बाहर",
+        "start": 3.288,
+        "end": 3.629
+       },
+       {
+        "text": "है",
+        "start": 3.629,
+        "end": 3.914
+       }
+      ],
+      "request_id": "20261224_2099eb95-ae20-428b-8ba8-0790bcc0d829",
+      "latency_s": 0.56
+     },
+     "cer": 0.0,
+     "wer": 0.0,
+     "leaked_tags_wordmatch": [],
+     "prism": {
+      "same_meaning_p": 0.9565156698226929,
+      "severity": 0,
+      "severity_label": "identical",
+      "tag_read_aloud_p": 0.023621102795004845
+     },
+     "audio": {
+      "duration_s": 4.08,
+      "speech_s": 3.013,
+      "loudness_db": -17.43,
+      "peak_db": -2.04,
+      "pitch_hz": 165.8,
+      "pitch_spread_hz": 59.6,
+      "voiced_ratio": 0.593
+     },
+     "wav_file": "audio/sweep_simran_hi_latenight_hi_t0_568cdf27be13.mp3",
+     "first_sentence_audio": {
+      "duration_s": 3.887,
+      "speech_s": 2.983,
+      "loudness_db": -17.4,
+      "peak_db": -2.04,
+      "pitch_hz": 165.8,
+      "pitch_spread_hz": 58.3,
+      "voiced_ratio": 0.592
+     },
+     "emotion_check": {
+      "expected": "quieter by 3 dB or less voiced",
+      "met": true,
+      "deltas": {
+       "loudness_db": -3.25,
+       "voiced_ratio": -0.278,
+       "speech_time_pct": -0.3,
+       "pitch_pct": -2.2,
+       "pitch_spread_pct": 56.3
+      }
+     },
+     "emotion_check_whole_clip": {
+      "expected": "quieter by 3 dB or less voiced",
+      "met": true,
+      "deltas": {
+       "loudness_db": -3.25,
+       "voiced_ratio": -0.278,
+       "speech_time_pct": -0.3,
+       "pitch_pct": -2.2,
+       "pitch_spread_pct": 59.8
+      }
+     }
+    },
+    {
+     "id": "sweep_simran_hi_latenight_hi",
+     "take": 1,
+     "tts": {
+      "request_id": "20261224_70fce672-75a0-4fbc-9800-066a9a3c2591",
+      "warnings": [],
+      "latency_s": 31.63,
+      "chars": 55
+     },
+     "stt": {
+      "transcript": "आवाज़ मत करना पहरेदार दरवाज़े के ठीक बाहर है",
+      "words": [
+       {
+        "text": "आवाज़",
+        "start": 0.027,
+        "end": 0.511
+       },
+       {
+        "text": "मत",
+        "start": 0.514,
+        "end": 0.724
+       },
+       {
+        "text": "करना",
+        "start": 0.731,
+        "end": 1.172
+       },
+       {
+        "text": "पहरेदार",
+        "start": 1.29,
+        "end": 1.954
+       },
+       {
+        "text": "दरवाज़े",
+        "start": 1.954,
+        "end": 2.489
+       },
+       {
+        "text": "के",
+        "start": 2.509,
+        "end": 2.715
+       },
+       {
+        "text": "ठीक",
+        "start": 2.715,
+        "end": 3.063
+       },
+       {
+        "text": "बाहर",
+        "start": 3.081,
+        "end": 3.393
+       },
+       {
+        "text": "है",
+        "start": 3.393,
+        "end": 3.656
+       }
+      ],
+      "request_id": "20261224_f05ea703-b0b7-4f32-84d6-670d1c7e4f05",
+      "latency_s": 0.47
+     },
+     "cer": 0.0,
+     "wer": 0.0,
+     "leaked_tags_wordmatch": [],
+     "prism": {
+      "same_meaning_p": 0.9565156698226929,
+      "severity": 0,
+      "severity_label": "identical",
+      "tag_read_aloud_p": 0.023621102795004845
+     },
+     "audio": {
+      "duration_s": 3.84,
+      "speech_s": 2.943,
+      "loudness_db": -16.78,
+      "peak_db": -2.02,
+      "pitch_hz": 175.0,
+      "pitch_spread_hz": 46.8,
+      "voiced_ratio": 0.681
+     },
+     "wav_file": "audio/sweep_simran_hi_latenight_hi_t1_e794ff39add1.mp3",
+     "first_sentence_audio": {
+      "duration_s": 3.629,
+      "speech_s": 2.903,
+      "loudness_db": -16.73,
+      "peak_db": -2.02,
+      "pitch_hz": 176.4,
+      "pitch_spread_hz": 45.7,
+      "voiced_ratio": 0.67
+     },
+     "emotion_check": {
+      "expected": "quieter by 3 dB or less voiced",
+      "met": true,
+      "deltas": {
+       "loudness_db": -2.58,
+       "voiced_ratio": -0.2,
+       "speech_time_pct": -3.0,
+       "pitch_pct": 4.0,
+       "pitch_spread_pct": 22.5
+      }
+     },
+     "emotion_check_whole_clip": {
+      "expected": "quieter by 3 dB or less voiced",
+      "met": true,
+      "deltas": {
+       "loudness_db": -2.6,
+       "voiced_ratio": -0.19,
+       "speech_time_pct": -2.6,
+       "pitch_pct": 3.2,
+       "pitch_spread_pct": 25.5
+      }
+     }
+    },
+    {
+     "id": "sweep_simran_hi_latenight_hi",
+     "take": 2,
+     "tts": {
+      "request_id": "20261224_aa22c875-6824-4cd2-8454-a2a89e9a46f2",
+      "warnings": [],
+      "latency_s": 27.91,
+      "chars": 55
+     },
+     "stt": {
+      "transcript": "आवाज़ मत करना पहरेदार दरवाज़े के ठीक बाहर है।",
+      "words": [
+       {
+        "end": 0.543,
+        "start": 0.036,
+        "text": "आवाज़"
+       },
+       {
+        "end": 0.77,
+        "start": 0.543,
+        "text": "मत"
+       },
+       {
+        "end": 1.227,
+        "start": 0.789,
+        "text": "करना"
+       },
+       {
+        "end": 2.237,
+        "start": 1.502,
+        "text": "पहरेदार"
+       },
+       {
+        "end": 2.785,
+        "start": 2.259,
+        "text": "दरवाज़े"
+       },
+       {
+        "end": 3.027,
+        "start": 2.836,
+        "text": "के"
+       },
+       {
+        "end": 3.435,
+        "start": 3.065,
+        "text": "ठीक"
+       },
+       {
+        "end": 3.789,
+        "start": 3.435,
+        "text": "बाहर"
+       },
+       {
+        "end": 4.067,
+        "start": 3.789,
+        "text": "है।"
+       }
+      ],
+      "request_id": "20261224_16ab1b64-56a8-4e47-8b23-1b4bf4dfc3e3",
+      "latency_s": 0.45
+     },
+     "cer": 0.0,
+     "wer": 0.0,
+     "leaked_tags_wordmatch": [],
+     "prism": {
+      "same_meaning_p": 0.9558037519454956,
+      "severity": 0,
+      "severity_label": "identical",
+      "tag_read_aloud_p": 0.02086581662297249
+     },
+     "audio": {
+      "duration_s": 4.16,
+      "speech_s": 3.113,
+      "loudness_db": -15.25,
+      "peak_db": -0.61,
+      "pitch_hz": 164.6,
+      "pitch_spread_hz": 21.8,
+      "voiced_ratio": 0.718
+     },
+     "wav_file": "audio/sweep_simran_hi_latenight_hi_t2_a8df13051384.mp3",
+     "first_sentence_audio": {
+      "duration_s": 4.031,
+      "speech_s": 3.093,
+      "loudness_db": -15.24,
+      "peak_db": -2.46,
+      "pitch_hz": 164.6,
+      "pitch_spread_hz": 16.5,
+      "voiced_ratio": 0.719
+     },
+     "emotion_check": {
+      "expected": "quieter by 3 dB or less voiced",
+      "met": true,
+      "deltas": {
+       "loudness_db": -1.09,
+       "voiced_ratio": -0.151,
+       "speech_time_pct": 3.3,
+       "pitch_pct": -2.9,
+       "pitch_spread_pct": -55.8
+      }
+     },
+     "emotion_check_whole_clip": {
+      "expected": "quieter by 3 dB or less voiced",
+      "met": true,
+      "deltas": {
+       "loudness_db": -1.07,
+       "voiced_ratio": -0.153,
+       "speech_time_pct": 3.0,
+       "pitch_pct": -2.9,
+       "pitch_spread_pct": -41.6
+      }
+     }
+    }
+   ]
+  },
+  "base_sweep_simran_hi_latenight_hi": {
+   "case": {
+    "id": "base_sweep_simran_hi_latenight_hi",
+    "group": "baseline",
+    "claim": "voices_whisper",
+    "lang": "hi-IN",
+    "voice": "simran_hi_latenight",
+    "text": "आवाज़ मत करना, पहरेदार दरवाज़े के ठीक बाहर है।",
+    "spoken": "आवाज़ मत करना, पहरेदार दरवाज़े के ठीक बाहर है।"
+   },
+   "takes": [
+    {
+     "id": "base_sweep_simran_hi_latenight_hi",
+     "take": 0,
+     "tts": {
+      "request_id": "20261224_e2f1fc85-a9bd-4cb7-9da0-1f98654a1b49",
+      "warnings": [],
+      "latency_s": 24.77,
+      "chars": 46
+     },
+     "stt": {
+      "transcript": "आवाज़ मत करना पहरेदार दरवाज़े के ठीक बाहर है।",
+      "words": [
+       {
+        "text": "आवाज़",
+        "start": 0.049,
+        "end": 0.49
+       },
+       {
+        "text": "मत",
+        "start": 0.493,
+        "end": 0.719
+       },
+       {
+        "text": "करना",
+        "start": 0.745,
+        "end": 1.172
+       },
+       {
+        "text": "पहरेदार",
+        "start": 1.313,
+        "end": 1.854
+       },
+       {
+        "text": "दरवाज़े",
+        "start": 1.854,
+        "end": 2.39
+       },
+       {
+        "text": "के",
+        "start": 2.411,
+        "end": 2.646
+       },
+       {
+        "text": "ठीक",
+        "start": 2.666,
+        "end": 3.035
+       },
+       {
+        "text": "बाहर",
+        "start": 3.035,
+        "end": 3.384
+       },
+       {
+        "text": "है।",
+        "start": 3.384,
+        "end": 3.66
+       }
+      ],
+      "request_id": "20261224_1802d38b-628e-4b99-904d-6a178c0e487c",
+      "latency_s": 0.57
+     },
+     "cer": 0.0,
+     "wer": 0.0,
+     "leaked_tags_wordmatch": [],
+     "prism": {
+      "same_meaning_p": 0.9652826189994812,
+      "severity": 0,
+      "severity_label": "identical",
+      "tag_read_aloud_p": 0.02086581662297249
+     },
+     "audio": {
+      "duration_s": 3.76,
+      "speech_s": 3.023,
+      "loudness_db": -14.18,
+      "peak_db": -0.32,
+      "pitch_hz": 169.6,
+      "pitch_spread_hz": 37.3,
+      "voiced_ratio": 0.871
+     },
+     "wav_file": "audio/base_sweep_simran_hi_latenight_hi_t0_58d1a9135cd6.mp3",
+     "first_sentence_audio": {
+      "duration_s": 3.611,
+      "speech_s": 2.993,
+      "loudness_db": -14.15,
+      "peak_db": -0.32,
+      "pitch_hz": 169.6,
+      "pitch_spread_hz": 37.3,
+      "voiced_ratio": 0.87
+     }
+    }
+   ]
+  },
+  "sweep_ratan_hi_latenight_warm_en": {
+   "case": {
+    "id": "sweep_ratan_hi_latenight_warm_en",
+    "group": "voice_sweep",
+    "claim": "voices_whisper",
+    "lang": "en-IN",
+    "voice": "ratan_hi_latenight_warm",
+    "text": "<whisper>Don't make a sound, the guard is right outside the door.",
+    "spoken": "Don't make a sound, the guard is right outside the door.",
+    "emotion": "whisper",
+    "baseline": "base_sweep_ratan_hi_latenight_warm_en"
+   },
+   "takes": [
+    {
+     "id": "sweep_ratan_hi_latenight_warm_en",
+     "take": 0,
+     "tts": {
+      "request_id": "20261224_1868ecfd-e5d7-4e53-9a44-3f7c89f5cb3a",
+      "warnings": [],
+      "latency_s": 22.2,
+      "chars": 65
+     },
+     "stt": {
+      "transcript": "Do not make a sound. The guard is right outside the door.",
+      "words": [
+       {
+        "end": 0.203,
+        "start": 0.073,
+        "text": "Do"
+       },
+       {
+        "end": 0.47,
+        "start": 0.203,
+        "text": "not"
+       },
+       {
+        "end": 0.695,
+        "start": 0.474,
+        "text": "make"
+       },
+       {
+        "end": 0.764,
+        "start": 0.696,
+        "text": "a"
+       },
+       {
+        "end": 1.269,
+        "start": 0.764,
+        "text": "sound."
+       },
+       {
+        "end": 1.622,
+        "start": 1.544,
+        "text": "The"
+       },
+       {
+        "end": 1.933,
+        "start": 1.623,
+        "text": "guard"
+       },
+       {
+        "end": 2.091,
+        "start": 1.934,
+        "text": "is"
+       },
+       {
+        "end": 2.346,
+        "start": 2.092,
+        "text": "right"
+       },
+       {
+        "end": 2.754,
+        "start": 2.347,
+        "text": "outside"
+       },
+       {
+        "end": 2.828,
+        "start": 2.754,
+        "text": "the"
+       },
+       {
+        "end": 3.234,
+        "start": 2.841,
+        "text": "door."
+       }
+      ],
+      "request_id": "20261224_71435893-6573-43e5-8e50-464cf7bf5ac9",
+      "latency_s": 0.45
+     },
+     "cer": 0.023,
+     "wer": 0.182,
+     "leaked_tags_wordmatch": [],
+     "prism": {
+      "same_meaning_p": 0.9731041193008423,
+      "severity": 0,
+      "severity_label": "identical",
+      "tag_read_aloud_p": 0.02225196734070778
+     },
+     "audio": {
+      "duration_s": 3.44,
+      "speech_s": 2.554,
+      "loudness_db": -19.58,
+      "peak_db": 0.0,
+      "pitch_hz": 108.1,
+      "pitch_spread_hz": 93.9,
+      "voiced_ratio": 0.48
+     },
+     "wav_file": "audio/sweep_ratan_hi_latenight_warm_en_t0_42e8db2e9d92.mp3",
+     "first_sentence_audio": {
+      "duration_s": 2.755,
+      "speech_s": 2.195,
+      "loudness_db": -19.15,
+      "peak_db": 0.0,
+      "pitch_hz": 111.6,
+      "pitch_spread_hz": 98.5,
+      "voiced_ratio": 0.455
+     },
+     "emotion_check": {
+      "expected": "quieter by 3 dB or less voiced",
+      "met": true,
+      "deltas": {
+       "loudness_db": -3.41,
+       "voiced_ratio": -0.191,
+       "speech_time_pct": 3.8,
+       "pitch_pct": 7.8,
+       "pitch_spread_pct": 200.3
+      }
+     },
+     "emotion_check_whole_clip": {
+      "expected": "quieter by 3 dB or less voiced",
+      "met": true,
+      "deltas": {
+       "loudness_db": -3.44,
+       "voiced_ratio": -0.131,
+       "speech_time_pct": 7.1,
+       "pitch_pct": 3.6,
+       "pitch_spread_pct": 51.2
+      }
+     }
+    },
+    {
+     "id": "sweep_ratan_hi_latenight_warm_en",
+     "take": 1,
+     "tts": {
+      "request_id": "20261224_cc7eba0e-e21f-47ff-9ab2-c784f3897a2f",
+      "warnings": [],
+      "latency_s": 22.21,
+      "chars": 65
+     },
+     "stt": {
+      "transcript": "Do not make a sound. The guard is right outside the door.",
+      "words": [
+       {
+        "end": 0.222,
+        "start": 0.085,
+        "text": "Do"
+       },
+       {
+        "end": 0.449,
+        "start": 0.222,
+        "text": "not"
+       },
+       {
+        "end": 0.696,
+        "start": 0.492,
+        "text": "make"
+       },
+       {
+        "end": 0.761,
+        "start": 0.697,
+        "text": "a"
+       },
+       {
+        "end": 1.305,
+        "start": 0.761,
+        "text": "sound."
+       },
+       {
+        "end": 1.726,
+        "start": 1.647,
+        "text": "The"
+       },
+       {
+        "end": 2.096,
+        "start": 1.726,
+        "text": "guard"
+       },
+       {
+        "end": 2.265,
+        "start": 2.097,
+        "text": "is"
+       },
+       {
+        "end": 2.543,
+        "start": 2.267,
+        "text": "right"
+       },
+       {
+        "end": 3.017,
+        "start": 2.543,
+        "text": "outside"
+       },
+       {
+        "end": 3.103,
+        "start": 3.023,
+        "text": "the"
+       },
+       {
+        "end": 3.454,
+        "start": 3.103,
+        "text": "door."
+       }
+      ],
+      "request_id": "20261224_b6476395-f311-443a-b61d-cd417d9c1c35",
+      "latency_s": 0.45
+     },
+     "cer": 0.023,
+     "wer": 0.182,
+     "leaked_tags_wordmatch": [],
+     "prism": {
+      "same_meaning_p": 0.9731041193008423,
+      "severity": 0,
+      "severity_label": "identical",
+      "tag_read_aloud_p": 0.02225196734070778
+     },
+     "audio": {
+      "duration_s": 3.68,
+      "speech_s": 2.873,
+      "loudness_db": -17.85,
+      "peak_db": -0.49,
+      "pitch_hz": 113.7,
+      "pitch_spread_hz": 72.1,
+      "voiced_ratio": 0.67
+     },
+     "wav_file": "audio/sweep_ratan_hi_latenight_warm_en_t1_46e0937e6b72.mp3",
+     "first_sentence_audio": {
+      "duration_s": 3.018,
+      "speech_s": 2.514,
+      "loudness_db": -17.64,
+      "peak_db": -0.64,
+      "pitch_hz": 114.2,
+      "pitch_spread_hz": 70.4,
+      "voiced_ratio": 0.651
+     },
+     "emotion_check": {
+      "expected": "quieter by 3 dB or less voiced",
+      "met": false,
+      "deltas": {
+       "loudness_db": -1.9,
+       "voiced_ratio": 0.005,
+       "speech_time_pct": 18.9,
+       "pitch_pct": 10.3,
+       "pitch_spread_pct": 114.6
+      }
+     },
+     "emotion_check_whole_clip": {
+      "expected": "quieter by 3 dB or less voiced",
+      "met": false,
+      "deltas": {
+       "loudness_db": -1.71,
+       "voiced_ratio": 0.059,
+       "speech_time_pct": 20.5,
+       "pitch_pct": 9.0,
+       "pitch_spread_pct": 16.1
+      }
+     }
+    },
+    {
+     "id": "sweep_ratan_hi_latenight_warm_en",
+     "take": 2,
+     "tts": {
+      "request_id": "20261224_b6afbe97-67e2-4a8c-85c0-e18c0c0a5ef9",
+      "warnings": [],
+      "latency_s": 16.76,
+      "chars": 65
+     },
+     "stt": {
+      "transcript": "Do not make a sound. The guard is right outside the door.",
+      "words": [
+       {
+        "end": 0.126,
+        "start": 0.025,
+        "text": "Do"
+       },
+       {
+        "end": 0.389,
+        "start": 0.126,
+        "text": "not"
+       },
+       {
+        "end": 0.616,
+        "start": 0.394,
+        "text": "make"
+       },
+       {
+        "end": 0.671,
+        "start": 0.616,
+        "text": "a"
+       },
+       {
+        "end": 1.19,
+        "start": 0.671,
+        "text": "sound."
+       },
+       {
+        "end": 1.404,
+        "start": 1.331,
+        "text": "The"
+       },
+       {
+        "end": 1.757,
+        "start": 1.421,
+        "text": "guard"
+       },
+       {
+        "end": 1.934,
+        "start": 1.762,
+        "text": "is"
+       },
+       {
+        "end": 2.183,
+        "start": 1.935,
+        "text": "right"
+       },
+       {
+        "end": 2.574,
+        "start": 2.184,
+        "text": "outside"
+       },
+       {
+        "end": 2.649,
+        "start": 2.575,
+        "text": "the"
+       },
+       {
+        "end": 3.031,
+        "start": 2.66,
+        "text": "door."
+       }
+      ],
+      "request_id": "20261224_c955e689-9670-415a-9bbb-c937b343398d",
+      "latency_s": 0.43
+     },
+     "cer": 0.023,
+     "wer": 0.182,
+     "leaked_tags_wordmatch": [],
+     "prism": {
+      "same_meaning_p": 0.9729253649711609,
+      "severity": 0,
+      "severity_label": "identical",
+      "tag_read_aloud_p": 0.02333146333694458
+     },
+     "audio": {
+      "duration_s": 3.28,
+      "speech_s": 2.754,
+      "loudness_db": -20.41,
+      "peak_db": -0.0,
+      "pitch_hz": 105.0,
+      "pitch_spread_hz": 88.4,
+      "voiced_ratio": 0.591
+     },
+     "wav_file": "audio/sweep_ratan_hi_latenight_warm_en_t2_bbc8dedc4cc1.mp3",
+     "first_sentence_audio": {
+      "duration_s": 2.624,
+      "speech_s": 2.365,
+      "loudness_db": -20.41,
+      "peak_db": -0.0,
+      "pitch_hz": 106.0,
+      "pitch_spread_hz": 74.5,
+      "voiced_ratio": 0.578
+     },
+     "emotion_check": {
+      "expected": "quieter by 3 dB or less voiced",
+      "met": true,
+      "deltas": {
+       "loudness_db": -4.67,
+       "voiced_ratio": -0.068,
+       "speech_time_pct": 11.8,
+       "pitch_pct": 2.4,
+       "pitch_spread_pct": 127.1
+      }
+     },
+     "emotion_check_whole_clip": {
+      "expected": "quieter by 3 dB or less voiced",
+      "met": true,
+      "deltas": {
+       "loudness_db": -4.27,
+       "voiced_ratio": -0.02,
+       "speech_time_pct": 15.5,
+       "pitch_pct": 0.7,
+       "pitch_spread_pct": 42.4
+      }
+     }
+    }
+   ]
+  },
+  "base_sweep_ratan_hi_latenight_warm_en": {
+   "case": {
+    "id": "base_sweep_ratan_hi_latenight_warm_en",
+    "group": "baseline",
+    "claim": "voices_whisper",
+    "lang": "en-IN",
+    "voice": "ratan_hi_latenight_warm",
+    "text": "Don't make a sound, the guard is right outside the door.",
+    "spoken": "Don't make a sound, the guard is right outside the door."
+   },
+   "takes": [
+    {
+     "id": "base_sweep_ratan_hi_latenight_warm_en",
+     "take": 0,
+     "tts": {
+      "request_id": "20261224_9c55fa38-1917-4c3e-ace5-bb4afc28e091",
+      "warnings": [],
+      "latency_s": 17.05,
+      "chars": 56
+     },
+     "stt": {
+      "transcript": "Do not make a sound. The guard is right outside the door.",
+      "words": [
+       {
+        "text": "Do",
+        "start": 0.009,
+        "end": 0.146
+       },
+       {
+        "text": "not",
+        "start": 0.146,
+        "end": 0.387
+       },
+       {
+        "text": "make",
+        "start": 0.396,
+        "end": 0.572
+       },
+       {
+        "text": "a",
+        "start": 0.572,
+        "end": 0.621
+       },
+       {
+        "text": "sound.",
+        "start": 0.621,
+        "end": 0.99
+       },
+       {
+        "text": "The",
+        "start": 1.496,
+        "end": 1.563
+       },
+       {
+        "text": "guard",
+        "start": 1.564,
+        "end": 1.875
+       },
+       {
+        "text": "is",
+        "start": 1.97,
+        "end": 2.094
+       },
+       {
+        "text": "right",
+        "start": 2.094,
+        "end": 2.326
+       },
+       {
+        "text": "outside",
+        "start": 2.326,
+        "end": 2.677
+       },
+       {
+        "text": "the",
+        "start": 2.677,
+        "end": 2.752
+       },
+       {
+        "text": "door.",
+        "start": 2.752,
+        "end": 3.027
+       }
+      ],
+      "request_id": "20261224_31d01965-d315-495c-a7e4-9c8c33ad4667",
+      "latency_s": 0.88
+     },
+     "cer": 0.023,
+     "wer": 0.182,
+     "leaked_tags_wordmatch": [],
+     "prism": {
+      "same_meaning_p": 0.9731041193008423,
+      "severity": 0,
+      "severity_label": "identical",
+      "tag_read_aloud_p": 0.02225196734070778
+     },
+     "audio": {
+      "duration_s": 3.12,
+      "speech_s": 2.385,
+      "loudness_db": -16.14,
+      "peak_db": -0.25,
+      "pitch_hz": 104.3,
+      "pitch_spread_hz": 62.1,
+      "voiced_ratio": 0.611
+     },
+     "wav_file": "audio/base_sweep_ratan_hi_latenight_warm_en_t0_e7e3c73ed6c9.mp3",
+     "first_sentence_audio": {
+      "duration_s": 2.743,
+      "speech_s": 2.115,
+      "loudness_db": -15.74,
+      "peak_db": -0.25,
+      "pitch_hz": 103.5,
+      "pitch_spread_hz": 32.8,
+      "voiced_ratio": 0.646
+     }
+    }
+   ]
+  },
+  "sweep_ratan_hi_latenight_warm_hi": {
+   "case": {
+    "id": "sweep_ratan_hi_latenight_warm_hi",
+    "group": "voice_sweep",
+    "claim": "voices_whisper",
+    "lang": "hi-IN",
+    "voice": "ratan_hi_latenight_warm",
+    "text": "<whisper>आवाज़ मत करना, पहरेदार दरवाज़े के ठीक बाहर है।",
+    "spoken": "आवाज़ मत करना, पहरेदार दरवाज़े के ठीक बाहर है।",
+    "emotion": "whisper",
+    "baseline": "base_sweep_ratan_hi_latenight_warm_hi"
+   },
+   "takes": [
+    {
+     "id": "sweep_ratan_hi_latenight_warm_hi",
+     "take": 0,
+     "tts": {
+      "request_id": "20261224_5f8fb0f8-cc12-4aa1-8024-44857ca8b410",
+      "warnings": [],
+      "latency_s": 15.52,
+      "chars": 55
+     },
+     "stt": {
+      "transcript": "आवाज़ मत करना पहरेदार दरवाज़े के ठीक बाहर है",
+      "words": [
+       {
+        "end": 0.411,
+        "start": 0.023,
+        "text": "आवाज़"
+       },
+       {
+        "end": 0.611,
+        "start": 0.418,
+        "text": "मत"
+       },
+       {
+        "end": 1.059,
+        "start": 0.613,
+        "text": "करना"
+       },
+       {
+        "end": 1.799,
+        "start": 1.302,
+        "text": "पहरेदार"
+       },
+       {
+        "end": 2.242,
+        "start": 1.827,
+        "text": "दरवाज़े"
+       },
+       {
+        "end": 2.372,
+        "start": 2.264,
+        "text": "के"
+       },
+       {
+        "end": 2.717,
+        "start": 2.43,
+        "text": "ठीक"
+       },
+       {
+        "end": 2.989,
+        "start": 2.731,
+        "text": "बाहर"
+       },
+       {
+        "end": 3.271,
+        "start": 2.991,
+        "text": "है"
+       }
+      ],
+      "request_id": "20261224_eedb30a0-4107-4b0c-b7fe-5bc2aefe7859",
+      "latency_s": 0.4
+     },
+     "cer": 0.0,
+     "wer": 0.0,
+     "leaked_tags_wordmatch": [],
+     "prism": {
+      "same_meaning_p": 0.9726324677467346,
+      "severity": 0,
+      "severity_label": "identical",
+      "tag_read_aloud_p": 0.0236214566975832
+     },
+     "audio": {
+      "duration_s": 3.44,
+      "speech_s": 2.754,
+      "loudness_db": -20.54,
+      "peak_db": -2.36,
+      "pitch_hz": 116.1,
+      "pitch_spread_hz": 120.7,
+      "voiced_ratio": 0.504
+     },
+     "wav_file": "audio/sweep_ratan_hi_latenight_warm_hi_t0_5cd4fd4c33e9.mp3",
+     "first_sentence_audio": {
+      "duration_s": 3.248,
+      "speech_s": 2.734,
+      "loudness_db": -20.51,
+      "peak_db": -2.36,
+      "pitch_hz": 114.5,
+      "pitch_spread_hz": 118.0,
+      "voiced_ratio": 0.496
+     },
+     "emotion_check": {
+      "expected": "quieter by 3 dB or less voiced",
+      "met": true,
+      "deltas": {
+       "loudness_db": -5.12,
+       "voiced_ratio": -0.168,
+       "speech_time_pct": 18.1,
+       "pitch_pct": 1.8,
+       "pitch_spread_pct": 314.0
+      }
+     },
+     "emotion_check_whole_clip": {
+      "expected": "quieter by 3 dB or less voiced",
+      "met": true,
+      "deltas": {
+       "loudness_db": -5.08,
+       "voiced_ratio": -0.174,
+       "speech_time_pct": 16.9,
+       "pitch_pct": 3.2,
+       "pitch_spread_pct": 183.3
+      }
+     }
+    },
+    {
+     "id": "sweep_ratan_hi_latenight_warm_hi",
+     "take": 1,
+     "tts": {
+      "request_id": "20261224_ad25cb2e-c8c8-4f97-8e36-51b6eebbe0ac",
+      "warnings": [],
+      "latency_s": 23.28,
+      "chars": 55
+     },
+     "stt": {
+      "transcript": "आवाज़ मत करना पहरेदार दरवाज़े के ठीक बाहर है",
+      "words": [
+       {
+        "text": "आवाज़",
+        "start": 0.023,
+        "end": 0.432
+       },
+       {
+        "text": "मत",
+        "start": 0.439,
+        "end": 0.63
+       },
+       {
+        "text": "करना",
+        "start": 0.648,
+        "end": 1.058
+       },
+       {
+        "text": "पहरेदार",
+        "start": 1.343,
+        "end": 1.86
+       },
+       {
+        "text": "दरवाज़े",
+        "start": 1.889,
+        "end": 2.321
+       },
+       {
+        "text": "के",
+        "start": 2.332,
+        "end": 2.452
+       },
+       {
+        "text": "ठीक",
+        "start": 2.508,
+        "end": 2.798
+       },
+       {
+        "text": "बाहर",
+        "start": 2.811,
+        "end": 3.046
+       },
+       {
+        "text": "है",
+        "start": 3.046,
+        "end": 3.318
+       }
+      ],
+      "request_id": "20261224_da389f6d-9c73-49b5-a28b-ec6e51a13eef",
+      "latency_s": 0.48
+     },
+     "cer": 0.0,
+     "wer": 0.0,
+     "leaked_tags_wordmatch": [],
+     "prism": {
+      "same_meaning_p": 0.9565156698226929,
+      "severity": 0,
+      "severity_label": "identical",
+      "tag_read_aloud_p": 0.023621102795004845
+     },
+     "audio": {
+      "duration_s": 3.52,
+      "speech_s": 2.574,
+      "loudness_db": -19.81,
+      "peak_db": -2.32,
+      "pitch_hz": 116.4,
+      "pitch_spread_hz": 123.8,
+      "voiced_ratio": 0.395
+     },
+     "wav_file": "audio/sweep_ratan_hi_latenight_warm_hi_t1_aea60df99e17.mp3",
+     "first_sentence_audio": {
+      "duration_s": 3.295,
+      "speech_s": 2.584,
+      "loudness_db": -19.83,
+      "peak_db": -2.32,
+      "pitch_hz": 120.5,
+      "pitch_spread_hz": 125.5,
+      "voiced_ratio": 0.413
+     },
+     "emotion_check": {
+      "expected": "quieter by 3 dB or less voiced",
+      "met": true,
+      "deltas": {
+       "loudness_db": -4.44,
+       "voiced_ratio": -0.251,
+       "speech_time_pct": 11.6,
+       "pitch_pct": 7.1,
+       "pitch_spread_pct": 340.4
+      }
+     },
+     "emotion_check_whole_clip": {
+      "expected": "quieter by 3 dB or less voiced",
+      "met": true,
+      "deltas": {
+       "loudness_db": -4.35,
+       "voiced_ratio": -0.283,
+       "speech_time_pct": 9.3,
+       "pitch_pct": 3.5,
+       "pitch_spread_pct": 190.6
+      }
+     }
+    },
+    {
+     "id": "sweep_ratan_hi_latenight_warm_hi",
+     "take": 2,
+     "tts": {
+      "request_id": "20261224_c3e9fa99-cb8c-40fd-9434-f6c1eb9ac07b",
+      "warnings": [],
+      "latency_s": 20.25,
+      "chars": 55
+     },
+     "stt": {
+      "transcript": "आवाज़ मत करना पहरेदार दरवाज़े के ठीक बाहर है।",
+      "words": [
+       {
+        "end": 0.778,
+        "start": 0.179,
+        "text": "आवाज़"
+       },
+       {
+        "end": 1.011,
+        "start": 0.778,
+        "text": "मत"
+       },
+       {
+        "end": 1.496,
+        "start": 1.011,
+        "text": "करना"
+       },
+       {
+        "end": 2.324,
+        "start": 1.847,
+        "text": "पहरेदार"
+       },
+       {
+        "end": 2.746,
+        "start": 2.343,
+        "text": "दरवाज़े"
+       },
+       {
+        "end": 2.916,
+        "start": 2.77,
+        "text": "के"
+       },
+       {
+        "end": 3.157,
+        "start": 2.919,
+        "text": "ठीक"
+       },
+       {
+        "end": 3.41,
+        "start": 3.163,
+        "text": "बाहर"
+       },
+       {
+        "end": 3.67,
+        "start": 3.413,
+        "text": "है।"
+       }
+      ],
+      "request_id": "20261224_c182f7ea-4828-4509-958c-515f535eb78f",
+      "latency_s": 0.44
+     },
+     "cer": 0.0,
+     "wer": 0.0,
+     "leaked_tags_wordmatch": [],
+     "prism": {
+      "same_meaning_p": 0.9652826189994812,
+      "severity": 0,
+      "severity_label": "identical",
+      "tag_read_aloud_p": 0.02086581662297249
+     },
+     "audio": {
+      "duration_s": 3.76,
+      "speech_s": 2.804,
+      "loudness_db": -21.76,
+      "peak_db": -1.48,
+      "pitch_hz": 123.9,
+      "pitch_spread_hz": 124.3,
+      "voiced_ratio": 0.473
+     },
+     "wav_file": "audio/sweep_ratan_hi_latenight_warm_hi_t2_e674f6a65f86.mp3",
+     "first_sentence_audio": {
+      "duration_s": 3.491,
+      "speech_s": 2.804,
+      "loudness_db": -21.75,
+      "peak_db": -1.48,
+      "pitch_hz": 123.9,
+      "pitch_spread_hz": 126.9,
+      "voiced_ratio": 0.48
+     },
+     "emotion_check": {
+      "expected": "quieter by 3 dB or less voiced",
+      "met": true,
+      "deltas": {
+       "loudness_db": -6.36,
+       "voiced_ratio": -0.184,
+       "speech_time_pct": 21.1,
+       "pitch_pct": 10.1,
+       "pitch_spread_pct": 345.3
+      }
+     },
+     "emotion_check_whole_clip": {
+      "expected": "quieter by 3 dB or less voiced",
+      "met": true,
+      "deltas": {
+       "loudness_db": -6.3,
+       "voiced_ratio": -0.205,
+       "speech_time_pct": 19.1,
+       "pitch_pct": 10.1,
+       "pitch_spread_pct": 191.8
+      }
+     }
+    }
+   ]
+  },
+  "base_sweep_ratan_hi_latenight_warm_hi": {
+   "case": {
+    "id": "base_sweep_ratan_hi_latenight_warm_hi",
+    "group": "baseline",
+    "claim": "voices_whisper",
+    "lang": "hi-IN",
+    "voice": "ratan_hi_latenight_warm",
+    "text": "आवाज़ मत करना, पहरेदार दरवाज़े के ठीक बाहर है।",
+    "spoken": "आवाज़ मत करना, पहरेदार दरवाज़े के ठीक बाहर है।"
+   },
+   "takes": [
+    {
+     "id": "base_sweep_ratan_hi_latenight_warm_hi",
+     "take": 0,
+     "tts": {
+      "request_id": "20261224_2be4e0fd-1584-4dd3-8dd4-79a6503e4b75",
+      "warnings": [],
+      "latency_s": 17.04,
+      "chars": 46
+     },
+     "stt": {
+      "transcript": "आवाज़ मत करना पहरेदार दरवाज़े के ठीक बाहर है",
+      "words": [
+       {
+        "text": "आवाज़",
+        "start": 0.027,
+        "end": 0.335
+       },
+       {
+        "text": "मत",
+        "start": 0.337,
+        "end": 0.511
+       },
+       {
+        "text": "करना",
+        "start": 0.516,
+        "end": 0.926
+       },
+       {
+        "text": "पहरेदार",
+        "start": 1.381,
+        "end": 1.777
+       },
+       {
+        "text": "दरवाज़े",
+        "start": 1.777,
+        "end": 2.201
+       },
+       {
+        "text": "के",
+        "start": 2.221,
+        "end": 2.319
+       },
+       {
+        "text": "ठीक",
+        "start": 2.371,
+        "end": 2.59
+       },
+       {
+        "text": "बाहर",
+        "start": 2.593,
+        "end": 2.85
+       },
+       {
+        "text": "है",
+        "start": 2.853,
+        "end": 3.088
+       }
+      ],
+      "request_id": "20261224_d9f1ec07-73d0-4ca0-bb1f-64074f6949d1",
+      "latency_s": 0.49
+     },
+     "cer": 0.0,
+     "wer": 0.0,
+     "leaked_tags_wordmatch": [],
+     "prism": {
+      "same_meaning_p": 0.9565156698226929,
+      "severity": 0,
+      "severity_label": "identical",
+      "tag_read_aloud_p": 0.023621102795004845
+     },
+     "audio": {
+      "duration_s": 3.12,
+      "speech_s": 2.355,
+      "loudness_db": -15.46,
+      "peak_db": -0.19,
+      "pitch_hz": 112.5,
+      "pitch_spread_hz": 42.6,
+      "voiced_ratio": 0.678
+     },
+     "wav_file": "audio/base_sweep_ratan_hi_latenight_warm_hi_t0_ca447cc548d8.mp3",
+     "first_sentence_audio": {
+      "duration_s": 3.061,
+      "speech_s": 2.315,
+      "loudness_db": -15.39,
+      "peak_db": -0.19,
+      "pitch_hz": 112.5,
+      "pitch_spread_hz": 28.5,
+      "voiced_ratio": 0.664
+     }
+    }
+   ]
+  },
+  "sweep_chandrika_en_stories_en": {
+   "case": {
+    "id": "sweep_chandrika_en_stories_en",
+    "group": "voice_sweep",
+    "claim": "voices_whisper",
+    "lang": "en-IN",
+    "voice": "chandrika_en_stories",
+    "text": "<whisper>Don't make a sound, the guard is right outside the door.",
+    "spoken": "Don't make a sound, the guard is right outside the door.",
+    "emotion": "whisper",
+    "baseline": "base_sweep_chandrika_en_stories_en"
+   },
+   "takes": [
+    {
+     "id": "sweep_chandrika_en_stories_en",
+     "take": 0,
+     "tts": {
+      "request_id": "20261224_c2fc5651-3bca-405d-814c-72ba4dfa55a6",
+      "warnings": [],
+      "latency_s": 17.56,
+      "chars": 65
+     },
+     "stt": {
+      "transcript": "Do not make a sound. The guard is right outside the door.",
+      "words": [
+       {
+        "end": 0.19,
+        "start": 0.026,
+        "text": "Do"
+       },
+       {
+        "end": 0.608,
+        "start": 0.19,
+        "text": "not"
+       },
+       {
+        "end": 0.934,
+        "start": 0.611,
+        "text": "make"
+       },
+       {
+        "end": 0.982,
+        "start": 0.934,
+        "text": "a"
+       },
+       {
+        "end": 1.645,
+        "start": 0.982,
+        "text": "sound."
+       },
+       {
+        "end": 2.303,
+        "start": 2.226,
+        "text": "The"
+       },
+       {
+        "end": 2.826,
+        "start": 2.321,
+        "text": "guard"
+       },
+       {
+        "end": 3.014,
+        "start": 2.826,
+        "text": "is"
+       },
+       {
+        "end": 3.449,
+        "start": 3.015,
+        "text": "right"
+       },
+       {
+        "end": 4.052,
+        "start": 3.449,
+        "text": "outside"
+       },
+       {
+        "end": 4.15,
+        "start": 4.053,
+        "text": "the"
+       },
+       {
+        "end": 4.574,
+        "start": 4.15,
+        "text": "door."
+       }
+      ],
+      "request_id": "20261224_5c608815-6c72-49c1-87d3-d9b756947a21",
+      "latency_s": 0.41
+     },
+     "cer": 0.023,
+     "wer": 0.182,
+     "leaked_tags_wordmatch": [],
+     "prism": {
+      "same_meaning_p": 0.9731041193008423,
+      "severity": 0,
+      "severity_label": "identical",
+      "tag_read_aloud_p": 0.02225196734070778
+     },
+     "audio": {
+      "duration_s": 4.8,
+      "speech_s": 3.382,
+      "loudness_db": -15.09,
+      "peak_db": 0.0,
+      "pitch_hz": 167.0,
+      "pitch_spread_hz": 56.4,
+      "voiced_ratio": 0.667
+     },
+     "wav_file": "audio/sweep_chandrika_en_stories_en_t0_63eab31c321d.mp3",
+     "first_sentence_audio": {
+      "duration_s": 4.124,
+      "speech_s": 3.003,
+      "loudness_db": -14.95,
+      "peak_db": 0.0,
+      "pitch_hz": 168.3,
+      "pitch_spread_hz": 59.7,
+      "voiced_ratio": 0.651
+     },
+     "emotion_check": {
+      "expected": "quieter by 3 dB or less voiced",
+      "met": false,
+      "deltas": {
+       "loudness_db": -0.6,
+       "voiced_ratio": -0.085,
+       "speech_time_pct": 9.0,
+       "pitch_pct": -3.8,
+       "pitch_spread_pct": 121.9
+      }
+     },
+     "emotion_check_whole_clip": {
+      "expected": "quieter by 3 dB or less voiced",
+      "met": false,
+      "deltas": {
+       "loudness_db": -0.71,
+       "voiced_ratio": -0.076,
+       "speech_time_pct": 7.6,
+       "pitch_pct": -3.1,
+       "pitch_spread_pct": 114.4
+      }
+     }
+    },
+    {
+     "id": "sweep_chandrika_en_stories_en",
+     "take": 1,
+     "tts": {
+      "request_id": "20261224_42e521a8-8278-4981-8c13-d6aa6977aed7",
+      "warnings": [],
+      "latency_s": 22.92,
+      "chars": 65
+     },
+     "stt": {
+      "transcript": "Do not make a sound. The guard is right outside the door.",
+      "words": [
+       {
+        "end": 0.172,
+        "start": 0.033,
+        "text": "Do"
+       },
+       {
+        "end": 0.435,
+        "start": 0.172,
+        "text": "not"
+       },
+       {
+        "end": 0.707,
+        "start": 0.451,
+        "text": "make"
+       },
+       {
+        "end": 0.761,
+        "start": 0.707,
+        "text": "a"
+       },
+       {
+        "end": 1.393,
+        "start": 0.761,
+        "text": "sound."
+       },
+       {
+        "end": 2.028,
+        "start": 1.949,
+        "text": "The"
+       },
+       {
+        "end": 2.496,
+        "start": 2.041,
+        "text": "guard"
+       },
+       {
+        "end": 2.692,
+        "start": 2.503,
+        "text": "is"
+       },
+       {
+        "end": 3.125,
+        "start": 2.694,
+        "text": "right"
+       },
+       {
+        "end": 3.769,
+        "start": 3.127,
+        "text": "outside"
+       },
+       {
+        "end": 3.862,
+        "start": 3.77,
+        "text": "the"
+       },
+       {
+        "end": 4.271,
+        "start": 3.862,
+        "text": "door."
+       }
+      ],
+      "request_id": "20261224_2d71b2b4-b210-4213-a90e-09af761f528b",
+      "latency_s": 0.45
+     },
+     "cer": 0.023,
+     "wer": 0.182,
+     "leaked_tags_wordmatch": [],
+     "prism": {
+      "same_meaning_p": 0.9731041193008423,
+      "severity": 0,
+      "severity_label": "identical",
+      "tag_read_aloud_p": 0.02225196734070778
+     },
+     "audio": {
+      "duration_s": 4.48,
+      "speech_s": 3.293,
+      "loudness_db": -18.34,
+      "peak_db": 0.0,
+      "pitch_hz": 172.3,
+      "pitch_spread_hz": 56.6,
+      "voiced_ratio": 0.524
+     },
+     "wav_file": "audio/sweep_chandrika_en_stories_en_t1_7891d7223876.mp3",
+     "first_sentence_audio": {
+      "duration_s": 3.829,
+      "speech_s": 2.873,
+      "loudness_db": -18.29,
+      "peak_db": 0.0,
+      "pitch_hz": 175.0,
+      "pitch_spread_hz": 64.7,
+      "voiced_ratio": 0.483
+     },
+     "emotion_check": {
+      "expected": "quieter by 3 dB or less voiced",
+      "met": true,
+      "deltas": {
+       "loudness_db": -3.94,
+       "voiced_ratio": -0.253,
+       "speech_time_pct": 4.3,
+       "pitch_pct": 0.0,
+       "pitch_spread_pct": 140.5
+      }
+     },
+     "emotion_check_whole_clip": {
+      "expected": "quieter by 3 dB or less voiced",
+      "met": true,
+      "deltas": {
+       "loudness_db": -3.96,
+       "voiced_ratio": -0.219,
+       "speech_time_pct": 4.8,
+       "pitch_pct": 0.0,
+       "pitch_spread_pct": 115.2
+      }
+     }
+    },
+    {
+     "id": "sweep_chandrika_en_stories_en",
+     "take": 2,
+     "tts": {
+      "request_id": "20261224_dc573831-84f3-4092-b07f-434ce4d7bf1e",
+      "warnings": [],
+      "latency_s": 24.32,
+      "chars": 65
+     },
+     "stt": {
+      "transcript": "Do not make a sound. The guard is right outside the door.",
+      "words": [
+       {
+        "end": 0.197,
+        "start": 0.044,
+        "text": "Do"
+       },
+       {
+        "end": 0.471,
+        "start": 0.197,
+        "text": "not"
+       },
+       {
+        "end": 0.766,
+        "start": 0.509,
+        "text": "make"
+       },
+       {
+        "end": 0.831,
+        "start": 0.766,
+        "text": "a"
+       },
+       {
+        "end": 1.407,
+        "start": 0.831,
+        "text": "sound."
+       },
+       {
+        "end": 2.069,
+        "start": 1.986,
+        "text": "The"
+       },
+       {
+        "end": 2.469,
+        "start": 2.081,
+        "text": "guard"
+       },
+       {
+        "end": 2.69,
+        "start": 2.469,
+        "text": "is"
+       },
+       {
+        "end": 3.084,
+        "start": 2.693,
+        "text": "right"
+       },
+       {
+        "end": 3.652,
+        "start": 3.086,
+        "text": "outside"
+       },
+       {
+        "end": 3.735,
+        "start": 3.652,
+        "text": "the"
+       },
+       {
+        "end": 4.166,
+        "start": 3.74,
+        "text": "door."
+       }
+      ],
+      "request_id": "20261224_985a088f-fae9-4472-8b00-e451458745bf",
+      "latency_s": 0.46
+     },
+     "cer": 0.023,
+     "wer": 0.182,
+     "leaked_tags_wordmatch": [],
+     "prism": {
+      "same_meaning_p": 0.9729253649711609,
+      "severity": 0,
+      "severity_label": "identical",
+      "tag_read_aloud_p": 0.02333146333694458
+     },
+     "audio": {
+      "duration_s": 4.4,
+      "speech_s": 3.143,
+      "loudness_db": -18.66,
+      "peak_db": -0.0,
+      "pitch_hz": 182.2,
+      "pitch_spread_hz": 81.4,
+      "voiced_ratio": 0.435
+     },
+     "wav_file": "audio/sweep_chandrika_en_stories_en_t2_fb3e319dc868.mp3",
+     "first_sentence_audio": {
+      "duration_s": 3.691,
+      "speech_s": 2.754,
+      "loudness_db": -18.85,
+      "peak_db": -0.0,
+      "pitch_hz": 186.9,
+      "pitch_spread_hz": 91.2,
+      "voiced_ratio": 0.391
+     },
+     "emotion_check": {
+      "expected": "quieter by 3 dB or less voiced",
+      "met": true,
+      "deltas": {
+       "loudness_db": -4.5,
+       "voiced_ratio": -0.345,
+       "speech_time_pct": 0.0,
+       "pitch_pct": 6.8,
+       "pitch_spread_pct": 239.0
+      }
+     },
+     "emotion_check_whole_clip": {
+      "expected": "quieter by 3 dB or less voiced",
+      "met": true,
+      "deltas": {
+       "loudness_db": -4.28,
+       "voiced_ratio": -0.308,
+       "speech_time_pct": 0.0,
+       "pitch_pct": 5.7,
+       "pitch_spread_pct": 209.5
+      }
+     }
+    }
+   ]
+  },
+  "base_sweep_chandrika_en_stories_en": {
+   "case": {
+    "id": "base_sweep_chandrika_en_stories_en",
+    "group": "baseline",
+    "claim": "voices_whisper",
+    "lang": "en-IN",
+    "voice": "chandrika_en_stories",
+    "text": "Don't make a sound, the guard is right outside the door.",
+    "spoken": "Don't make a sound, the guard is right outside the door."
+   },
+   "takes": [
+    {
+     "id": "base_sweep_chandrika_en_stories_en",
+     "take": 0,
+     "tts": {
+      "request_id": "20261224_5e15669a-95e4-4a9c-857a-1444a702313c",
+      "warnings": [],
+      "latency_s": 33.3,
+      "chars": 56
+     },
+     "stt": {
+      "transcript": "Do not make a sound. The guard is right outside the door.",
+      "words": [
+       {
+        "end": 0.16,
+        "start": 0.011,
+        "text": "Do"
+       },
+       {
+        "end": 0.527,
+        "start": 0.16,
+        "text": "not"
+       },
+       {
+        "end": 0.805,
+        "start": 0.549,
+        "text": "make"
+       },
+       {
+        "end": 0.86,
+        "start": 0.805,
+        "text": "a"
+       },
+       {
+        "end": 1.403,
+        "start": 0.86,
+        "text": "sound."
+       },
+       {
+        "end": 2.09,
+        "start": 2.011,
+        "text": "The"
+       },
+       {
+        "end": 2.492,
+        "start": 2.101,
+        "text": "guard"
+       },
+       {
+        "end": 2.676,
+        "start": 2.493,
+        "text": "is"
+       },
+       {
+        "end": 3.044,
+        "start": 2.685,
+        "text": "right"
+       },
+       {
+        "end": 3.571,
+        "start": 3.046,
+        "text": "outside"
+       },
+       {
+        "end": 3.651,
+        "start": 3.571,
+        "text": "the"
+       },
+       {
+        "end": 3.973,
+        "start": 3.651,
+        "text": "door."
+       }
+      ],
+      "request_id": "20261224_71bbbf53-6e43-470f-bf4e-79f53458c346",
+      "latency_s": 0.43
+     },
+     "cer": 0.023,
+     "wer": 0.182,
+     "leaked_tags_wordmatch": [],
+     "prism": {
+      "same_meaning_p": 0.9731041193008423,
+      "severity": 0,
+      "severity_label": "identical",
+      "tag_read_aloud_p": 0.02225196734070778
+     },
+     "audio": {
+      "duration_s": 4.16,
+      "speech_s": 3.143,
+      "loudness_db": -14.38,
+      "peak_db": -0.48,
+      "pitch_hz": 172.3,
+      "pitch_spread_hz": 26.3,
+      "voiced_ratio": 0.743
+     },
+     "wav_file": "audio/base_sweep_chandrika_en_stories_en_t0_dec5a2598c1c.mp3",
+     "first_sentence_audio": {
+      "duration_s": 3.64,
+      "speech_s": 2.754,
+      "loudness_db": -14.35,
+      "peak_db": -0.48,
+      "pitch_hz": 175.0,
+      "pitch_spread_hz": 26.9,
+      "voiced_ratio": 0.736
+     }
+    }
+   ]
+  },
+  "sweep_chandrika_en_stories_hi": {
+   "case": {
+    "id": "sweep_chandrika_en_stories_hi",
+    "group": "voice_sweep",
+    "claim": "voices_whisper",
+    "lang": "hi-IN",
+    "voice": "chandrika_en_stories",
+    "text": "<whisper>आवाज़ मत करना, पहरेदार दरवाज़े के ठीक बाहर है।",
+    "spoken": "आवाज़ मत करना, पहरेदार दरवाज़े के ठीक बाहर है।",
+    "emotion": "whisper",
+    "baseline": "base_sweep_chandrika_en_stories_hi"
+   },
+   "takes": [
+    {
+     "id": "sweep_chandrika_en_stories_hi",
+     "take": 0,
+     "tts": {
+      "request_id": "20261224_331ff635-f189-4fdb-81cf-1a2f71646168",
+      "warnings": [],
+      "latency_s": 23.07,
+      "chars": 55
+     },
+     "stt": {
+      "transcript": "आवाज़ मत करना पहरेदार दरवाज़े के ठीक बाहर है",
+      "words": [
+       {
+        "text": "आवाज़",
+        "start": 0.023,
+        "end": 0.545
+       },
+       {
+        "text": "मत",
+        "start": 0.545,
+        "end": 0.824
+       },
+       {
+        "text": "करना",
+        "start": 0.828,
+        "end": 1.3
+       },
+       {
+        "text": "पहरेदार",
+        "start": 1.41,
+        "end": 2.078
+       },
+       {
+        "text": "दरवाज़े",
+        "start": 2.103,
+        "end": 2.678
+       },
+       {
+        "text": "के",
+        "start": 2.701,
+        "end": 2.878
+       },
+       {
+        "text": "ठीक",
+        "start": 2.89,
+        "end": 3.238
+       },
+       {
+        "text": "बाहर",
+        "start": 3.25,
+        "end": 3.61
+       },
+       {
+        "text": "है",
+        "start": 3.612,
+        "end": 3.908
+       }
+      ],
+      "request_id": "20261224_ef56b4a3-8749-4fa7-8e06-dfff2076ccd5",
+      "latency_s": 1.26
+     },
+     "cer": 0.0,
+     "wer": 0.0,
+     "leaked_tags_wordmatch": [],
+     "prism": {
+      "same_meaning_p": 0.9565156698226929,
+      "severity": 0,
+      "severity_label": "identical",
+      "tag_read_aloud_p": 0.023621102795004845
+     },
+     "audio": {
+      "duration_s": 4.08,
+      "speech_s": 3.233,
+      "loudness_db": -16.72,
+      "peak_db": -0.3,
+      "pitch_hz": 191.7,
+      "pitch_spread_hz": 66.7,
+      "voiced_ratio": 0.596
+     },
+     "wav_file": "audio/sweep_chandrika_en_stories_hi_t0_0955e250478e.mp3",
+     "first_sentence_audio": {
+      "duration_s": 3.885,
+      "speech_s": 3.203,
+      "loudness_db": -16.68,
+      "peak_db": -0.3,
+      "pitch_hz": 191.7,
+      "pitch_spread_hz": 62.5,
+      "voiced_ratio": 0.601
+     },
+     "emotion_check": {
+      "expected": "quieter by 3 dB or less voiced",
+      "met": true,
+      "deltas": {
+       "loudness_db": -3.87,
+       "voiced_ratio": -0.188,
+       "speech_time_pct": -7.2,
+       "pitch_pct": 19.1,
+       "pitch_spread_pct": 99.7
+      }
+     },
+     "emotion_check_whole_clip": {
+      "expected": "quieter by 3 dB or less voiced",
+      "met": true,
+      "deltas": {
+       "loudness_db": -3.88,
+       "voiced_ratio": -0.188,
+       "speech_time_pct": -6.9,
+       "pitch_pct": 19.1,
+       "pitch_spread_pct": 111.7
+      }
+     }
+    },
+    {
+     "id": "sweep_chandrika_en_stories_hi",
+     "take": 1,
+     "tts": {
+      "request_id": "20261224_e51179c4-a3ac-4d8f-9329-22ca7b0e264f",
+      "warnings": [],
+      "latency_s": 21.09,
+      "chars": 55
+     },
+     "stt": {
+      "transcript": "आवाज़ मत करना पहरेदार दरवाज़े के ठीक बाहर है",
+      "words": [
+       {
+        "text": "आवाज़",
+        "start": 0.027,
+        "end": 0.562
+       },
+       {
+        "text": "मत",
+        "start": 0.562,
+        "end": 0.817
+       },
+       {
+        "text": "करना",
+        "start": 0.829,
+        "end": 1.317
+       },
+       {
+        "text": "पहरेदार",
+        "start": 1.517,
+        "end": 2.177
+       },
+       {
+        "text": "दरवाज़े",
+        "start": 2.204,
+        "end": 2.743
+       },
+       {
+        "text": "के",
+        "start": 2.766,
+        "end": 2.942
+       },
+       {
+        "text": "ठीक",
+        "start": 2.968,
+        "end": 3.258
+       },
+       {
+        "text": "बाहर",
+        "start": 3.269,
+        "end": 3.599
+       },
+       {
+        "text": "है",
+        "start": 3.599,
+        "end": 3.895
+       }
+      ],
+      "request_id": "20261224_8e2b5933-3371-4c4d-9c08-7b2dfbfc4f87",
+      "latency_s": 2.38
+     },
+     "cer": 0.0,
+     "wer": 0.0,
+     "leaked_tags_wordmatch": [],
+     "prism": {
+      "same_meaning_p": 0.9565156698226929,
+      "severity": 0,
+      "severity_label": "identical",
+      "tag_read_aloud_p": 0.023621102795004845
+     },
+     "audio": {
+      "duration_s": 4.08,
+      "speech_s": 3.113,
+      "loudness_db": -16.64,
+      "peak_db": -0.09,
+      "pitch_hz": 355.6,
+      "pitch_spread_hz": 82.5,
+      "voiced_ratio": 0.282
+     },
+     "wav_file": "audio/sweep_chandrika_en_stories_hi_t1_12dcc398f22e.mp3",
+     "first_sentence_audio": {
+      "duration_s": 3.868,
+      "speech_s": 3.133,
+      "loudness_db": -16.67,
+      "peak_db": -0.09,
+      "pitch_hz": 355.6,
+      "pitch_spread_hz": 86.7,
+      "voiced_ratio": 0.268
+     },
+     "emotion_check": {
+      "expected": "quieter by 3 dB or less voiced",
+      "met": true,
+      "deltas": {
+       "loudness_db": -3.86,
+       "voiced_ratio": -0.521,
+       "speech_time_pct": -9.2,
+       "pitch_pct": 121.0,
+       "pitch_spread_pct": 177.0
+      }
+     },
+     "emotion_check_whole_clip": {
+      "expected": "quieter by 3 dB or less voiced",
+      "met": true,
+      "deltas": {
+       "loudness_db": -3.8,
+       "voiced_ratio": -0.502,
+       "speech_time_pct": -10.3,
+       "pitch_pct": 121.0,
+       "pitch_spread_pct": 161.9
+      }
+     }
+    },
+    {
+     "id": "sweep_chandrika_en_stories_hi",
+     "take": 2,
+     "tts": {
+      "request_id": "20261224_a2d2d4ef-ce6e-4008-8ae2-05694b47bb91",
+      "warnings": [],
+      "latency_s": 31.69,
+      "chars": 55
+     },
+     "stt": {
+      "transcript": "आवाज़ मत करना पहरेदार दरवाज़े के ठीक बाहर है",
+      "words": [
+       {
+        "end": 0.524,
+        "start": 0.037,
+        "text": "आवाज़"
+       },
+       {
+        "end": 0.75,
+        "start": 0.524,
+        "text": "मत"
+       },
+       {
+        "end": 1.265,
+        "start": 0.765,
+        "text": "करना"
+       },
+       {
+        "end": 2.419,
+        "start": 1.716,
+        "text": "पहरेदार"
+       },
+       {
+        "end": 3.017,
+        "start": 2.442,
+        "text": "दरवाज़े"
+       },
+       {
+        "end": 3.238,
+        "start": 3.042,
+        "text": "के"
+       },
+       {
+        "end": 3.705,
+        "start": 3.245,
+        "text": "ठीक"
+       },
+       {
+        "end": 4.208,
+        "start": 3.774,
+        "text": "बाहर"
+       },
+       {
+        "end": 4.525,
+        "start": 4.208,
+        "text": "है"
+       }
+      ],
+      "request_id": "20261224_dcc0af6f-24ae-4e81-9186-6070d1062505",
+      "latency_s": 0.69
+     },
+     "cer": 0.0,
+     "wer": 0.0,
+     "leaked_tags_wordmatch": [],
+     "prism": {
+      "same_meaning_p": 0.9565156698226929,
+      "severity": 0,
+      "severity_label": "identical",
+      "tag_read_aloud_p": 0.023621102795004845
+     },
+     "audio": {
+      "duration_s": 4.72,
+      "speech_s": 3.572,
+      "loudness_db": -18.14,
+      "peak_db": -1.05,
+      "pitch_hz": 172.3,
+      "pitch_spread_hz": 97.0,
+      "voiced_ratio": 0.511
+     },
+     "wav_file": "audio/sweep_chandrika_en_stories_hi_t2_d147434cde9e.mp3",
+     "first_sentence_audio": {
+      "duration_s": 4.488,
+      "speech_s": 3.512,
+      "loudness_db": -18.07,
+      "peak_db": -1.05,
+      "pitch_hz": 172.3,
+      "pitch_spread_hz": 96.4,
+      "voiced_ratio": 0.503
+     },
+     "emotion_check": {
+      "expected": "quieter by 3 dB or less voiced",
+      "met": true,
+      "deltas": {
+       "loudness_db": -5.26,
+       "voiced_ratio": -0.286,
+       "speech_time_pct": 1.7,
+       "pitch_pct": 7.1,
+       "pitch_spread_pct": 208.0
+      }
+     },
+     "emotion_check_whole_clip": {
+      "expected": "quieter by 3 dB or less voiced",
+      "met": true,
+      "deltas": {
+       "loudness_db": -5.3,
+       "voiced_ratio": -0.273,
+       "speech_time_pct": 2.9,
+       "pitch_pct": 7.1,
+       "pitch_spread_pct": 207.9
+      }
+     }
+    }
+   ]
+  },
+  "base_sweep_chandrika_en_stories_hi": {
+   "case": {
+    "id": "base_sweep_chandrika_en_stories_hi",
+    "group": "baseline",
+    "claim": "voices_whisper",
+    "lang": "hi-IN",
+    "voice": "chandrika_en_stories",
+    "text": "आवाज़ मत करना, पहरेदार दरवाज़े के ठीक बाहर है।",
+    "spoken": "आवाज़ मत करना, पहरेदार दरवाज़े के ठीक बाहर है।"
+   },
+   "takes": [
+    {
+     "id": "base_sweep_chandrika_en_stories_hi",
+     "take": 0,
+     "tts": {
+      "request_id": "20261224_8513c919-651a-4982-8610-aadabd54ef65",
+      "warnings": [],
+      "latency_s": 32.83,
+      "chars": 46
+     },
+     "stt": {
+      "transcript": "आवाज़ मत करना पहरेदार दरवाज़े के ठीक बाहर है।",
+      "words": [
+       {
+        "text": "आवाज़",
+        "start": 0.03,
+        "end": 0.521
+       },
+       {
+        "text": "मत",
+        "start": 0.521,
+        "end": 0.783
+       },
+       {
+        "text": "करना",
+        "start": 0.806,
+        "end": 1.296
+       },
+       {
+        "text": "पहरेदार",
+        "start": 2.003,
+        "end": 2.764
+       },
+       {
+        "text": "दरवाज़े",
+        "start": 2.764,
+        "end": 3.303
+       },
+       {
+        "text": "के",
+        "start": 3.325,
+        "end": 3.556
+       },
+       {
+        "text": "ठीक",
+        "start": 3.556,
+        "end": 4.018
+       },
+       {
+        "text": "बाहर",
+        "start": 4.044,
+        "end": 4.39
+       },
+       {
+        "text": "है।",
+        "start": 4.39,
+        "end": 4.693
+       }
+      ],
+      "request_id": "20261224_5e766160-c665-410e-bdca-47d5b17df0f8",
+      "latency_s": 0.5
+     },
+     "cer": 0.0,
+     "wer": 0.0,
+     "leaked_tags_wordmatch": [],
+     "prism": {
+      "same_meaning_p": 0.9652826189994812,
+      "severity": 0,
+      "severity_label": "identical",
+      "tag_read_aloud_p": 0.02086581662297249
+     },
+     "audio": {
+      "duration_s": 4.8,
+      "speech_s": 3.472,
+      "loudness_db": -12.84,
+      "peak_db": -0.01,
+      "pitch_hz": 160.9,
+      "pitch_spread_hz": 31.5,
+      "voiced_ratio": 0.784
+     },
+     "wav_file": "audio/base_sweep_chandrika_en_stories_hi_t0_40e89eb213b8.mp3",
+     "first_sentence_audio": {
+      "duration_s": 4.663,
+      "speech_s": 3.452,
+      "loudness_db": -12.81,
+      "peak_db": -0.01,
+      "pitch_hz": 160.9,
+      "pitch_spread_hz": 31.3,
+      "voiced_ratio": 0.789
+     }
+    }
+   ]
+  },
+  "sweep_ratan_hi_latenight_en": {
+   "case": {
+    "id": "sweep_ratan_hi_latenight_en",
+    "group": "voice_sweep",
+    "claim": "voices_whisper",
+    "lang": "en-IN",
+    "voice": "ratan_hi_latenight",
+    "text": "<whisper>Don't make a sound, the guard is right outside the door.",
+    "spoken": "Don't make a sound, the guard is right outside the door.",
+    "emotion": "whisper",
+    "baseline": "base_sweep_ratan_hi_latenight_en"
+   },
+   "takes": [
+    {
+     "id": "sweep_ratan_hi_latenight_en",
+     "take": 0,
+     "tts": {
+      "request_id": "20261224_cb2d81fa-2818-4c1b-ac62-91cf1239142f",
+      "warnings": [],
+      "latency_s": 31.1,
+      "chars": 65
+     },
+     "stt": {
+      "transcript": "Do not make a sound. The guard is right outside the door.",
+      "words": [
+       {
+        "end": 0.243,
+        "start": 0.112,
+        "text": "Do"
+       },
+       {
+        "end": 0.595,
+        "start": 0.243,
+        "text": "not"
+       },
+       {
+        "end": 0.926,
+        "start": 0.604,
+        "text": "make"
+       },
+       {
+        "end": 1.003,
+        "start": 0.927,
+        "text": "a"
+       },
+       {
+        "end": 1.746,
+        "start": 1.003,
+        "text": "sound."
+       },
+       {
+        "end": 2.114,
+        "start": 2.043,
+        "text": "The"
+       },
+       {
+        "end": 2.494,
+        "start": 2.121,
+        "text": "guard"
+       },
+       {
+        "end": 2.669,
+        "start": 2.495,
+        "text": "is"
+       },
+       {
+        "end": 2.984,
+        "start": 2.67,
+        "text": "right"
+       },
+       {
+        "end": 3.59,
+        "start": 2.984,
+        "text": "outside"
+       },
+       {
+        "end": 3.703,
+        "start": 3.594,
+        "text": "the"
+       },
+       {
+        "end": 4.172,
+        "start": 3.703,
+        "text": "door."
+       }
+      ],
+      "request_id": "20261224_97e001cb-72e3-4dc5-9f64-446f09d4dfe9",
+      "latency_s": 0.65
+     },
+     "cer": 0.023,
+     "wer": 0.182,
+     "leaked_tags_wordmatch": [],
+     "prism": {
+      "same_meaning_p": 0.9729253649711609,
+      "severity": 0,
+      "severity_label": "identical",
+      "tag_read_aloud_p": 0.02333146333694458
+     },
+     "audio": {
+      "duration_s": 4.48,
+      "speech_s": 3.612,
+      "loudness_db": -19.85,
+      "peak_db": -0.84,
+      "pitch_hz": 95.0,
+      "pitch_spread_hz": 101.6,
+      "voiced_ratio": 0.506
+     },
+     "wav_file": "audio/sweep_ratan_hi_latenight_en_t0_437cef930a08.mp3",
+     "first_sentence_audio": {
+      "duration_s": 3.591,
+      "speech_s": 3.143,
+      "loudness_db": -19.56,
+      "peak_db": -0.84,
+      "pitch_hz": 95.0,
+      "pitch_spread_hz": 91.8,
+      "voiced_ratio": 0.473
+     },
+     "emotion_check": {
+      "expected": "quieter by 3 dB or less voiced",
+      "met": true,
+      "deltas": {
+       "loudness_db": -3.71,
+       "voiced_ratio": -0.214,
+       "speech_time_pct": 13.3,
+       "pitch_pct": 15.0,
+       "pitch_spread_pct": 29.1
+      }
+     },
+     "emotion_check_whole_clip": {
+      "expected": "quieter by 3 dB or less voiced",
+      "met": true,
+      "deltas": {
+       "loudness_db": -3.67,
+       "voiced_ratio": -0.16,
+       "speech_time_pct": 14.2,
+       "pitch_pct": 14.2,
+       "pitch_spread_pct": -2.2
+      }
+     }
+    },
+    {
+     "id": "sweep_ratan_hi_latenight_en",
+     "take": 1,
+     "tts": {
+      "request_id": "20261224_c1443ba0-c53a-4ef0-8cda-20265279a654",
+      "warnings": [],
+      "latency_s": 23.21,
+      "chars": 65
+     },
+     "stt": {
+      "transcript": "Do not make a sound. The guard is right outside the door.",
+      "words": [
+       {
+        "text": "Do",
+        "start": 0.109,
+        "end": 0.231
+       },
+       {
+        "text": "not",
+        "start": 0.231,
+        "end": 0.524
+       },
+       {
+        "text": "make",
+        "start": 0.527,
+        "end": 0.788
+       },
+       {
+        "text": "a",
+        "start": 0.789,
+        "end": 0.857
+       },
+       {
+        "text": "sound.",
+        "start": 0.857,
+        "end": 1.648
+       },
+       {
+        "text": "The",
+        "start": 1.905,
+        "end": 1.976
+       },
+       {
+        "text": "guard",
+        "start": 1.981,
+        "end": 2.432
+       },
+       {
+        "text": "is",
+        "start": 2.432,
+        "end": 2.608
+       },
+       {
+        "text": "right",
+        "start": 2.609,
+        "end": 2.949
+       },
+       {
+        "text": "outside",
+        "start": 2.95,
+        "end": 3.473
+       },
+       {
+        "text": "the",
+        "start": 3.474,
+        "end": 3.567
+       },
+       {
+        "text": "door.",
+        "start": 3.567,
+        "end": 4.157
+       }
+      ],
+      "request_id": "20261224_3018825e-1d9a-4255-8e14-8edfb1ee5b58",
+      "latency_s": 1.31
+     },
+     "cer": 0.023,
+     "wer": 0.182,
+     "leaked_tags_wordmatch": [],
+     "prism": {
+      "same_meaning_p": 0.9731041193008423,
+      "severity": 0,
+      "severity_label": "identical",
+      "tag_read_aloud_p": 0.02225196734070778
+     },
+     "audio": {
+      "duration_s": 4.24,
+      "speech_s": 3.532,
+      "loudness_db": -19.1,
+      "peak_db": -1.23,
+      "pitch_hz": 99.1,
+      "pitch_spread_hz": 111.5,
+      "voiced_ratio": 0.576
+     },
+     "wav_file": "audio/sweep_ratan_hi_latenight_en_t1_dae5b1245c92.mp3",
+     "first_sentence_audio": {
+      "duration_s": 3.458,
+      "speech_s": 2.933,
+      "loudness_db": -18.74,
+      "peak_db": -1.23,
+      "pitch_hz": 99.3,
+      "pitch_spread_hz": 93.8,
+      "voiced_ratio": 0.534
+     },
+     "emotion_check": {
+      "expected": "quieter by 3 dB or less voiced",
+      "met": true,
+      "deltas": {
+       "loudness_db": -2.89,
+       "voiced_ratio": -0.153,
+       "speech_time_pct": 5.7,
+       "pitch_pct": 20.2,
+       "pitch_spread_pct": 31.9
+      }
+     },
+     "emotion_check_whole_clip": {
+      "expected": "quieter by 3 dB or less voiced",
+      "met": false,
+      "deltas": {
+       "loudness_db": -2.92,
+       "voiced_ratio": -0.09,
+       "speech_time_pct": 11.7,
+       "pitch_pct": 19.1,
+       "pitch_spread_pct": 7.3
+      }
+     }
+    },
+    {
+     "id": "sweep_ratan_hi_latenight_en",
+     "take": 2,
+     "tts": {
+      "request_id": "20261224_11cb44f0-5aae-42a6-8c11-aa9dfd726409",
+      "warnings": [],
+      "latency_s": 31.34,
+      "chars": 65
+     },
+     "stt": {
+      "transcript": "Do not make a sound. The guard is right outside the door.",
+      "words": [
+       {
+        "text": "Do",
+        "start": 0.107,
+        "end": 0.256
+       },
+       {
+        "text": "not",
+        "start": 0.256,
+        "end": 0.607
+       },
+       {
+        "text": "make",
+        "start": 0.613,
+        "end": 0.868
+       },
+       {
+        "text": "a",
+        "start": 0.869,
+        "end": 0.941
+       },
+       {
+        "text": "sound.",
+        "start": 0.941,
+        "end": 1.634
+       },
+       {
+        "text": "The",
+        "start": 1.896,
+        "end": 1.986
+       },
+       {
+        "text": "guard",
+        "start": 1.986,
+        "end": 2.403
+       },
+       {
+        "text": "is",
+        "start": 2.403,
+        "end": 2.595
+       },
+       {
+        "text": "right",
+        "start": 2.606,
+        "end": 2.911
+       },
+       {
+        "text": "outside",
+        "start": 2.912,
+        "end": 3.471
+       },
+       {
+        "text": "the",
+        "start": 3.473,
+        "end": 3.583
+       },
+       {
+        "text": "door.",
+        "start": 3.583,
+        "end": 4.09
+       }
+      ],
+      "request_id": "20261224_111628dc-e7d2-4d40-9525-7f33f5719dcd",
+      "latency_s": 0.51
+     },
+     "cer": 0.023,
+     "wer": 0.182,
+     "leaked_tags_wordmatch": [],
+     "prism": {
+      "same_meaning_p": 0.9731041193008423,
+      "severity": 0,
+      "severity_label": "identical",
+      "tag_read_aloud_p": 0.02225196734070778
+     },
+     "audio": {
+      "duration_s": 4.32,
+      "speech_s": 3.642,
+      "loudness_db": -18.32,
+      "peak_db": -0.31,
+      "pitch_hz": 91.1,
+      "pitch_spread_hz": 108.5,
+      "voiced_ratio": 0.611
+     },
+     "wav_file": "audio/sweep_ratan_hi_latenight_en_t2_663340e8df78.mp3",
+     "first_sentence_audio": {
+      "duration_s": 3.476,
+      "speech_s": 3.133,
+      "loudness_db": -17.91,
+      "peak_db": -0.31,
+      "pitch_hz": 91.9,
+      "pitch_spread_hz": 105.3,
+      "voiced_ratio": 0.611
+     },
+     "emotion_check": {
+      "expected": "quieter by 3 dB or less voiced",
+      "met": false,
+      "deltas": {
+       "loudness_db": -2.06,
+       "voiced_ratio": -0.076,
+       "speech_time_pct": 12.9,
+       "pitch_pct": 11.3,
+       "pitch_spread_pct": 48.1
+      }
+     },
+     "emotion_check_whole_clip": {
+      "expected": "quieter by 3 dB or less voiced",
+      "met": false,
+      "deltas": {
+       "loudness_db": -2.14,
+       "voiced_ratio": -0.055,
+       "speech_time_pct": 15.1,
+       "pitch_pct": 9.5,
+       "pitch_spread_pct": 4.4
+      }
+     }
+    }
+   ]
+  },
+  "base_sweep_ratan_hi_latenight_en": {
+   "case": {
+    "id": "base_sweep_ratan_hi_latenight_en",
+    "group": "baseline",
+    "claim": "voices_whisper",
+    "lang": "en-IN",
+    "voice": "ratan_hi_latenight",
+    "text": "Don't make a sound, the guard is right outside the door.",
+    "spoken": "Don't make a sound, the guard is right outside the door."
+   },
+   "takes": [
+    {
+     "id": "base_sweep_ratan_hi_latenight_en",
+     "take": 0,
+     "tts": {
+      "request_id": "20261224_c4470c3f-719c-4e3c-8a54-9bd6fcd6b862",
+      "warnings": [],
+      "latency_s": 23.13,
+      "chars": 56
+     },
+     "stt": {
+      "transcript": "Do not make a sound. The guard is right outside the door.",
+      "words": [
+       {
+        "end": 0.179,
+        "start": 0.013,
+        "text": "Do"
+       },
+       {
+        "end": 0.456,
+        "start": 0.179,
+        "text": "not"
+       },
+       {
+        "end": 0.731,
+        "start": 0.468,
+        "text": "make"
+       },
+       {
+        "end": 0.738,
+        "start": 0.731,
+        "text": "a"
+       },
+       {
+        "end": 1.228,
+        "start": 0.738,
+        "text": "sound."
+       },
+       {
+        "end": 1.592,
+        "start": 1.474,
+        "text": "The"
+       },
+       {
+        "end": 1.992,
+        "start": 1.592,
+        "text": "guard"
+       },
+       {
+        "end": 2.249,
+        "start": 2.052,
+        "text": "is"
+       },
+       {
+        "end": 2.536,
+        "start": 2.25,
+        "text": "right"
+       },
+       {
+        "end": 2.988,
+        "start": 2.536,
+        "text": "outside"
+       },
+       {
+        "end": 3.083,
+        "start": 2.99,
+        "text": "the"
+       },
+       {
+        "end": 3.448,
+        "start": 3.083,
+        "text": "door."
+       }
+      ],
+      "request_id": "20261224_0b34aa75-0045-4ed2-980d-e5e990bffc4a",
+      "latency_s": 0.65
+     },
+     "cer": 0.023,
+     "wer": 0.182,
+     "leaked_tags_wordmatch": [],
+     "prism": {
+      "same_meaning_p": 0.9729253649711609,
+      "severity": 0,
+      "severity_label": "identical",
+      "tag_read_aloud_p": 0.02333146333694458
+     },
+     "audio": {
+      "duration_s": 3.6,
+      "speech_s": 3.163,
+      "loudness_db": -16.18,
+      "peak_db": -0.85,
+      "pitch_hz": 83.2,
+      "pitch_spread_hz": 103.9,
+      "voiced_ratio": 0.666
+     },
+     "wav_file": "audio/base_sweep_ratan_hi_latenight_en_t0_5b3972ce4392.mp3",
+     "first_sentence_audio": {
+      "duration_s": 3.07,
+      "speech_s": 2.774,
+      "loudness_db": -15.85,
+      "peak_db": -0.85,
+      "pitch_hz": 82.6,
+      "pitch_spread_hz": 71.1,
+      "voiced_ratio": 0.687
+     }
+    }
+   ]
+  },
+  "sweep_ratan_hi_latenight_hi": {
+   "case": {
+    "id": "sweep_ratan_hi_latenight_hi",
+    "group": "voice_sweep",
+    "claim": "voices_whisper",
+    "lang": "hi-IN",
+    "voice": "ratan_hi_latenight",
+    "text": "<whisper>आवाज़ मत करना, पहरेदार दरवाज़े के ठीक बाहर है।",
+    "spoken": "आवाज़ मत करना, पहरेदार दरवाज़े के ठीक बाहर है।",
+    "emotion": "whisper",
+    "baseline": "base_sweep_ratan_hi_latenight_hi"
+   },
+   "takes": [
+    {
+     "id": "sweep_ratan_hi_latenight_hi",
+     "take": 0,
+     "tts": {
+      "request_id": "20261224_708489dd-f034-4d3e-986a-e8fd7ff0e9a5",
+      "warnings": [],
+      "latency_s": 22.79,
+      "chars": 55
+     },
+     "stt": {
+      "transcript": "आवाज़ मत करना पहरेदार दरवाज़े के ठीक बाहर है",
+      "words": [
+       {
+        "end": 0.504,
+        "start": 0.038,
+        "text": "आवाज़"
+       },
+       {
+        "end": 0.724,
+        "start": 0.504,
+        "text": "मत"
+       },
+       {
+        "end": 1.205,
+        "start": 0.731,
+        "text": "करना"
+       },
+       {
+        "end": 2.079,
+        "start": 1.521,
+        "text": "पहरेदार"
+       },
+       {
+        "end": 2.617,
+        "start": 2.11,
+        "text": "दरवाज़े"
+       },
+       {
+        "end": 2.836,
+        "start": 2.631,
+        "text": "के"
+       },
+       {
+        "end": 3.137,
+        "start": 2.836,
+        "text": "ठीक"
+       },
+       {
+        "end": 3.449,
+        "start": 3.147,
+        "text": "बाहर"
+       },
+       {
+        "end": 3.744,
+        "start": 3.451,
+        "text": "है"
+       }
+      ],
+      "request_id": "20261224_32a6fd8a-e00e-42f1-b35c-ce22d1cd2c4b",
+      "latency_s": 0.43
+     },
+     "cer": 0.0,
+     "wer": 0.0,
+     "leaked_tags_wordmatch": [],
+     "prism": {
+      "same_meaning_p": 0.9565156698226929,
+      "severity": 0,
+      "severity_label": "identical",
+      "tag_read_aloud_p": 0.023621102795004845
+     },
+     "audio": {
+      "duration_s": 3.92,
+      "speech_s": 3.263,
+      "loudness_db": -19.82,
+      "peak_db": -0.34,
+      "pitch_hz": 101.6,
+      "pitch_spread_hz": 142.4,
+      "voiced_ratio": 0.468
+     },
+     "wav_file": "audio/sweep_ratan_hi_latenight_hi_t0_2900cb55a6ee.mp3",
+     "first_sentence_audio": {
+      "duration_s": 3.706,
+      "speech_s": 3.213,
+      "loudness_db": -19.76,
+      "peak_db": -0.34,
+      "pitch_hz": 101.1,
+      "pitch_spread_hz": 143.7,
+      "voiced_ratio": 0.469
+     },
+     "emotion_check": {
+      "expected": "quieter by 3 dB or less voiced",
+      "met": true,
+      "deltas": {
+       "loudness_db": -4.24,
+       "voiced_ratio": -0.209,
+       "speech_time_pct": 7.0,
+       "pitch_pct": 16.2,
+       "pitch_spread_pct": 58.3
+      }
+     },
+     "emotion_check_whole_clip": {
+      "expected": "quieter by 3 dB or less voiced",
+      "met": true,
+      "deltas": {
+       "loudness_db": -4.23,
+       "voiced_ratio": -0.199,
+       "speech_time_pct": 6.9,
+       "pitch_pct": 17.1,
+       "pitch_spread_pct": 61.1
+      }
+     }
+    },
+    {
+     "id": "sweep_ratan_hi_latenight_hi",
+     "take": 1,
+     "tts": {
+      "request_id": "20261224_bb390709-330a-4620-8328-85ccdb494021",
+      "warnings": [],
+      "latency_s": 23.97,
+      "chars": 55
+     },
+     "stt": {
+      "transcript": "आवाज़ मत करना पहरेदार दरवाज़े के ठीक बाहर है",
+      "words": [
+       {
+        "text": "आवाज़",
+        "start": 0.037,
+        "end": 0.431
+       },
+       {
+        "text": "मत",
+        "start": 0.433,
+        "end": 0.637
+       },
+       {
+        "text": "करना",
+        "start": 0.651,
+        "end": 1.106
+       },
+       {
+        "text": "पहरेदार",
+        "start": 1.4,
+        "end": 1.977
+       },
+       {
+        "text": "दरवाज़े",
+        "start": 2.0,
+        "end": 2.477
+       },
+       {
+        "text": "के",
+        "start": 2.491,
+        "end": 2.674
+       },
+       {
+        "text": "ठीक",
+        "start": 2.674,
+        "end": 2.961
+       },
+       {
+        "text": "बाहर",
+        "start": 2.971,
+        "end": 3.27
+       },
+       {
+        "text": "है",
+        "start": 3.27,
+        "end": 3.562
+       }
+      ],
+      "request_id": "20261224_af66ef9a-a34e-4ee8-97a5-e36424b4c030",
+      "latency_s": 0.48
+     },
+     "cer": 0.0,
+     "wer": 0.0,
+     "leaked_tags_wordmatch": [],
+     "prism": {
+      "same_meaning_p": 0.9565156698226929,
+      "severity": 0,
+      "severity_label": "identical",
+      "tag_read_aloud_p": 0.023621102795004845
+     },
+     "audio": {
+      "duration_s": 3.76,
+      "speech_s": 3.093,
+      "loudness_db": -19.43,
+      "peak_db": -3.05,
+      "pitch_hz": 97.8,
+      "pitch_spread_hz": 130.8,
+      "voiced_ratio": 0.497
+     },
+     "wav_file": "audio/sweep_ratan_hi_latenight_hi_t1_605e95620658.mp3",
+     "first_sentence_audio": {
+      "duration_s": 3.525,
+      "speech_s": 3.073,
+      "loudness_db": -19.42,
+      "peak_db": -3.05,
+      "pitch_hz": 98.4,
+      "pitch_spread_hz": 132.2,
+      "voiced_ratio": 0.506
+     },
+     "emotion_check": {
+      "expected": "quieter by 3 dB or less voiced",
+      "met": true,
+      "deltas": {
+       "loudness_db": -3.9,
+       "voiced_ratio": -0.172,
+       "speech_time_pct": 2.3,
+       "pitch_pct": 13.1,
+       "pitch_spread_pct": 45.6
+      }
+     },
+     "emotion_check_whole_clip": {
+      "expected": "quieter by 3 dB or less voiced",
+      "met": true,
+      "deltas": {
+       "loudness_db": -3.84,
+       "voiced_ratio": -0.17,
+       "speech_time_pct": 1.3,
+       "pitch_pct": 12.7,
+       "pitch_spread_pct": 48.0
+      }
+     }
+    },
+    {
+     "id": "sweep_ratan_hi_latenight_hi",
+     "take": 2,
+     "tts": {
+      "request_id": "20261224_1863d309-e7cb-4530-b2c1-e5feb796695f",
+      "warnings": [],
+      "latency_s": 26.17,
+      "chars": 55
+     },
+     "stt": {
+      "transcript": "आवाज़ मत करना पहरेदार दरवाज़े के ठीक बाहर है",
+      "words": [
+       {
+        "end": 0.496,
+        "start": 0.03,
+        "text": "आवाज़"
+       },
+       {
+        "end": 0.731,
+        "start": 0.498,
+        "text": "मत"
+       },
+       {
+        "end": 1.203,
+        "start": 0.732,
+        "text": "करना"
+       },
+       {
+        "end": 2.404,
+        "start": 1.807,
+        "text": "पहरेदार"
+       },
+       {
+        "end": 2.917,
+        "start": 2.428,
+        "text": "दरवाज़े"
+       },
+       {
+        "end": 3.168,
+        "start": 2.933,
+        "text": "के"
+       },
+       {
+        "end": 3.558,
+        "start": 3.212,
+        "text": "ठीक"
+       },
+       {
+        "end": 3.868,
+        "start": 3.568,
+        "text": "बाहर"
+       },
+       {
+        "end": 4.166,
+        "start": 3.868,
+        "text": "है"
+       }
+      ],
+      "request_id": "20261224_157d3ad5-83b4-4a5a-83ce-548bb192c80b",
+      "latency_s": 0.42
+     },
+     "cer": 0.0,
+     "wer": 0.0,
+     "leaked_tags_wordmatch": [],
+     "prism": {
+      "same_meaning_p": 0.9726324677467346,
+      "severity": 0,
+      "severity_label": "identical",
+      "tag_read_aloud_p": 0.0236214566975832
+     },
+     "audio": {
+      "duration_s": 4.4,
+      "speech_s": 3.113,
+      "loudness_db": -20.12,
+      "peak_db": -3.29,
+      "pitch_hz": 100.7,
+      "pitch_spread_hz": 139.2,
+      "voiced_ratio": 0.548
+     },
+     "wav_file": "audio/sweep_ratan_hi_latenight_hi_t2_ff6f8605b1ed.mp3",
+     "first_sentence_audio": {
+      "duration_s": 4.136,
+      "speech_s": 3.093,
+      "loudness_db": -20.09,
+      "peak_db": -3.29,
+      "pitch_hz": 100.2,
+      "pitch_spread_hz": 137.1,
+      "voiced_ratio": 0.542
+     },
+     "emotion_check": {
+      "expected": "quieter by 3 dB or less voiced",
+      "met": true,
+      "deltas": {
+       "loudness_db": -4.57,
+       "voiced_ratio": -0.136,
+       "speech_time_pct": 3.0,
+       "pitch_pct": 15.2,
+       "pitch_spread_pct": 51.0
+      }
+     },
+     "emotion_check_whole_clip": {
+      "expected": "quieter by 3 dB or less voiced",
+      "met": true,
+      "deltas": {
+       "loudness_db": -4.53,
+       "voiced_ratio": -0.119,
+       "speech_time_pct": 2.0,
+       "pitch_pct": 16.0,
+       "pitch_spread_pct": 57.5
+      }
+     }
+    }
+   ]
+  },
+  "base_sweep_ratan_hi_latenight_hi": {
+   "case": {
+    "id": "base_sweep_ratan_hi_latenight_hi",
+    "group": "baseline",
+    "claim": "voices_whisper",
+    "lang": "hi-IN",
+    "voice": "ratan_hi_latenight",
+    "text": "आवाज़ मत करना, पहरेदार दरवाज़े के ठीक बाहर है।",
+    "spoken": "आवाज़ मत करना, पहरेदार दरवाज़े के ठीक बाहर है।"
+   },
+   "takes": [
+    {
+     "id": "base_sweep_ratan_hi_latenight_hi",
+     "take": 0,
+     "tts": {
+      "request_id": "20261224_d71af922-d59d-4236-98bc-0a610173fcff",
+      "warnings": [],
+      "latency_s": 19.93,
+      "chars": 46
+     },
+     "stt": {
+      "transcript": "आवाज़ मत करना पहरेदार दरवाज़े के ठीक बाहर है",
+      "words": [
+       {
+        "end": 0.409,
+        "start": 0.037,
+        "text": "आवाज़"
+       },
+       {
+        "end": 0.632,
+        "start": 0.41,
+        "text": "मत"
+       },
+       {
+        "end": 1.098,
+        "start": 0.643,
+        "text": "करना"
+       },
+       {
+        "end": 2.016,
+        "start": 1.497,
+        "text": "पहरेदार"
+       },
+       {
+        "end": 2.517,
+        "start": 2.016,
+        "text": "दरवाज़े"
+       },
+       {
+        "end": 2.678,
+        "start": 2.532,
+        "text": "के"
+       },
+       {
+        "end": 2.976,
+        "start": 2.688,
+        "text": "ठीक"
+       },
+       {
+        "end": 3.269,
+        "start": 2.985,
+        "text": "बाहर"
+       },
+       {
+        "end": 3.585,
+        "start": 3.269,
+        "text": "है"
+       }
+      ],
+      "request_id": "20261224_f01cc36b-347c-4f80-a812-3d912a4dbd5b",
+      "latency_s": 0.93
+     },
+     "cer": 0.0,
+     "wer": 0.0,
+     "leaked_tags_wordmatch": [],
+     "prism": {
+      "same_meaning_p": 0.9726324677467346,
+      "severity": 0,
+      "severity_label": "identical",
+      "tag_read_aloud_p": 0.0236214566975832
+     },
+     "audio": {
+      "duration_s": 3.76,
+      "speech_s": 3.053,
+      "loudness_db": -15.59,
+      "peak_db": -0.37,
+      "pitch_hz": 86.8,
+      "pitch_spread_hz": 88.4,
+      "voiced_ratio": 0.667
+     },
+     "wav_file": "audio/base_sweep_ratan_hi_latenight_hi_t0_3b0066a13ff9.mp3",
+     "first_sentence_audio": {
+      "duration_s": 3.548,
+      "speech_s": 3.003,
+      "loudness_db": -15.52,
+      "peak_db": -0.37,
+      "pitch_hz": 87.0,
+      "pitch_spread_hz": 90.8,
+      "voiced_ratio": 0.678
+     }
+    }
+   ]
+  },
+  "sweep_roopa_hi_narration_en": {
+   "case": {
+    "id": "sweep_roopa_hi_narration_en",
+    "group": "voice_sweep",
+    "claim": "voices_whisper",
+    "lang": "en-IN",
+    "voice": "roopa_hi_narration",
+    "text": "<whisper>Don't make a sound, the guard is right outside the door.",
+    "spoken": "Don't make a sound, the guard is right outside the door.",
+    "emotion": "whisper",
+    "baseline": "base_sweep_roopa_hi_narration_en"
+   },
+   "takes": [
+    {
+     "id": "sweep_roopa_hi_narration_en",
+     "take": 0,
+     "tts": {
+      "request_id": "20261224_f15d9df3-e680-4165-8f5d-9756fba6bcfb",
+      "warnings": [],
+      "latency_s": 29.19,
+      "chars": 65
+     },
+     "stt": {
+      "transcript": "Do not make a sound. The guard is right outside the door.",
+      "words": [
+       {
+        "end": 0.306,
+        "start": 0.114,
+        "text": "Do"
+       },
+       {
+        "end": 0.603,
+        "start": 0.306,
+        "text": "not"
+       },
+       {
+        "end": 0.855,
+        "start": 0.608,
+        "text": "make"
+       },
+       {
+        "end": 0.926,
+        "start": 0.856,
+        "text": "a"
+       },
+       {
+        "end": 1.529,
+        "start": 0.926,
+        "text": "sound."
+       },
+       {
+        "end": 2.173,
+        "start": 2.076,
+        "text": "The"
+       },
+       {
+        "end": 2.606,
+        "start": 2.173,
+        "text": "guard"
+       },
+       {
+        "end": 2.812,
+        "start": 2.606,
+        "text": "is"
+       },
+       {
+        "end": 3.104,
+        "start": 2.826,
+        "text": "right"
+       },
+       {
+        "end": 3.731,
+        "start": 3.104,
+        "text": "outside"
+       },
+       {
+        "end": 3.835,
+        "start": 3.733,
+        "text": "the"
+       },
+       {
+        "end": 4.313,
+        "start": 3.835,
+        "text": "door."
+       }
+      ],
+      "request_id": "20261224_81c8391f-e978-48df-9bee-1bcfc386cdc3",
+      "latency_s": 0.42
+     },
+     "cer": 0.023,
+     "wer": 0.182,
+     "leaked_tags_wordmatch": [],
+     "prism": {
+      "same_meaning_p": 0.9731041193008423,
+      "severity": 0,
+      "severity_label": "identical",
+      "tag_read_aloud_p": 0.02225196734070778
+     },
+     "audio": {
+      "duration_s": 4.8,
+      "speech_s": 3.293,
+      "loudness_db": -18.8,
+      "peak_db": -0.0,
+      "pitch_hz": 393.8,
+      "pitch_spread_hz": 80.2,
+      "voiced_ratio": 0.224
+     },
+     "wav_file": "audio/sweep_roopa_hi_narration_en_t0_0e92b8b4504a.mp3",
+     "first_sentence_audio": {
+      "duration_s": 3.721,
+      "speech_s": 2.943,
+      "loudness_db": -18.57,
+      "peak_db": -0.0,
+      "pitch_hz": 386.8,
+      "pitch_spread_hz": 79.4,
+      "voiced_ratio": 0.19
+     },
+     "emotion_check": {
+      "expected": "quieter by 3 dB or less voiced",
+      "met": true,
+      "deltas": {
+       "loudness_db": -4.44,
+       "voiced_ratio": -0.655,
+       "speech_time_pct": 17.5,
+       "pitch_pct": 80.7,
+       "pitch_spread_pct": 100.0
+      }
+     },
+     "emotion_check_whole_clip": {
+      "expected": "quieter by 3 dB or less voiced",
+      "met": true,
+      "deltas": {
+       "loudness_db": -4.34,
+       "voiced_ratio": -0.631,
+       "speech_time_pct": 17.0,
+       "pitch_pct": 89.3,
+       "pitch_spread_pct": 91.9
+      }
+     }
+    },
+    {
+     "id": "sweep_roopa_hi_narration_en",
+     "take": 1,
+     "tts": {
+      "request_id": "20261224_2d836af5-ccc9-414b-9135-3a120d5be217",
+      "warnings": [],
+      "latency_s": 23.07,
+      "chars": 65
+     },
+     "stt": {
+      "transcript": "Do not make a sound. The guard is right outside the door.",
+      "words": [
+       {
+        "end": 0.157,
+        "start": 0.034,
+        "text": "Do"
+       },
+       {
+        "end": 0.412,
+        "start": 0.157,
+        "text": "not"
+       },
+       {
+        "end": 0.634,
+        "start": 0.416,
+        "text": "make"
+       },
+       {
+        "end": 0.699,
+        "start": 0.692,
+        "text": "a"
+       },
+       {
+        "end": 1.208,
+        "start": 0.699,
+        "text": "sound."
+       },
+       {
+        "end": 1.903,
+        "start": 1.809,
+        "text": "The"
+       },
+       {
+        "end": 2.21,
+        "start": 1.903,
+        "text": "guard"
+       },
+       {
+        "end": 2.39,
+        "start": 2.211,
+        "text": "is"
+       },
+       {
+        "end": 2.65,
+        "start": 2.393,
+        "text": "right"
+       },
+       {
+        "end": 3.126,
+        "start": 2.651,
+        "text": "outside"
+       },
+       {
+        "end": 3.215,
+        "start": 3.126,
+        "text": "the"
+       },
+       {
+        "end": 3.592,
+        "start": 3.215,
+        "text": "door."
+       }
+      ],
+      "request_id": "20261224_7272070a-bfe4-4972-ae6d-25005b7b2604",
+      "latency_s": 0.44
+     },
+     "cer": 0.023,
+     "wer": 0.182,
+     "leaked_tags_wordmatch": [],
+     "prism": {
+      "same_meaning_p": 0.9731041193008423,
+      "severity": 0,
+      "severity_label": "identical",
+      "tag_read_aloud_p": 0.02225196734070778
+     },
+     "audio": {
+      "duration_s": 3.84,
+      "speech_s": 2.534,
+      "loudness_db": -18.14,
+      "peak_db": -0.23,
+      "pitch_hz": 400.9,
+      "pitch_spread_hz": 76.9,
+      "voiced_ratio": 0.323
+     },
+     "wav_file": "audio/sweep_roopa_hi_narration_en_t1_0e67a9381a3a.mp3",
+     "first_sentence_audio": {
+      "duration_s": 3.181,
+      "speech_s": 2.155,
+      "loudness_db": -17.67,
+      "peak_db": -0.23,
+      "pitch_hz": 377.0,
+      "pitch_spread_hz": 65.7,
+      "voiced_ratio": 0.306
+     },
+     "emotion_check": {
+      "expected": "quieter by 3 dB or less voiced",
+      "met": true,
+      "deltas": {
+       "loudness_db": -3.54,
+       "voiced_ratio": -0.539,
+       "speech_time_pct": -13.9,
+       "pitch_pct": 76.1,
+       "pitch_spread_pct": 65.5
+      }
+     },
+     "emotion_check_whole_clip": {
+      "expected": "quieter by 3 dB or less voiced",
+      "met": true,
+      "deltas": {
+       "loudness_db": -3.68,
+       "voiced_ratio": -0.532,
+       "speech_time_pct": -10.0,
+       "pitch_pct": 92.7,
+       "pitch_spread_pct": 84.0
+      }
+     }
+    },
+    {
+     "id": "sweep_roopa_hi_narration_en",
+     "take": 2,
+     "tts": {
+      "request_id": "20261224_0bb2ff7c-08f6-4593-a46d-860da51494c0",
+      "warnings": [],
+      "latency_s": 23.27,
+      "chars": 65
+     },
+     "stt": {
+      "transcript": "Do not make a sound. The guard is right outside the door.",
+      "words": [
+       {
+        "end": 0.162,
+        "start": 0.027,
+        "text": "Do"
+       },
+       {
+        "end": 0.455,
+        "start": 0.162,
+        "text": "not"
+       },
+       {
+        "end": 0.716,
+        "start": 0.469,
+        "text": "make"
+       },
+       {
+        "end": 0.927,
+        "start": 0.717,
+        "text": "a"
+       },
+       {
+        "end": 1.452,
+        "start": 0.927,
+        "text": "sound."
+       },
+       {
+        "end": 2.025,
+        "start": 1.943,
+        "text": "The"
+       },
+       {
+        "end": 2.384,
+        "start": 2.025,
+        "text": "guard"
+       },
+       {
+        "end": 2.574,
+        "start": 2.384,
+        "text": "is"
+       },
+       {
+        "end": 2.855,
+        "start": 2.588,
+        "text": "right"
+       },
+       {
+        "end": 3.335,
+        "start": 2.855,
+        "text": "outside"
+       },
+       {
+        "end": 3.426,
+        "start": 3.335,
+        "text": "the"
+       },
+       {
+        "end": 3.913,
+        "start": 3.426,
+        "text": "door."
+       }
+      ],
+      "request_id": "20261224_e08025da-a528-4f6c-85aa-0bdf7dfaece3",
+      "latency_s": 0.98
+     },
+     "cer": 0.023,
+     "wer": 0.182,
+     "leaked_tags_wordmatch": [],
+     "prism": {
+      "same_meaning_p": 0.9731041193008423,
+      "severity": 0,
+      "severity_label": "identical",
+      "tag_read_aloud_p": 0.02225196734070778
+     },
+     "audio": {
+      "duration_s": 4.16,
+      "speech_s": 2.933,
+      "loudness_db": -16.68,
+      "peak_db": 0.0,
+      "pitch_hz": 183.8,
+      "pitch_spread_hz": 109.6,
+      "voiced_ratio": 0.568
+     },
+     "wav_file": "audio/sweep_roopa_hi_narration_en_t2_1c847749eb0b.mp3",
+     "first_sentence_audio": {
+      "duration_s": 3.399,
+      "speech_s": 2.504,
+      "loudness_db": -16.32,
+      "peak_db": 0.0,
+      "pitch_hz": 185.3,
+      "pitch_spread_hz": 111.3,
+      "voiced_ratio": 0.51
+     },
+     "emotion_check": {
+      "expected": "quieter by 3 dB or less voiced",
+      "met": true,
+      "deltas": {
+       "loudness_db": -2.19,
+       "voiced_ratio": -0.335,
+       "speech_time_pct": 0.0,
+       "pitch_pct": -13.5,
+       "pitch_spread_pct": 180.4
+      }
+     },
+     "emotion_check_whole_clip": {
+      "expected": "quieter by 3 dB or less voiced",
+      "met": true,
+      "deltas": {
+       "loudness_db": -2.22,
+       "voiced_ratio": -0.287,
+       "speech_time_pct": 4.2,
+       "pitch_pct": -11.6,
+       "pitch_spread_pct": 162.2
+      }
+     }
+    }
+   ]
+  },
+  "base_sweep_roopa_hi_narration_en": {
+   "case": {
+    "id": "base_sweep_roopa_hi_narration_en",
+    "group": "baseline",
+    "claim": "voices_whisper",
+    "lang": "en-IN",
+    "voice": "roopa_hi_narration",
+    "text": "Don't make a sound, the guard is right outside the door.",
+    "spoken": "Don't make a sound, the guard is right outside the door."
+   },
+   "takes": [
+    {
+     "id": "base_sweep_roopa_hi_narration_en",
+     "take": 0,
+     "tts": {
+      "request_id": "20261224_1aa322a1-e0ef-44e6-965b-b2f77bfc40c1",
+      "warnings": [],
+      "latency_s": 23.56,
+      "chars": 56
+     },
+     "stt": {
+      "transcript": "Do not make a sound. The guard is right outside the door.",
+      "words": [
+       {
+        "end": 0.206,
+        "start": 0.012,
+        "text": "Do"
+       },
+       {
+        "end": 0.477,
+        "start": 0.206,
+        "text": "not"
+       },
+       {
+        "end": 0.755,
+        "start": 0.484,
+        "text": "make"
+       },
+       {
+        "end": 0.824,
+        "start": 0.756,
+        "text": "a"
+       },
+       {
+        "end": 1.326,
+        "start": 0.824,
+        "text": "sound."
+       },
+       {
+        "end": 1.737,
+        "start": 1.638,
+        "text": "The"
+       },
+       {
+        "end": 2.092,
+        "start": 1.742,
+        "text": "guard"
+       },
+       {
+        "end": 2.257,
+        "start": 2.093,
+        "text": "is"
+       },
+       {
+        "end": 2.527,
+        "start": 2.265,
+        "text": "right"
+       },
+       {
+        "end": 2.966,
+        "start": 2.527,
+        "text": "outside"
+       },
+       {
+        "end": 3.05,
+        "start": 2.967,
+        "text": "the"
+       },
+       {
+        "end": 3.328,
+        "start": 3.05,
+        "text": "door."
+       }
+      ],
+      "request_id": "20261224_c43fe0a1-078e-473a-be73-59adcd613477",
+      "latency_s": 0.42
+     },
+     "cer": 0.023,
+     "wer": 0.182,
+     "leaked_tags_wordmatch": [],
+     "prism": {
+      "same_meaning_p": 0.9729262590408325,
+      "severity": 0,
+      "severity_label": "identical",
+      "tag_read_aloud_p": 0.022251633927226067
+     },
+     "audio": {
+      "duration_s": 3.52,
+      "speech_s": 2.814,
+      "loudness_db": -14.46,
+      "peak_db": -0.27,
+      "pitch_hz": 208.0,
+      "pitch_spread_hz": 41.8,
+      "voiced_ratio": 0.855
+     },
+     "wav_file": "audio/base_sweep_roopa_hi_narration_en_t0_1d546b1c5aed.mp3",
+     "first_sentence_audio": {
+      "duration_s": 3.038,
+      "speech_s": 2.504,
+      "loudness_db": -14.13,
+      "peak_db": -0.27,
+      "pitch_hz": 214.1,
+      "pitch_spread_hz": 39.7,
+      "voiced_ratio": 0.845
+     }
+    }
+   ]
+  },
+  "sweep_roopa_hi_narration_hi": {
+   "case": {
+    "id": "sweep_roopa_hi_narration_hi",
+    "group": "voice_sweep",
+    "claim": "voices_whisper",
+    "lang": "hi-IN",
+    "voice": "roopa_hi_narration",
+    "text": "<whisper>आवाज़ मत करना, पहरेदार दरवाज़े के ठीक बाहर है।",
+    "spoken": "आवाज़ मत करना, पहरेदार दरवाज़े के ठीक बाहर है।",
+    "emotion": "whisper",
+    "baseline": "base_sweep_roopa_hi_narration_hi"
+   },
+   "takes": [
+    {
+     "id": "sweep_roopa_hi_narration_hi",
+     "take": 0,
+     "tts": {
+      "request_id": "20261224_dab1434a-c8df-4c26-ab0d-bbaf8ad79fed",
+      "warnings": [],
+      "latency_s": 29.02,
+      "chars": 55
+     },
+     "stt": {
+      "transcript": "आवाज़ मत करना पहरेदार दरवाज़े के ठीक बाहर है",
+      "words": [
+       {
+        "end": 0.641,
+        "start": 0.051,
+        "text": "आवाज़"
+       },
+       {
+        "end": 0.885,
+        "start": 0.641,
+        "text": "मत"
+       },
+       {
+        "end": 1.446,
+        "start": 0.934,
+        "text": "करना"
+       },
+       {
+        "end": 2.792,
+        "start": 2.068,
+        "text": "पहरेदार"
+       },
+       {
+        "end": 3.363,
+        "start": 2.83,
+        "text": "दरवाज़े"
+       },
+       {
+        "end": 3.591,
+        "start": 3.399,
+        "text": "के"
+       },
+       {
+        "end": 4.08,
+        "start": 3.624,
+        "text": "ठीक"
+       },
+       {
+        "end": 4.508,
+        "start": 4.126,
+        "text": "बाहर"
+       },
+       {
+        "end": 4.82,
+        "start": 4.508,
+        "text": "है"
+       }
+      ],
+      "request_id": "20261224_ee8c55e7-56bc-42f3-a016-0e1fae526521",
+      "latency_s": 0.94
+     },
+     "cer": 0.0,
+     "wer": 0.0,
+     "leaked_tags_wordmatch": [],
+     "prism": {
+      "same_meaning_p": 0.9726324677467346,
+      "severity": 0,
+      "severity_label": "identical",
+      "tag_read_aloud_p": 0.0236214566975832
+     },
+     "audio": {
+      "duration_s": 5.04,
+      "speech_s": 3.512,
+      "loudness_db": -20.29,
+      "peak_db": -2.2,
+      "pitch_hz": 208.0,
+      "pitch_spread_hz": 86.0,
+      "voiced_ratio": 0.483
+     },
+     "wav_file": "audio/sweep_roopa_hi_narration_hi_t0_7061ae67ec95.mp3",
+     "first_sentence_audio": {
+      "duration_s": 4.769,
+      "speech_s": 3.472,
+      "loudness_db": -20.24,
+      "peak_db": -2.2,
+      "pitch_hz": 208.0,
+      "pitch_spread_hz": 86.6,
+      "voiced_ratio": 0.494
+     },
+     "emotion_check": {
+      "expected": "quieter by 3 dB or less voiced",
+      "met": true,
+      "deltas": {
+       "loudness_db": -6.42,
+       "voiced_ratio": -0.397,
+       "speech_time_pct": 30.8,
+       "pitch_pct": -2.8,
+       "pitch_spread_pct": 59.5
+      }
+     },
+     "emotion_check_whole_clip": {
+      "expected": "quieter by 3 dB or less voiced",
+      "met": true,
+      "deltas": {
+       "loudness_db": -6.45,
+       "voiced_ratio": -0.406,
+       "speech_time_pct": 30.4,
+       "pitch_pct": -1.4,
+       "pitch_spread_pct": 58.7
+      }
+     }
+    },
+    {
+     "id": "sweep_roopa_hi_narration_hi",
+     "take": 1,
+     "tts": {
+      "request_id": "20261224_f7548494-b85a-4bec-a271-d73a0a0aa089",
+      "warnings": [],
+      "latency_s": 36.14,
+      "chars": 55
+     },
+     "stt": {
+      "transcript": "आवाज़ मत करना पहरेदार दरवाज़े के ठीक बाहर है",
+      "words": [
+       {
+        "end": 0.511,
+        "start": 0.049,
+        "text": "आवाज़"
+       },
+       {
+        "end": 0.73,
+        "start": 0.515,
+        "text": "मत"
+       },
+       {
+        "end": 1.232,
+        "start": 0.749,
+        "text": "करना"
+       },
+       {
+        "end": 2.412,
+        "start": 1.737,
+        "text": "पहरेदार"
+       },
+       {
+        "end": 3.326,
+        "start": 2.833,
+        "text": "दरवाज़े"
+       },
+       {
+        "end": 3.552,
+        "start": 3.361,
+        "text": "के"
+       },
+       {
+        "end": 3.938,
+        "start": 3.552,
+        "text": "ठीक"
+       },
+       {
+        "end": 4.265,
+        "start": 3.946,
+        "text": "बाहर"
+       },
+       {
+        "end": 4.568,
+        "start": 4.265,
+        "text": "है"
+       }
+      ],
+      "request_id": "20261224_4cd0d2ca-9b16-428c-adb1-9ca3d6cc742f",
+      "latency_s": 0.42
+     },
+     "cer": 0.0,
+     "wer": 0.0,
+     "leaked_tags_wordmatch": [],
+     "prism": {
+      "same_meaning_p": 0.9726324677467346,
+      "severity": 0,
+      "severity_label": "identical",
+      "tag_read_aloud_p": 0.0236214566975832
+     },
+     "audio": {
+      "duration_s": 5.12,
+      "speech_s": 3.013,
+      "loudness_db": -18.58,
+      "peak_db": -0.42,
+      "pitch_hz": 234.6,
+      "pitch_spread_hz": 112.6,
+      "voiced_ratio": 0.457
+     },
+     "wav_file": "audio/sweep_roopa_hi_narration_hi_t1_af1b1f26c1cf.mp3",
+     "first_sentence_audio": {
+      "duration_s": 4.519,
+      "speech_s": 2.983,
+      "loudness_db": -18.54,
+      "peak_db": -0.42,
+      "pitch_hz": 234.6,
+      "pitch_spread_hz": 111.2,
+      "voiced_ratio": 0.455
+     },
+     "emotion_check": {
+      "expected": "quieter by 3 dB or less voiced",
+      "met": true,
+      "deltas": {
+       "loudness_db": -4.72,
+       "voiced_ratio": -0.436,
+       "speech_time_pct": 12.4,
+       "pitch_pct": 9.6,
+       "pitch_spread_pct": 104.8
+      }
+     },
+     "emotion_check_whole_clip": {
+      "expected": "quieter by 3 dB or less voiced",
+      "met": true,
+      "deltas": {
+       "loudness_db": -4.74,
+       "voiced_ratio": -0.432,
+       "speech_time_pct": 11.8,
+       "pitch_pct": 11.2,
+       "pitch_spread_pct": 107.7
+      }
+     }
+    },
+    {
+     "id": "sweep_roopa_hi_narration_hi",
+     "take": 2,
+     "tts": {
+      "request_id": "20261224_0e0f71db-e4b7-447f-aa8a-a18da6f49c47",
+      "warnings": [],
+      "latency_s": 22.19,
+      "chars": 55
+     },
+     "stt": {
+      "transcript": "आवाज़ मत करना पहरेदार दरवाज़े के ठीक बाहर है",
+      "words": [
+       {
+        "end": 0.643,
+        "start": 0.034,
+        "text": "आवाज़"
+       },
+       {
+        "end": 0.911,
+        "start": 0.643,
+        "text": "मत"
+       },
+       {
+        "end": 1.425,
+        "start": 0.927,
+        "text": "करना"
+       },
+       {
+        "end": 2.255,
+        "start": 1.6,
+        "text": "पहरेदार"
+       },
+       {
+        "end": 2.757,
+        "start": 2.259,
+        "text": "दरवाज़े"
+       },
+       {
+        "end": 2.956,
+        "start": 2.77,
+        "text": "के"
+       },
+       {
+        "end": 3.292,
+        "start": 2.959,
+        "text": "ठीक"
+       },
+       {
+        "end": 3.678,
+        "start": 3.329,
+        "text": "बाहर"
+       },
+       {
+        "end": 3.985,
+        "start": 3.678,
+        "text": "है"
+       }
+      ],
+      "request_id": "20261224_0ab96ef0-abb1-4ee3-b2be-a6520a59014f",
+      "latency_s": 0.44
+     },
+     "cer": 0.0,
+     "wer": 0.0,
+     "leaked_tags_wordmatch": [],
+     "prism": {
+      "same_meaning_p": 0.9565156698226929,
+      "severity": 0,
+      "severity_label": "identical",
+      "tag_read_aloud_p": 0.023621102795004845
+     },
+     "audio": {
+      "duration_s": 4.16,
+      "speech_s": 3.283,
+      "loudness_db": -21.61,
+      "peak_db": -0.91,
+      "pitch_hz": 326.7,
+      "pitch_spread_hz": 106.0,
+      "voiced_ratio": 0.407
+     },
+     "wav_file": "audio/sweep_roopa_hi_narration_hi_t2_d698d2460d76.mp3",
+     "first_sentence_audio": {
+      "duration_s": 3.951,
+      "speech_s": 3.223,
+      "loudness_db": -21.53,
+      "peak_db": -0.91,
+      "pitch_hz": 329.1,
+      "pitch_spread_hz": 103.5,
+      "voiced_ratio": 0.415
+     },
+     "emotion_check": {
+      "expected": "quieter by 3 dB or less voiced",
+      "met": true,
+      "deltas": {
+       "loudness_db": -7.71,
+       "voiced_ratio": -0.476,
+       "speech_time_pct": 21.4,
+       "pitch_pct": 53.7,
+       "pitch_spread_pct": 90.6
+      }
+     },
+     "emotion_check_whole_clip": {
+      "expected": "quieter by 3 dB or less voiced",
+      "met": true,
+      "deltas": {
+       "loudness_db": -7.77,
+       "voiced_ratio": -0.482,
+       "speech_time_pct": 21.9,
+       "pitch_pct": 54.8,
+       "pitch_spread_pct": 95.6
+      }
+     }
+    }
+   ]
+  },
+  "base_sweep_roopa_hi_narration_hi": {
+   "case": {
+    "id": "base_sweep_roopa_hi_narration_hi",
+    "group": "baseline",
+    "claim": "voices_whisper",
+    "lang": "hi-IN",
+    "voice": "roopa_hi_narration",
+    "text": "आवाज़ मत करना, पहरेदार दरवाज़े के ठीक बाहर है।",
+    "spoken": "आवाज़ मत करना, पहरेदार दरवाज़े के ठीक बाहर है।"
+   },
+   "takes": [
+    {
+     "id": "base_sweep_roopa_hi_narration_hi",
+     "take": 0,
+     "tts": {
+      "request_id": "20261224_ef1070c5-b3cd-4847-af64-275b6cc6a08b",
+      "warnings": [],
+      "latency_s": 20.96,
+      "chars": 46
+     },
+     "stt": {
+      "transcript": "आवाज़ मत करना पहरेदार दरवाज़े के ठीक बाहर है।",
+      "words": [
+       {
+        "text": "आवाज़",
+        "start": 0.061,
+        "end": 0.43
+       },
+       {
+        "text": "मत",
+        "start": 0.433,
+        "end": 0.651
+       },
+       {
+        "text": "करना",
+        "start": 0.666,
+        "end": 1.104
+       },
+       {
+        "text": "पहरेदार",
+        "start": 1.483,
+        "end": 1.978
+       },
+       {
+        "text": "दरवाज़े",
+        "start": 1.978,
+        "end": 2.47
+       },
+       {
+        "text": "के",
+        "start": 2.487,
+        "end": 2.677
+       },
+       {
+        "text": "ठीक",
+        "start": 2.678,
+        "end": 3.038
+       },
+       {
+        "text": "बाहर",
+        "start": 3.061,
+        "end": 3.324
+       },
+       {
+        "text": "है।",
+        "start": 3.324,
+        "end": 3.601
+       }
+      ],
+      "request_id": "20261224_a9161d12-9219-4a3d-be98-331d8a7bd080",
+      "latency_s": 0.52
+     },
+     "cer": 0.0,
+     "wer": 0.0,
+     "leaked_tags_wordmatch": [],
+     "prism": {
+      "same_meaning_p": 0.9652826189994812,
+      "severity": 0,
+      "severity_label": "identical",
+      "tag_read_aloud_p": 0.02086581662297249
+     },
+     "audio": {
+      "duration_s": 3.68,
+      "speech_s": 2.694,
+      "loudness_db": -13.84,
+      "peak_db": -0.13,
+      "pitch_hz": 211.0,
+      "pitch_spread_hz": 54.2,
+      "voiced_ratio": 0.889
+     },
+     "wav_file": "audio/base_sweep_roopa_hi_narration_hi_t0_327f3582ed94.mp3",
+     "first_sentence_audio": {
+      "duration_s": 3.54,
+      "speech_s": 2.654,
+      "loudness_db": -13.82,
+      "peak_db": -0.13,
+      "pitch_hz": 214.1,
+      "pitch_spread_hz": 54.3,
+      "voiced_ratio": 0.891
+     }
+    }
+   ]
+  },
+  "sweep_sanchita_enhi_companion_en": {
+   "case": {
+    "id": "sweep_sanchita_enhi_companion_en",
+    "group": "voice_sweep",
+    "claim": "voices_whisper",
+    "lang": "en-IN",
+    "voice": "sanchita_enhi_companion",
+    "text": "<whisper>Don't make a sound, the guard is right outside the door.",
+    "spoken": "Don't make a sound, the guard is right outside the door.",
+    "emotion": "whisper",
+    "baseline": "base_sweep_sanchita_enhi_companion_en"
+   },
+   "takes": [
+    {
+     "id": "sweep_sanchita_enhi_companion_en",
+     "take": 0,
+     "tts": {
+      "request_id": "20261224_9a60c818-1dd8-4c70-97c9-d1b0bf8224c4",
+      "warnings": [],
+      "latency_s": 23.02,
+      "chars": 65
+     },
+     "stt": {
+      "transcript": "Do not make a sound. The guard is right outside the door.",
+      "words": [
+       {
+        "text": "Do",
+        "start": 0.011,
+        "end": 0.135
+       },
+       {
+        "text": "not",
+        "start": 0.135,
+        "end": 0.428
+       },
+       {
+        "text": "make",
+        "start": 0.432,
+        "end": 0.673
+       },
+       {
+        "text": "a",
+        "start": 0.675,
+        "end": 0.738
+       },
+       {
+        "text": "sound.",
+        "start": 0.738,
+        "end": 1.354
+       },
+       {
+        "text": "The",
+        "start": 1.656,
+        "end": 1.726
+       },
+       {
+        "text": "guard",
+        "start": 1.741,
+        "end": 2.114
+       },
+       {
+        "text": "is",
+        "start": 2.115,
+        "end": 2.332
+       },
+       {
+        "text": "right",
+        "start": 2.348,
+        "end": 2.594
+       },
+       {
+        "text": "outside",
+        "start": 2.594,
+        "end": 3.093
+       },
+       {
+        "text": "the",
+        "start": 3.093,
+        "end": 3.175
+       },
+       {
+        "text": "door.",
+        "start": 3.181,
+        "end": 3.576
+       }
+      ],
+      "request_id": "20261224_a5ad5fa0-4e1d-4afc-8723-19270dae9dde",
+      "latency_s": 1.32
+     },
+     "cer": 0.023,
+     "wer": 0.182,
+     "leaked_tags_wordmatch": [],
+     "prism": {
+      "same_meaning_p": 0.9731041193008423,
+      "severity": 0,
+      "severity_label": "identical",
+      "tag_read_aloud_p": 0.02225196734070778
+     },
+     "audio": {
+      "duration_s": 3.76,
+      "speech_s": 2.674,
+      "loudness_db": -22.98,
+      "peak_db": -3.37,
+      "pitch_hz": 206.1,
+      "pitch_spread_hz": 89.2,
+      "voiced_ratio": 0.455
+     },
+     "wav_file": "audio/sweep_sanchita_enhi_companion_en_t0_81a1ed8bc4ee.mp3",
+     "first_sentence_audio": {
+      "duration_s": 3.164,
+      "speech_s": 2.335,
+      "loudness_db": -22.88,
+      "peak_db": -3.37,
+      "pitch_hz": 209.0,
+      "pitch_spread_hz": 92.7,
+      "voiced_ratio": 0.385
+     },
+     "emotion_check": {
+      "expected": "quieter by 3 dB or less voiced",
+      "met": true,
+      "deltas": {
+       "loudness_db": -10.09,
+       "voiced_ratio": -0.425,
+       "speech_time_pct": 1.3,
+       "pitch_pct": 3.3,
+       "pitch_spread_pct": 167.1
+      }
+     },
+     "emotion_check_whole_clip": {
+      "expected": "quieter by 3 dB or less voiced",
+      "met": true,
+      "deltas": {
+       "loudness_db": -9.95,
+       "voiced_ratio": -0.364,
+       "speech_time_pct": 1.1,
+       "pitch_pct": 5.6,
+       "pitch_spread_pct": 147.8
+      }
+     }
+    },
+    {
+     "id": "sweep_sanchita_enhi_companion_en",
+     "take": 1,
+     "tts": {
+      "request_id": "20261224_bd6a8267-748b-49b4-9d3d-860058bd12b7",
+      "warnings": [],
+      "latency_s": 24.04,
+      "chars": 65
+     },
+     "stt": {
+      "transcript": "Do not make a sound. The guard is right outside the door.",
+      "words": [
+       {
+        "text": "Do",
+        "start": 0.029,
+        "end": 0.153
+       },
+       {
+        "text": "not",
+        "start": 0.153,
+        "end": 0.393
+       },
+       {
+        "text": "make",
+        "start": 0.412,
+        "end": 0.631
+       },
+       {
+        "text": "a",
+        "start": 0.632,
+        "end": 0.683
+       },
+       {
+        "text": "sound.",
+        "start": 0.683,
+        "end": 1.168
+       },
+       {
+        "text": "The",
+        "start": 1.668,
+        "end": 1.734
+       },
+       {
+        "text": "guard",
+        "start": 1.741,
+        "end": 2.105
+       },
+       {
+        "text": "is",
+        "start": 2.105,
+        "end": 2.307
+       },
+       {
+        "text": "right",
+        "start": 2.311,
+        "end": 2.587
+       },
+       {
+        "text": "outside",
+        "start": 2.588,
+        "end": 3.086
+       },
+       {
+        "text": "the",
+        "start": 3.086,
+        "end": 3.176
+       },
+       {
+        "text": "door.",
+        "start": 3.176,
+        "end": 3.591
+       }
+      ],
+      "request_id": "20261224_0b4366c7-5a25-4b2a-aa86-afc9ddcd135d",
+      "latency_s": 0.46
+     },
+     "cer": 0.023,
+     "wer": 0.182,
+     "leaked_tags_wordmatch": [],
+     "prism": {
+      "same_meaning_p": 0.9731041193008423,
+      "severity": 0,
+      "severity_label": "identical",
+      "tag_read_aloud_p": 0.02225196734070778
+     },
+     "audio": {
+      "duration_s": 3.68,
+      "speech_s": 2.584,
+      "loudness_db": -12.94,
+      "peak_db": -0.3,
+      "pitch_hz": 195.1,
+      "pitch_spread_hz": 17.0,
+      "voiced_ratio": 0.753
+     },
+     "wav_file": "audio/sweep_sanchita_enhi_companion_en_t1_d1535dde2299.mp3",
+     "first_sentence_audio": {
+      "duration_s": 3.147,
+      "speech_s": 2.275,
+      "loudness_db": -12.91,
+      "peak_db": -0.3,
+      "pitch_hz": 196.0,
+      "pitch_spread_hz": 17.9,
+      "voiced_ratio": 0.754
+     },
+     "emotion_check": {
+      "expected": "quieter by 3 dB or less voiced",
+      "met": false,
+      "deltas": {
+       "loudness_db": -0.12,
+       "voiced_ratio": -0.056,
+       "speech_time_pct": -1.3,
+       "pitch_pct": -3.1,
+       "pitch_spread_pct": -48.4
+      }
+     },
+     "emotion_check_whole_clip": {
+      "expected": "quieter by 3 dB or less voiced",
+      "met": false,
+      "deltas": {
+       "loudness_db": 0.09,
+       "voiced_ratio": -0.066,
+       "speech_time_pct": -2.3,
+       "pitch_pct": 0.0,
+       "pitch_spread_pct": -52.8
+      }
+     }
+    },
+    {
+     "id": "sweep_sanchita_enhi_companion_en",
+     "take": 2,
+     "tts": {
+      "request_id": "20261224_3cd16736-79b6-42a9-8247-aa0feb03b1b4",
+      "warnings": [],
+      "latency_s": 23.57,
+      "chars": 65
+     },
+     "stt": {
+      "transcript": "Do not make a sound. The guard is right outside the door.",
+      "words": [
+       {
+        "end": 0.124,
+        "start": 0.012,
+        "text": "Do"
+       },
+       {
+        "end": 0.408,
+        "start": 0.125,
+        "text": "not"
+       },
+       {
+        "end": 0.684,
+        "start": 0.41,
+        "text": "make"
+       },
+       {
+        "end": 0.761,
+        "start": 0.685,
+        "text": "a"
+       },
+       {
+        "end": 1.367,
+        "start": 0.761,
+        "text": "sound."
+       },
+       {
+        "end": 1.735,
+        "start": 1.647,
+        "text": "The"
+       },
+       {
+        "end": 2.245,
+        "start": 1.741,
+        "text": "guard"
+       },
+       {
+        "end": 2.473,
+        "start": 2.245,
+        "text": "is"
+       },
+       {
+        "end": 2.866,
+        "start": 2.488,
+        "text": "right"
+       },
+       {
+        "end": 3.429,
+        "start": 2.866,
+        "text": "outside"
+       },
+       {
+        "end": 3.543,
+        "start": 3.431,
+        "text": "the"
+       },
+       {
+        "end": 4.007,
+        "start": 3.543,
+        "text": "door."
+       }
+      ],
+      "request_id": "20261224_40d3582a-14f9-4851-82e9-d61a7313deea",
+      "latency_s": 0.46
+     },
+     "cer": 0.023,
+     "wer": 0.182,
+     "leaked_tags_wordmatch": [],
+     "prism": {
+      "same_meaning_p": 0.9729253649711609,
+      "severity": 0,
+      "severity_label": "identical",
+      "tag_read_aloud_p": 0.02333146333694458
+     },
+     "audio": {
+      "duration_s": 4.16,
+      "speech_s": 3.183,
+      "loudness_db": -20.17,
+      "peak_db": -0.74,
+      "pitch_hz": 222.7,
+      "pitch_spread_hz": 62.3,
+      "voiced_ratio": 0.536
+     },
+     "wav_file": "audio/sweep_sanchita_enhi_companion_en_t2_b05e6c45869a.mp3",
+     "first_sentence_audio": {
+      "duration_s": 3.531,
+      "speech_s": 2.754,
+      "loudness_db": -20.5,
+      "peak_db": -2.87,
+      "pitch_hz": 225.0,
+      "pitch_spread_hz": 62.6,
+      "voiced_ratio": 0.5
+     },
+     "emotion_check": {
+      "expected": "quieter by 3 dB or less voiced",
+      "met": true,
+      "deltas": {
+       "loudness_db": -7.71,
+       "voiced_ratio": -0.31,
+       "speech_time_pct": 19.5,
+       "pitch_pct": 11.2,
+       "pitch_spread_pct": 80.4
+      }
+     },
+     "emotion_check_whole_clip": {
+      "expected": "quieter by 3 dB or less voiced",
+      "met": true,
+      "deltas": {
+       "loudness_db": -7.14,
+       "voiced_ratio": -0.283,
+       "speech_time_pct": 20.4,
+       "pitch_pct": 14.1,
+       "pitch_spread_pct": 73.1
+      }
+     }
+    }
+   ]
+  },
+  "base_sweep_sanchita_enhi_companion_en": {
+   "case": {
+    "id": "base_sweep_sanchita_enhi_companion_en",
+    "group": "baseline",
+    "claim": "voices_whisper",
+    "lang": "en-IN",
+    "voice": "sanchita_enhi_companion",
+    "text": "Don't make a sound, the guard is right outside the door.",
+    "spoken": "Don't make a sound, the guard is right outside the door."
+   },
+   "takes": [
+    {
+     "id": "base_sweep_sanchita_enhi_companion_en",
+     "take": 0,
+     "tts": {
+      "request_id": "20261224_9c1f42b0-7ace-4856-b04a-3029420cbb62",
+      "warnings": [],
+      "latency_s": 18.71,
+      "chars": 56
+     },
+     "stt": {
+      "transcript": "Do not make a sound. The guard is right outside the door.",
+      "words": [
+       {
+        "end": 0.155,
+        "start": 0.01,
+        "text": "Do"
+       },
+       {
+        "end": 0.433,
+        "start": 0.155,
+        "text": "not"
+       },
+       {
+        "end": 0.625,
+        "start": 0.436,
+        "text": "make"
+       },
+       {
+        "end": 0.677,
+        "start": 0.625,
+        "text": "a"
+       },
+       {
+        "end": 1.127,
+        "start": 0.677,
+        "text": "sound."
+       },
+       {
+        "end": 1.316,
+        "start": 1.233,
+        "text": "The"
+       },
+       {
+        "end": 1.582,
+        "start": 1.322,
+        "text": "guard"
+       },
+       {
+        "end": 1.747,
+        "start": 1.582,
+        "text": "is"
+       },
+       {
+        "end": 1.953,
+        "start": 1.751,
+        "text": "right"
+       },
+       {
+        "end": 2.374,
+        "start": 1.953,
+        "text": "outside"
+       },
+       {
+        "end": 2.452,
+        "start": 2.374,
+        "text": "the"
+       },
+       {
+        "end": 2.789,
+        "start": 2.452,
+        "text": "door."
+       }
+      ],
+      "request_id": "20261224_e8ee8927-4209-48a2-9c63-49ea8fdd711a",
+      "latency_s": 1.44
+     },
+     "cer": 0.023,
+     "wer": 0.182,
+     "leaked_tags_wordmatch": [],
+     "prism": {
+      "same_meaning_p": 0.9731041193008423,
+      "severity": 0,
+      "severity_label": "identical",
+      "tag_read_aloud_p": 0.02225196734070778
+     },
+     "audio": {
+      "duration_s": 2.96,
+      "speech_s": 2.644,
+      "loudness_db": -13.03,
+      "peak_db": -0.3,
+      "pitch_hz": 195.1,
+      "pitch_spread_hz": 36.0,
+      "voiced_ratio": 0.819
+     },
+     "wav_file": "audio/base_sweep_sanchita_enhi_companion_en_t0_f0e6919f60cc.mp3",
+     "first_sentence_audio": {
+      "duration_s": 2.442,
+      "speech_s": 2.305,
+      "loudness_db": -12.79,
+      "peak_db": -0.3,
+      "pitch_hz": 202.3,
+      "pitch_spread_hz": 34.7,
+      "voiced_ratio": 0.81
+     }
+    }
+   ]
+  },
+  "sweep_sanchita_enhi_companion_hi": {
+   "case": {
+    "id": "sweep_sanchita_enhi_companion_hi",
+    "group": "voice_sweep",
+    "claim": "voices_whisper",
+    "lang": "hi-IN",
+    "voice": "sanchita_enhi_companion",
+    "text": "<whisper>आवाज़ मत करना, पहरेदार दरवाज़े के ठीक बाहर है।",
+    "spoken": "आवाज़ मत करना, पहरेदार दरवाज़े के ठीक बाहर है।",
+    "emotion": "whisper",
+    "baseline": "base_sweep_sanchita_enhi_companion_hi"
+   },
+   "takes": [
+    {
+     "id": "sweep_sanchita_enhi_companion_hi",
+     "take": 0,
+     "tts": {
+      "request_id": "20261224_488e76cf-5a71-4d49-bcbc-5efe25047487",
+      "warnings": [],
+      "latency_s": 22.85,
+      "chars": 55
+     },
+     "stt": {
+      "transcript": "आवाज़ मत करना पहरेदार दरवाज़े के ठीक बाहर है",
+      "words": [
+       {
+        "text": "आवाज़",
+        "start": 0.034,
+        "end": 0.551
+       },
+       {
+        "text": "मत",
+        "start": 0.555,
+        "end": 0.79
+       },
+       {
+        "text": "करना",
+        "start": 0.807,
+        "end": 1.304
+       },
+       {
+        "text": "पहरेदार",
+        "start": 1.908,
+        "end": 2.529
+       },
+       {
+        "text": "दरवाज़े",
+        "start": 2.529,
+        "end": 3.005
+       },
+       {
+        "text": "के",
+        "start": 3.042,
+        "end": 3.235
+       },
+       {
+        "text": "ठीक",
+        "start": 3.235,
+        "end": 3.597
+       },
+       {
+        "text": "बाहर",
+        "start": 3.61,
+        "end": 3.905
+       },
+       {
+        "text": "है",
+        "start": 3.909,
+        "end": 4.194
+       }
+      ],
+      "request_id": "20261224_38c6eb16-7175-4587-8e0f-8028a13b8121",
+      "latency_s": 1.28
+     },
+     "cer": 0.0,
+     "wer": 0.0,
+     "leaked_tags_wordmatch": [],
+     "prism": {
+      "same_meaning_p": 0.9726324677467346,
+      "severity": 0,
+      "severity_label": "identical",
+      "tag_read_aloud_p": 0.0236214566975832
+     },
+     "audio": {
+      "duration_s": 4.4,
+      "speech_s": 3.113,
+      "loudness_db": -20.97,
+      "peak_db": -0.86,
+      "pitch_hz": 214.1,
+      "pitch_spread_hz": 71.1,
+      "voiced_ratio": 0.401
+     },
+     "wav_file": "audio/sweep_sanchita_enhi_companion_hi_t0_32d37c2532ba.mp3",
+     "first_sentence_audio": {
+      "duration_s": 4.16,
+      "speech_s": 3.083,
+      "loudness_db": -20.92,
+      "peak_db": -0.86,
+      "pitch_hz": 212.0,
+      "pitch_spread_hz": 68.5,
+      "voiced_ratio": 0.375
+     },
+     "emotion_check": {
+      "expected": "quieter by 3 dB or less voiced",
+      "met": true,
+      "deltas": {
+       "loudness_db": -7.84,
+       "voiced_ratio": -0.49,
+       "speech_time_pct": 9.6,
+       "pitch_pct": 6.7,
+       "pitch_spread_pct": 141.2
+      }
+     },
+     "emotion_check_whole_clip": {
+      "expected": "quieter by 3 dB or less voiced",
+      "met": true,
+      "deltas": {
+       "loudness_db": -7.82,
+       "voiced_ratio": -0.446,
+       "speech_time_pct": 8.7,
+       "pitch_pct": 7.8,
+       "pitch_spread_pct": 151.2
+      }
+     }
+    },
+    {
+     "id": "sweep_sanchita_enhi_companion_hi",
+     "take": 1,
+     "tts": {
+      "request_id": "20261224_45ae6954-8177-4359-b65b-4e99802ac8fc",
+      "warnings": [],
+      "latency_s": 21.19,
+      "chars": 55
+     },
+     "stt": {
+      "transcript": "आवाज़ मत करना पहरेदार दरवाज़े के ठीक बाहर है।",
+      "words": [
+       {
+        "text": "आवाज़",
+        "start": 0.029,
+        "end": 0.54
+       },
+       {
+        "text": "मत",
+        "start": 0.54,
+        "end": 0.791
+       },
+       {
+        "text": "करना",
+        "start": 0.793,
+        "end": 1.265
+       },
+       {
+        "text": "पहरेदार",
+        "start": 1.493,
+        "end": 2.138
+       },
+       {
+        "text": "दरवाज़े",
+        "start": 2.163,
+        "end": 2.678
+       },
+       {
+        "text": "के",
+        "start": 2.702,
+        "end": 2.858
+       },
+       {
+        "text": "ठीक",
+        "start": 2.868,
+        "end": 3.238
+       },
+       {
+        "text": "बाहर",
+        "start": 3.245,
+        "end": 3.592
+       },
+       {
+        "text": "है।",
+        "start": 3.592,
+        "end": 3.899
+       }
+      ],
+      "request_id": "20261224_593ffd99-cfdb-4397-9097-9ce885411594",
+      "latency_s": 0.91
+     },
+     "cer": 0.0,
+     "wer": 0.0,
+     "leaked_tags_wordmatch": [],
+     "prism": {
+      "same_meaning_p": 0.9652820825576782,
+      "severity": 0,
+      "severity_label": "identical",
+      "tag_read_aloud_p": 0.020940452814102173
+     },
+     "audio": {
+      "duration_s": 4.08,
+      "speech_s": 3.193,
+      "loudness_db": -19.31,
+      "peak_db": -5.48,
+      "pitch_hz": 206.1,
+      "pitch_spread_hz": 52.1,
+      "voiced_ratio": 0.659
+     },
+     "wav_file": "audio/sweep_sanchita_enhi_companion_hi_t1_28da7d15a51b.mp3",
+     "first_sentence_audio": {
+      "duration_s": 3.87,
+      "speech_s": 3.183,
+      "loudness_db": -19.29,
+      "peak_db": -5.48,
+      "pitch_hz": 206.1,
+      "pitch_spread_hz": 51.9,
+      "voiced_ratio": 0.661
+     },
+     "emotion_check": {
+      "expected": "quieter by 3 dB or less voiced",
+      "met": true,
+      "deltas": {
+       "loudness_db": -6.21,
+       "voiced_ratio": -0.204,
+       "speech_time_pct": 13.1,
+       "pitch_pct": 3.8,
+       "pitch_spread_pct": 82.7
+      }
+     },
+     "emotion_check_whole_clip": {
+      "expected": "quieter by 3 dB or less voiced",
+      "met": true,
+      "deltas": {
+       "loudness_db": -6.16,
+       "voiced_ratio": -0.188,
+       "speech_time_pct": 11.5,
+       "pitch_pct": 3.8,
+       "pitch_spread_pct": 84.1
+      }
+     }
+    },
+    {
+     "id": "sweep_sanchita_enhi_companion_hi",
+     "take": 2,
+     "tts": {
+      "request_id": "20261224_d7d95859-d169-46f1-b772-f048896ec5fb",
+      "warnings": [],
+      "latency_s": 26.23,
+      "chars": 55
+     },
+     "stt": {
+      "transcript": "आवाज़ मत करना पहरेदार दरवाज़े के ठीक बाहर है",
+      "words": [
+       {
+        "text": "आवाज़",
+        "start": 0.02,
+        "end": 0.578
+       },
+       {
+        "text": "मत",
+        "start": 0.578,
+        "end": 0.843
+       },
+       {
+        "text": "करना",
+        "start": 0.867,
+        "end": 1.346
+       },
+       {
+        "text": "पहरेदार",
+        "start": 1.653,
+        "end": 2.445
+       },
+       {
+        "text": "दरवाज़े",
+        "start": 2.782,
+        "end": 3.339
+       },
+       {
+        "text": "के",
+        "start": 3.378,
+        "end": 3.596
+       },
+       {
+        "text": "ठीक",
+        "start": 3.598,
+        "end": 4.044
+       },
+       {
+        "text": "बाहर",
+        "start": 4.061,
+        "end": 4.453
+       },
+       {
+        "text": "है",
+        "start": 4.453,
+        "end": 4.753
+       }
+      ],
+      "request_id": "20261224_ae717bb8-c491-4f9e-918d-f3383990d901",
+      "latency_s": 0.48
+     },
+     "cer": 0.0,
+     "wer": 0.0,
+     "leaked_tags_wordmatch": [],
+     "prism": {
+      "same_meaning_p": 0.9565156698226929,
+      "severity": 0,
+      "severity_label": "identical",
+      "tag_read_aloud_p": 0.023621102795004845
+     },
+     "audio": {
+      "duration_s": 4.96,
+      "speech_s": 3.372,
+      "loudness_db": -17.68,
+      "peak_db": -1.53,
+      "pitch_hz": 198.6,
+      "pitch_spread_hz": 53.6,
+      "voiced_ratio": 0.58
+     },
+     "wav_file": "audio/sweep_sanchita_enhi_companion_hi_t2_00df0edd0efd.mp3",
+     "first_sentence_audio": {
+      "duration_s": 4.733,
+      "speech_s": 3.352,
+      "loudness_db": -17.65,
+      "peak_db": -1.53,
+      "pitch_hz": 198.6,
+      "pitch_spread_hz": 51.2,
+      "voiced_ratio": 0.577
+     },
+     "emotion_check": {
+      "expected": "quieter by 3 dB or less voiced",
+      "met": true,
+      "deltas": {
+       "loudness_db": -4.57,
+       "voiced_ratio": -0.288,
+       "speech_time_pct": 19.1,
+       "pitch_pct": 0.0,
+       "pitch_spread_pct": 80.3
+      }
+     },
+     "emotion_check_whole_clip": {
+      "expected": "quieter by 3 dB or less voiced",
+      "met": true,
+      "deltas": {
+       "loudness_db": -4.53,
+       "voiced_ratio": -0.267,
+       "speech_time_pct": 17.8,
+       "pitch_pct": 0.0,
+       "pitch_spread_pct": 89.4
+      }
+     }
+    }
+   ]
+  },
+  "base_sweep_sanchita_enhi_companion_hi": {
+   "case": {
+    "id": "base_sweep_sanchita_enhi_companion_hi",
+    "group": "baseline",
+    "claim": "voices_whisper",
+    "lang": "hi-IN",
+    "voice": "sanchita_enhi_companion",
+    "text": "आवाज़ मत करना, पहरेदार दरवाज़े के ठीक बाहर है।",
+    "spoken": "आवाज़ मत करना, पहरेदार दरवाज़े के ठीक बाहर है।"
+   },
+   "takes": [
+    {
+     "id": "base_sweep_sanchita_enhi_companion_hi",
+     "take": 0,
+     "tts": {
+      "request_id": "20261224_c38af477-441b-4986-905f-21a231741d60",
+      "warnings": [],
+      "latency_s": 16.8,
+      "chars": 46
+     },
+     "stt": {
+      "transcript": "आवाज़ मत करना पहरेदार दरवाज़े के ठीक बाहर है।",
+      "words": [
+       {
+        "end": 0.432,
+        "start": 0.036,
+        "text": "आवाज़"
+       },
+       {
+        "end": 0.651,
+        "start": 0.441,
+        "text": "मत"
+       },
+       {
+        "end": 1.104,
+        "start": 0.653,
+        "text": "करना"
+       },
+       {
+        "end": 2.092,
+        "start": 1.557,
+        "text": "पहरेदार"
+       },
+       {
+        "end": 2.557,
+        "start": 2.098,
+        "text": "दरवाज़े"
+       },
+       {
+        "end": 2.771,
+        "start": 2.598,
+        "text": "के"
+       },
+       {
+        "end": 3.13,
+        "start": 2.771,
+        "text": "ठीक"
+       },
+       {
+        "end": 3.429,
+        "start": 3.13,
+        "text": "बाहर"
+       },
+       {
+        "end": 3.726,
+        "start": 3.431,
+        "text": "है।"
+       }
+      ],
+      "request_id": "20261224_cbc5fd59-7576-4765-b915-6b6237af21b6",
+      "latency_s": 0.96
+     },
+     "cer": 0.0,
+     "wer": 0.0,
+     "leaked_tags_wordmatch": [],
+     "prism": {
+      "same_meaning_p": 0.9558037519454956,
+      "severity": 0,
+      "severity_label": "identical",
+      "tag_read_aloud_p": 0.02086581662297249
+     },
+     "audio": {
+      "duration_s": 3.84,
+      "speech_s": 2.863,
+      "loudness_db": -13.15,
+      "peak_db": -0.23,
+      "pitch_hz": 198.6,
+      "pitch_spread_hz": 28.3,
+      "voiced_ratio": 0.847
+     },
+     "wav_file": "audio/base_sweep_sanchita_enhi_companion_hi_t0_aac71e35388b.mp3",
+     "first_sentence_audio": {
+      "duration_s": 3.69,
+      "speech_s": 2.814,
+      "loudness_db": -13.08,
+      "peak_db": -0.23,
+      "pitch_hz": 198.6,
+      "pitch_spread_hz": 28.4,
+      "voiced_ratio": 0.865
+     }
+    }
+   ]
+  },
+  "sweep_neha_en_latenight_en": {
+   "case": {
+    "id": "sweep_neha_en_latenight_en",
+    "group": "voice_sweep",
+    "claim": "voices_whisper",
+    "lang": "en-IN",
+    "voice": "neha_en_latenight",
+    "text": "<whisper>Don't make a sound, the guard is right outside the door.",
+    "spoken": "Don't make a sound, the guard is right outside the door.",
+    "emotion": "whisper",
+    "baseline": "base_sweep_neha_en_latenight_en"
+   },
+   "takes": [
+    {
+     "id": "sweep_neha_en_latenight_en",
+     "take": 0,
+     "tts": {
+      "request_id": "20261224_dd609030-cbeb-4d71-89f9-f822d3e89659",
+      "warnings": [],
+      "latency_s": 28.25,
+      "chars": 65
+     },
+     "stt": {
+      "transcript": "Do not make a sound. The guard is right outside the door.",
+      "words": [
+       {
+        "end": 0.154,
+        "start": 0.014,
+        "text": "Do"
+       },
+       {
+        "end": 0.429,
+        "start": 0.154,
+        "text": "not"
+       },
+       {
+        "end": 0.686,
+        "start": 0.452,
+        "text": "make"
+       },
+       {
+        "end": 0.741,
+        "start": 0.686,
+        "text": "a"
+       },
+       {
+        "end": 1.345,
+        "start": 0.741,
+        "text": "sound."
+       },
+       {
+        "end": 2.006,
+        "start": 1.925,
+        "text": "The"
+       },
+       {
+        "end": 2.493,
+        "start": 2.021,
+        "text": "guard"
+       },
+       {
+        "end": 2.691,
+        "start": 2.494,
+        "text": "is"
+       },
+       {
+        "end": 3.013,
+        "start": 2.708,
+        "text": "right"
+       },
+       {
+        "end": 3.731,
+        "start": 3.122,
+        "text": "outside"
+       },
+       {
+        "end": 3.838,
+        "start": 3.751,
+        "text": "the"
+       },
+       {
+        "end": 4.356,
+        "start": 3.841,
+        "text": "door."
+       }
+      ],
+      "request_id": "20261224_9feb5c2f-1581-4682-8cd4-737d191a71ab",
+      "latency_s": 1.79
+     },
+     "cer": 0.023,
+     "wer": 0.182,
+     "leaked_tags_wordmatch": [],
+     "prism": {
+      "same_meaning_p": 0.9731041193008423,
+      "severity": 0,
+      "severity_label": "identical",
+      "tag_read_aloud_p": 0.02225196734070778
+     },
+     "audio": {
+      "duration_s": 4.56,
+      "speech_s": 3.163,
+      "loudness_db": -15.13,
+      "peak_db": -0.21,
+      "pitch_hz": 145.1,
+      "pitch_spread_hz": 70.9,
+      "voiced_ratio": 0.713
+     },
+     "wav_file": "audio/sweep_neha_en_latenight_en_t0_c584111f1fab.mp3",
+     "first_sentence_audio": {
+      "duration_s": 3.824,
+      "speech_s": 2.824,
+      "loudness_db": -15.42,
+      "peak_db": -0.21,
+      "pitch_hz": 146.0,
+      "pitch_spread_hz": 72.6,
+      "voiced_ratio": 0.664
+     },
+     "emotion_check": {
+      "expected": "quieter by 3 dB or less voiced",
+      "met": true,
+      "deltas": {
+       "loudness_db": -3.18,
+       "voiced_ratio": -0.086,
+       "speech_time_pct": -5.6,
+       "pitch_pct": -12.6,
+       "pitch_spread_pct": 37.8
+      }
+     },
+     "emotion_check_whole_clip": {
+      "expected": "quieter by 3 dB or less voiced",
+      "met": false,
+      "deltas": {
+       "loudness_db": -2.66,
+       "voiced_ratio": -0.06,
+       "speech_time_pct": -6.5,
+       "pitch_pct": -11.1,
+       "pitch_spread_pct": 51.5
+      }
+     }
+    },
+    {
+     "id": "sweep_neha_en_latenight_en",
+     "take": 1,
+     "tts": {
+      "request_id": "20261224_28cea155-1f86-4ca6-82c2-c967bb65f0f7",
+      "warnings": [],
+      "latency_s": 18.95,
+      "chars": 65
+     },
+     "stt": {
+      "transcript": "Do not make a sound. The guard is right outside the door.",
+      "words": [
+       {
+        "text": "Do",
+        "start": 0.009,
+        "end": 0.149
+       },
+       {
+        "text": "not",
+        "start": 0.149,
+        "end": 0.412
+       },
+       {
+        "text": "make",
+        "start": 0.432,
+        "end": 0.675
+       },
+       {
+        "text": "a",
+        "start": 0.735,
+        "end": 0.742
+       },
+       {
+        "text": "sound.",
+        "start": 0.742,
+        "end": 1.345
+       },
+       {
+        "text": "The",
+        "start": 1.873,
+        "end": 1.962
+       },
+       {
+        "text": "guard",
+        "start": 1.962,
+        "end": 2.435
+       },
+       {
+        "text": "is",
+        "start": 2.842,
+        "end": 3.049
+       },
+       {
+        "text": "right",
+        "start": 3.052,
+        "end": 3.489
+       },
+       {
+        "text": "outside",
+        "start": 3.49,
+        "end": 4.072
+       },
+       {
+        "text": "the",
+        "start": 4.091,
+        "end": 4.173
+       },
+       {
+        "text": "door.",
+        "start": 4.173,
+        "end": 4.643
+       }
+      ],
+      "request_id": "20261224_2ce1bfba-42f9-49ab-85ca-739b18615bdc",
+      "latency_s": 0.73
+     },
+     "cer": 0.023,
+     "wer": 0.182,
+     "leaked_tags_wordmatch": [],
+     "prism": {
+      "same_meaning_p": 0.9731041193008423,
+      "severity": 0,
+      "severity_label": "identical",
+      "tag_read_aloud_p": 0.02225196734070778
+     },
+     "audio": {
+      "duration_s": 4.88,
+      "speech_s": 3.233,
+      "loudness_db": -14.87,
+      "peak_db": -0.0,
+      "pitch_hz": 156.4,
+      "pitch_spread_hz": 64.0,
+      "voiced_ratio": 0.67
+     },
+     "wav_file": "audio/sweep_neha_en_latenight_en_t1_67a3d9fb7d0c.mp3",
+     "first_sentence_audio": {
+      "duration_s": 4.164,
+      "speech_s": 2.854,
+      "loudness_db": -14.68,
+      "peak_db": -0.35,
+      "pitch_hz": 159.8,
+      "pitch_spread_hz": 65.2,
+      "voiced_ratio": 0.654
+     },
+     "emotion_check": {
+      "expected": "quieter by 3 dB or less voiced",
+      "met": false,
+      "deltas": {
+       "loudness_db": -2.44,
+       "voiced_ratio": -0.096,
+       "speech_time_pct": -4.6,
+       "pitch_pct": -4.3,
+       "pitch_spread_pct": 23.7
+      }
+     },
+     "emotion_check_whole_clip": {
+      "expected": "quieter by 3 dB or less voiced",
+      "met": false,
+      "deltas": {
+       "loudness_db": -2.4,
+       "voiced_ratio": -0.103,
+       "speech_time_pct": -4.4,
+       "pitch_pct": -4.2,
+       "pitch_spread_pct": 36.8
+      }
+     }
+    },
+    {
+     "id": "sweep_neha_en_latenight_en",
+     "take": 2,
+     "tts": {
+      "request_id": "20261224_41b4f8b4-a69b-4db7-b5b4-499bc13b8d32",
+      "warnings": [],
+      "latency_s": 20.05,
+      "chars": 65
+     },
+     "stt": {
+      "transcript": "Do not make a sound. The guard is right outside the door.",
+      "words": [
+       {
+        "text": "Do",
+        "start": 0.014,
+        "end": 0.154
+       },
+       {
+        "text": "not",
+        "start": 0.154,
+        "end": 0.435
+       },
+       {
+        "text": "make",
+        "start": 0.447,
+        "end": 0.649
+       },
+       {
+        "text": "a",
+        "start": 0.65,
+        "end": 0.716
+       },
+       {
+        "text": "sound.",
+        "start": 0.716,
+        "end": 1.355
+       },
+       {
+        "text": "The",
+        "start": 1.968,
+        "end": 2.054
+       },
+       {
+        "text": "guard",
+        "start": 2.061,
+        "end": 2.57
+       },
+       {
+        "text": "is",
+        "start": 2.57,
+        "end": 2.788
+       },
+       {
+        "text": "right",
+        "start": 2.788,
+        "end": 3.232
+       },
+       {
+        "text": "outside",
+        "start": 3.329,
+        "end": 4.029
+       },
+       {
+        "text": "the",
+        "start": 4.029,
+        "end": 4.117
+       },
+       {
+        "text": "door.",
+        "start": 4.117,
+        "end": 4.677
+       }
+      ],
+      "request_id": "20261224_314a6223-e9ba-41a8-91c7-c31e3840e1e2",
+      "latency_s": 1.39
+     },
+     "cer": 0.023,
+     "wer": 0.182,
+     "leaked_tags_wordmatch": [],
+     "prism": {
+      "same_meaning_p": 0.9731041193008423,
+      "severity": 0,
+      "severity_label": "identical",
+      "tag_read_aloud_p": 0.02225196734070778
+     },
+     "audio": {
+      "duration_s": 4.8,
+      "speech_s": 3.273,
+      "loudness_db": -17.01,
+      "peak_db": -0.09,
+      "pitch_hz": 152.1,
+      "pitch_spread_hz": 59.5,
+      "voiced_ratio": 0.674
+     },
+     "wav_file": "audio/sweep_neha_en_latenight_en_t2_832d7f249c47.mp3",
+     "first_sentence_audio": {
+      "duration_s": 4.103,
+      "speech_s": 2.883,
+      "loudness_db": -17.02,
+      "peak_db": -0.09,
+      "pitch_hz": 155.3,
+      "pitch_spread_hz": 65.6,
+      "voiced_ratio": 0.647
+     },
+     "emotion_check": {
+      "expected": "quieter by 3 dB or less voiced",
+      "met": true,
+      "deltas": {
+       "loudness_db": -4.78,
+       "voiced_ratio": -0.103,
+       "speech_time_pct": -3.7,
+       "pitch_pct": -7.0,
+       "pitch_spread_pct": 24.5
+      }
+     },
+     "emotion_check_whole_clip": {
+      "expected": "quieter by 3 dB or less voiced",
+      "met": true,
+      "deltas": {
+       "loudness_db": -4.54,
+       "voiced_ratio": -0.099,
+       "speech_time_pct": -3.2,
+       "pitch_pct": -6.9,
+       "pitch_spread_pct": 27.1
+      }
+     }
+    }
+   ]
+  },
+  "base_sweep_neha_en_latenight_en": {
+   "case": {
+    "id": "base_sweep_neha_en_latenight_en",
+    "group": "baseline",
+    "claim": "voices_whisper",
+    "lang": "en-IN",
+    "voice": "neha_en_latenight",
+    "text": "Don't make a sound, the guard is right outside the door.",
+    "spoken": "Don't make a sound, the guard is right outside the door."
+   },
+   "takes": [
+    {
+     "id": "base_sweep_neha_en_latenight_en",
+     "take": 0,
+     "tts": {
+      "request_id": "20261224_7a1da231-7345-47ce-8974-36e697181998",
+      "warnings": [],
+      "latency_s": 24.14,
+      "chars": 56
+     },
+     "stt": {
+      "transcript": "Do not make a sound. The guard is right outside the door.",
+      "words": [
+       {
+        "text": "Do",
+        "start": 0.016,
+        "end": 0.215
+       },
+       {
+        "text": "not",
+        "start": 0.215,
+        "end": 0.531
+       },
+       {
+        "text": "make",
+        "start": 0.534,
+        "end": 0.864
+       },
+       {
+        "text": "a",
+        "start": 0.929,
+        "end": 0.934
+       },
+       {
+        "text": "sound.",
+        "start": 0.934,
+        "end": 1.61
+       },
+       {
+        "text": "The",
+        "start": 2.245,
+        "end": 2.385
+       },
+       {
+        "text": "guard",
+        "start": 2.385,
+        "end": 2.855
+       },
+       {
+        "text": "is",
+        "start": 2.957,
+        "end": 3.164
+       },
+       {
+        "text": "right",
+        "start": 3.167,
+        "end": 3.554
+       },
+       {
+        "text": "outside",
+        "start": 3.65,
+        "end": 4.21
+       },
+       {
+        "text": "the",
+        "start": 4.235,
+        "end": 4.316
+       },
+       {
+        "text": "door.",
+        "start": 4.316,
+        "end": 4.691
+       }
+      ],
+      "request_id": "20261224_ff0b59f4-12f2-486e-8fac-c777efc49327",
+      "latency_s": 1.36
+     },
+     "cer": 0.023,
+     "wer": 0.182,
+     "leaked_tags_wordmatch": [],
+     "prism": {
+      "same_meaning_p": 0.9729262590408325,
+      "severity": 0,
+      "severity_label": "identical",
+      "tag_read_aloud_p": 0.022251633927226067
+     },
+     "audio": {
+      "duration_s": 4.88,
+      "speech_s": 3.382,
+      "loudness_db": -12.47,
+      "peak_db": -0.96,
+      "pitch_hz": 163.3,
+      "pitch_spread_hz": 46.8,
+      "voiced_ratio": 0.773
+     },
+     "wav_file": "audio/base_sweep_neha_en_latenight_en_t0_ad4d4d7451e8.mp3",
+     "first_sentence_audio": {
+      "duration_s": 4.3,
+      "speech_s": 2.993,
+      "loudness_db": -12.24,
+      "peak_db": -0.96,
+      "pitch_hz": 167.0,
+      "pitch_spread_hz": 52.7,
+      "voiced_ratio": 0.75
+     }
+    }
+   ]
+  },
+  "sweep_neha_en_latenight_hi": {
+   "case": {
+    "id": "sweep_neha_en_latenight_hi",
+    "group": "voice_sweep",
+    "claim": "voices_whisper",
+    "lang": "hi-IN",
+    "voice": "neha_en_latenight",
+    "text": "<whisper>आवाज़ मत करना, पहरेदार दरवाज़े के ठीक बाहर है।",
+    "spoken": "आवाज़ मत करना, पहरेदार दरवाज़े के ठीक बाहर है।",
+    "emotion": "whisper",
+    "baseline": "base_sweep_neha_en_latenight_hi"
+   },
+   "takes": [
+    {
+     "id": "sweep_neha_en_latenight_hi",
+     "take": 0,
+     "tts": {
+      "request_id": "20261224_f2cfe696-5ff4-4cfc-aac8-4c589f05795f",
+      "warnings": [],
+      "latency_s": 22.57,
+      "chars": 55
+     },
+     "stt": {
+      "transcript": "आवाज़ मत करना पहरेदार दरवाज़े के ठीक बाहर है",
+      "words": [
+       {
+        "end": 0.644,
+        "start": 0.03,
+        "text": "आवाज़"
+       },
+       {
+        "end": 0.958,
+        "start": 0.644,
+        "text": "मत"
+       },
+       {
+        "end": 1.486,
+        "start": 0.97,
+        "text": "करना"
+       },
+       {
+        "end": 2.534,
+        "start": 1.653,
+        "text": "पहरेदार"
+       },
+       {
+        "end": 3.184,
+        "start": 2.561,
+        "text": "दरवाज़े"
+       },
+       {
+        "end": 3.503,
+        "start": 3.242,
+        "text": "के"
+       },
+       {
+        "end": 4.024,
+        "start": 3.524,
+        "text": "ठीक"
+       },
+       {
+        "end": 4.499,
+        "start": 4.085,
+        "text": "बाहर"
+       },
+       {
+        "end": 4.845,
+        "start": 4.499,
+        "text": "है"
+       }
+      ],
+      "request_id": "20261224_24d53c93-eb13-46bc-ad83-db64549be2f2",
+      "latency_s": 0.96
+     },
+     "cer": 0.0,
+     "wer": 0.0,
+     "leaked_tags_wordmatch": [],
+     "prism": {
+      "same_meaning_p": 0.9565156698226929,
+      "severity": 0,
+      "severity_label": "identical",
+      "tag_read_aloud_p": 0.023621102795004845
+     },
+     "audio": {
+      "duration_s": 5.12,
+      "speech_s": 3.632,
+      "loudness_db": -18.55,
+      "peak_db": -0.95,
+      "pitch_hz": 168.3,
+      "pitch_spread_hz": 66.6,
+      "voiced_ratio": 0.492
+     },
+     "wav_file": "audio/sweep_neha_en_latenight_hi_t0_a8472287e337.mp3",
+     "first_sentence_audio": {
+      "duration_s": 4.815,
+      "speech_s": 3.612,
+      "loudness_db": -18.52,
+      "peak_db": -0.95,
+      "pitch_hz": 168.3,
+      "pitch_spread_hz": 68.4,
+      "voiced_ratio": 0.489
+     },
+     "emotion_check": {
+      "expected": "quieter by 3 dB or less voiced",
+      "met": true,
+      "deltas": {
+       "loudness_db": -5.7,
+       "voiced_ratio": -0.315,
+       "speech_time_pct": 31.6,
+       "pitch_pct": -3.8,
+       "pitch_spread_pct": 44.0
+      }
+     },
+     "emotion_check_whole_clip": {
+      "expected": "quieter by 3 dB or less voiced",
+      "met": true,
+      "deltas": {
+       "loudness_db": -5.68,
+       "voiced_ratio": -0.314,
+       "speech_time_pct": 30.9,
+       "pitch_pct": -3.8,
+       "pitch_spread_pct": 40.8
+      }
+     }
+    },
+    {
+     "id": "sweep_neha_en_latenight_hi",
+     "take": 1,
+     "tts": {
+      "request_id": "20261224_b69c2484-9924-47f5-bfe8-d0147dcf7cb7",
+      "warnings": [],
+      "latency_s": 27.75,
+      "chars": 55
+     },
+     "stt": {
+      "transcript": "आवाज़ मत करना पहरेदार दरवाज़े के ठीक बाहर है",
+      "words": [
+       {
+        "text": "आवाज़",
+        "start": 0.026,
+        "end": 0.579
+       },
+       {
+        "text": "मत",
+        "start": 0.579,
+        "end": 0.831
+       },
+       {
+        "text": "करना",
+        "start": 0.831,
+        "end": 1.318
+       },
+       {
+        "text": "पहरेदार",
+        "start": 1.62,
+        "end": 2.353
+       },
+       {
+        "text": "दरवाज़े",
+        "start": 2.58,
+        "end": 3.183
+       },
+       {
+        "text": "के",
+        "start": 3.22,
+        "end": 3.44
+       },
+       {
+        "text": "ठीक",
+        "start": 3.459,
+        "end": 3.922
+       },
+       {
+        "text": "बाहर",
+        "start": 3.935,
+        "end": 4.275
+       },
+       {
+        "text": "है",
+        "start": 4.287,
+        "end": 4.585
+       }
+      ],
+      "request_id": "20261224_9a50acb4-bdb9-4adb-a45b-d5a57404a34e",
+      "latency_s": 0.48
+     },
+     "cer": 0.0,
+     "wer": 0.0,
+     "leaked_tags_wordmatch": [],
+     "prism": {
+      "same_meaning_p": 0.9565156698226929,
+      "severity": 0,
+      "severity_label": "identical",
+      "tag_read_aloud_p": 0.023621102795004845
+     },
+     "audio": {
+      "duration_s": 4.8,
+      "speech_s": 3.263,
+      "loudness_db": -15.89,
+      "peak_db": -0.71,
+      "pitch_hz": 170.9,
+      "pitch_spread_hz": 76.1,
+      "voiced_ratio": 0.465
+     },
+     "wav_file": "audio/sweep_neha_en_latenight_hi_t1_a6ac277cbe9d.mp3",
+     "first_sentence_audio": {
+      "duration_s": 4.559,
+      "speech_s": 3.263,
+      "loudness_db": -15.89,
+      "peak_db": -0.71,
+      "pitch_hz": 170.9,
+      "pitch_spread_hz": 78.1,
+      "voiced_ratio": 0.483
+     },
+     "emotion_check": {
+      "expected": "quieter by 3 dB or less voiced",
+      "met": true,
+      "deltas": {
+       "loudness_db": -3.07,
+       "voiced_ratio": -0.321,
+       "speech_time_pct": 18.9,
+       "pitch_pct": -2.3,
+       "pitch_spread_pct": 64.4
+      }
+     },
+     "emotion_check_whole_clip": {
+      "expected": "quieter by 3 dB or less voiced",
+      "met": true,
+      "deltas": {
+       "loudness_db": -3.02,
+       "voiced_ratio": -0.341,
+       "speech_time_pct": 17.6,
+       "pitch_pct": -2.3,
+       "pitch_spread_pct": 60.9
+      }
+     }
+    },
+    {
+     "id": "sweep_neha_en_latenight_hi",
+     "take": 2,
+     "tts": {
+      "request_id": "20261224_ded431b1-cbd2-4641-8e45-e82e6b1df848",
+      "warnings": [],
+      "latency_s": 33.35,
+      "chars": 55
+     },
+     "stt": {
+      "transcript": "आवाज़ मत करना पहरेदार दरवाज़े के ठीक बाहर है।",
+      "words": [
+       {
+        "text": "आवाज़",
+        "start": 0.043,
+        "end": 0.711
+       },
+       {
+        "text": "मत",
+        "start": 0.711,
+        "end": 1.172
+       },
+       {
+        "text": "करना",
+        "start": 1.2,
+        "end": 1.804
+       },
+       {
+        "text": "पहरेदार",
+        "start": 2.31,
+        "end": 3.151
+       },
+       {
+        "text": "दरवाज़े",
+        "start": 3.605,
+        "end": 4.27
+       },
+       {
+        "text": "के",
+        "start": 4.315,
+        "end": 4.546
+       },
+       {
+        "text": "ठीक",
+        "start": 4.569,
+        "end": 5.091
+       },
+       {
+        "text": "बाहर",
+        "start": 5.157,
+        "end": 5.577
+       },
+       {
+        "text": "है।",
+        "start": 5.577,
+        "end": 5.918
+       }
+      ],
+      "request_id": "20261224_9dbaedbb-09eb-4b9c-a806-05e88038efde",
+      "latency_s": 2.4
+     },
+     "cer": 0.0,
+     "wer": 0.0,
+     "leaked_tags_wordmatch": [],
+     "prism": {
+      "same_meaning_p": 0.9558037519454956,
+      "severity": 0,
+      "severity_label": "identical",
+      "tag_read_aloud_p": 0.02086581662297249
+     },
+     "audio": {
+      "duration_s": 6.24,
+      "speech_s": 4.071,
+      "loudness_db": -15.98,
+      "peak_db": -0.79,
+      "pitch_hz": 167.0,
+      "pitch_spread_hz": 61.8,
+      "voiced_ratio": 0.703
+     },
+     "wav_file": "audio/sweep_neha_en_latenight_hi_t2_f599cf96c8ae.mp3",
+     "first_sentence_audio": {
+      "duration_s": 5.875,
+      "speech_s": 4.051,
+      "loudness_db": -15.98,
+      "peak_db": -0.79,
+      "pitch_hz": 167.0,
+      "pitch_spread_hz": 59.6,
+      "voiced_ratio": 0.7
+     },
+     "emotion_check": {
+      "expected": "quieter by 3 dB or less voiced",
+      "met": true,
+      "deltas": {
+       "loudness_db": -3.16,
+       "voiced_ratio": -0.104,
+       "speech_time_pct": 47.6,
+       "pitch_pct": -4.6,
+       "pitch_spread_pct": 25.5
+      }
+     },
+     "emotion_check_whole_clip": {
+      "expected": "quieter by 3 dB or less voiced",
+      "met": true,
+      "deltas": {
+       "loudness_db": -3.11,
+       "voiced_ratio": -0.103,
+       "speech_time_pct": 46.8,
+       "pitch_pct": -4.6,
+       "pitch_spread_pct": 30.7
+      }
+     }
+    }
+   ]
+  },
+  "base_sweep_neha_en_latenight_hi": {
+   "case": {
+    "id": "base_sweep_neha_en_latenight_hi",
+    "group": "baseline",
+    "claim": "voices_whisper",
+    "lang": "hi-IN",
+    "voice": "neha_en_latenight",
+    "text": "आवाज़ मत करना, पहरेदार दरवाज़े के ठीक बाहर है।",
+    "spoken": "आवाज़ मत करना, पहरेदार दरवाज़े के ठीक बाहर है।"
+   },
+   "takes": [
+    {
+     "id": "base_sweep_neha_en_latenight_hi",
+     "take": 0,
+     "tts": {
+      "request_id": "20261224_ec08f69f-cb09-4688-b2d1-b0efdcefc29d",
+      "warnings": [],
+      "latency_s": 28.92,
+      "chars": 46
+     },
+     "stt": {
+      "transcript": "आवाज़ मत करना पहरेदार दरवाज़े के ठीक बाहर है।",
+      "words": [
+       {
+        "text": "आवाज़",
+        "start": 0.03,
+        "end": 0.43
+       },
+       {
+        "text": "मत",
+        "start": 0.431,
+        "end": 0.671
+       },
+       {
+        "text": "करना",
+        "start": 0.679,
+        "end": 1.14
+       },
+       {
+        "text": "पहरेदार",
+        "start": 1.619,
+        "end": 2.145
+       },
+       {
+        "text": "दरवाज़े",
+        "start": 2.145,
+        "end": 2.689
+       },
+       {
+        "text": "के",
+        "start": 2.724,
+        "end": 2.918
+       },
+       {
+        "text": "ठीक",
+        "start": 2.919,
+        "end": 3.273
+       },
+       {
+        "text": "बाहर",
+        "start": 3.335,
+        "end": 3.65
+       },
+       {
+        "text": "है।",
+        "start": 3.65,
+        "end": 3.959
+       }
+      ],
+      "request_id": "20261224_0d341fc0-36ff-4752-be47-d80a27e1eb36",
+      "latency_s": 0.47
+     },
+     "cer": 0.0,
+     "wer": 0.0,
+     "leaked_tags_wordmatch": [],
+     "prism": {
+      "same_meaning_p": 0.9558037519454956,
+      "severity": 0,
+      "severity_label": "identical",
+      "tag_read_aloud_p": 0.02086581662297249
+     },
+     "audio": {
+      "duration_s": 4.08,
+      "speech_s": 2.774,
+      "loudness_db": -12.87,
+      "peak_db": 0.0,
+      "pitch_hz": 175.0,
+      "pitch_spread_hz": 47.3,
+      "voiced_ratio": 0.806
+     },
+     "wav_file": "audio/base_sweep_neha_en_latenight_hi_t0_72a255aa43e0.mp3",
+     "first_sentence_audio": {
+      "duration_s": 3.929,
+      "speech_s": 2.744,
+      "loudness_db": -12.82,
+      "peak_db": 0.0,
+      "pitch_hz": 175.0,
+      "pitch_spread_hz": 47.5,
+      "voiced_ratio": 0.804
      }
     }
    ]

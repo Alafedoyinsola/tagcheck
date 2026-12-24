@@ -23,6 +23,15 @@ CLAIMS = {
     "fade": "An emotion is strongest in its sentence and can fade after it, whisper most of all. Send each important sentence as its own request.",
     "numbers": "Write dates as '3 November', not '3/11'.",
     "languages": "Works in 11 languages: hi, en, bn, ta, te, gu, kn, ml, mr, pa, od.",
+    "voices_whisper": "Some voices whisper clearly and others only speak more softly. Start with the soft and whisper-like voices.",
+}
+
+# The docs' "soft and whisper-like" voices. One short sentence each, so a fade can't hide the whisper.
+WHISPER_VOICES = ["simran_hi_latenight", "ratan_hi_latenight_warm", "chandrika_en_stories", "ratan_hi_latenight",
+                  "roopa_hi_narration", "sanchita_enhi_companion", "neha_en_latenight"]
+WHISPER_LINES = {
+    "en": "Don't make a sound, the guard is right outside the door.",
+    "hi": "आवाज़ मत करना, पहरेदार दरवाज़े के ठीक बाहर है।",
 }
 
 # Emotion lines: words that fit the feeling, as the docs advise.
@@ -160,6 +169,14 @@ def base_cases():
             cases.append(dict(id=f"fade_{lang}_split_{i}", group="fade_split", claim="fade",
                               lang=bcp, voice=voice_for(lang, True), text=f"<whisper>{s}", spoken=s,
                               emotion="whisper", part_of=f"fade_{lang}_one_request", index=i))
+    for voice in WHISPER_VOICES:
+        for lang, line in WHISPER_LINES.items():
+            bcp = LANGUAGES[lang][0]
+            cases.append(dict(id=f"sweep_{voice}_{lang}", group="voice_sweep", claim="voices_whisper",
+                              lang=bcp, voice=voice, text=f"<whisper>{line}", spoken=line, emotion="whisper",
+                              baseline=f"base_sweep_{voice}_{lang}"))
+            cases.append(dict(id=f"base_sweep_{voice}_{lang}", group="baseline", claim="voices_whisper",
+                              lang=bcp, voice=voice, text=line, spoken=line))
     for name, lang, line in NUMBER_LINES:
         bcp = LANGUAGES[lang][0]
         cases.append(dict(id=f"num_{lang}_{name}", group="numbers", claim="numbers",
