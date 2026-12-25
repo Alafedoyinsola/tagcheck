@@ -6,3 +6,4 @@ runs/*/cache/
 runs/dry-run/
 runs/smoke/
 runs/
+.claude/

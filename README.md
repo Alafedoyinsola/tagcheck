@@ -44,6 +44,17 @@ text with tags ──► Sarvam TTS (Bulbul) ──► audio
 
 The audio checks are simple heuristics, not an emotion classifier. The report says so, and every row has the clip so a person can check.
 
+## Check a script before you spend credits
+
+The findings become a checker. It flags unknown or closed tags, SSML, stage directions like `(whispering)`, dates like `3/11`, an emotion stretched over several sentences, and the 500-character limit. Each warning cites the TagCheck result behind it. No key needed.
+
+```bash
+python harness/lint.py "<whisper> Shh. Don't wake the baby. We leave on 3/11 [LAUGH][/LAUGH]"
+python harness/lint.py -f script.txt --json   # exit code 1 on errors, for CI
+```
+
+The same checker runs in the browser at the top of the [live report](https://alafedoyinsola.github.io/tagcheck/#check). The report also has a **listen and judge** mode: answer "does it do what the text asks?" under any clip, and see how often your ear agrees with TagCheck's automatic checks.
+
 ## Run it
 
 Needs Python 3.11+ and a Sarvam API key from [Indus](https://indus.sarvam.ai).
@@ -54,6 +65,7 @@ python -m venv .venv
 pip install -r requirements.txt
 copy .env.example .env          # then fill in SARVAM_API_KEY and TTS_MODEL
 python harness/run.py --dry-run # offline: synthetic audio, checks the pipeline
+python tests/test_tagcheck.py   # offline unit tests (Python and browser checker agree)
 python harness/run.py --name day1
 ```
 
@@ -68,6 +80,8 @@ Open `runs/day1/report.html`. Clips and API answers are cached in `runs/<name>/c
 - `harness/audio.py`, `harness/textscore.py`: measurements
 - `harness/run.py`: the round trip; `harness/report.py`: the HTML report
 - `harness/publish.py`: copies a run to `docs/` (report + MP3 clips) for GitHub Pages
+- `harness/lint.py`, `harness/web/lint.js`: the script checker, in Python and in the browser
+- `tests/test_tagcheck.py`: offline tests for scoring and the checker
 - `PROGRESS.md`: daily build log
 
 ## Licence

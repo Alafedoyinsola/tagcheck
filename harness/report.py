@@ -1,6 +1,7 @@
 """Turn results.json into one static HTML report with audio players."""
 import html
 import json
+import shutil
 import sys
 from pathlib import Path
 
@@ -135,12 +136,74 @@ def voice_ranking(res):
     return sorted(out, key=lambda a: (-a["met"] / max(a["n"], 1), a["voiced"], a["loud"]))
 
 
+PAGE_JS = r"""
+(function () {
+  const esc = s => s.replace(/[&<>"]/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c]));
+  const box = document.getElementById("script"), out = document.getElementById("findings");
+  function check() {
+    const fs = window.TagCheckLint ? TagCheckLint.lint(box.value) : [];
+    out.innerHTML = fs.length ? fs.map(f => `<div class="finding ${f.level}"><b>${f.level}</b> ${esc(f.message)}` +
+      `<div class=ev>${esc(f.evidence)}</div></div>`).join("") : "<p class=ok>No problems found.</p>";
+  }
+  document.getElementById("runcheck").onclick = check;
+  box.addEventListener("input", check);
+  check();
+
+  const KEY = "tagcheck-ear-v1";
+  const load = () => { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { return {}; } };
+  let ans = load();
+  const rows = [...document.querySelectorAll("tr[data-clip]")].filter(r => r.dataset.clip);
+  function paint() {
+    let n = 0, comp = 0, agree = 0;
+    for (const r of rows) {
+      const v = ans[r.dataset.clip];
+      r.querySelectorAll(".ear button").forEach(b => b.classList.toggle("on", v !== undefined && b.dataset.v === v));
+      if (v === undefined) continue;
+      n++;
+      if (r.dataset.auto) { comp++; if (r.dataset.auto === v) agree++; }
+    }
+    document.getElementById("tally").textContent = n
+      ? `You judged ${n} of ${rows.length} clips. On the ${comp} with an automatic check, your ear agreed with TagCheck on ${agree}` +
+        (comp ? ` (${Math.round(100 * agree / comp)}%).` : ".")
+      : "No clips judged yet.";
+  }
+  for (const r of rows) r.querySelectorAll(".ear button").forEach(b => b.onclick = () => {
+    if (ans[r.dataset.clip] === b.dataset.v) delete ans[r.dataset.clip]; else ans[r.dataset.clip] = b.dataset.v;
+    localStorage.setItem(KEY, JSON.stringify(ans)); paint();
+  });
+  document.getElementById("export").onclick = () => {
+    const data = rows.filter(r => ans[r.dataset.clip] !== undefined).map(r => ({
+      clip: r.dataset.clip, group: r.dataset.group, case: r.cells[0].firstChild.textContent,
+      your_ear: ans[r.dataset.clip] === "1", tagcheck: r.dataset.auto === "" ? null : r.dataset.auto === "1"}));
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob([JSON.stringify(data, null, 1)], {type: "application/json"}));
+    a.download = "tagcheck-listening.json"; a.click();
+  };
+  document.getElementById("clear").onclick = () => { ans = {}; localStorage.removeItem(KEY); paint(); };
+  paint();
+})();
+"""
+
 BADGE = {"Holds": "#1f7a4d", "Mixed": "#a86b00", "Fails": "#b3261e", "Inconclusive": "#5a5a5a"}
 
 
 def player(rec):
     f = rec.get("wav_file")
-    return f'<audio controls preload="none" src="{E(f)}"></audio>' if f else ""
+    if not f:
+        return ""
+    return (f'<audio controls preload="none" src="{E(f)}"></audio>'
+            '<div class=ear><span>Does it do what the text asks?</span> '
+            '<button type=button data-v=1>Yes</button><button type=button data-v=0>No</button></div>')
+
+
+def auto_verdict(rec):
+    """TagCheck's own pass/fail for a take, if it has one: '1', '0' or ''."""
+    ec, sc = rec.get("emotion_check"), rec.get("sound_check")
+    if ec:
+        return "1" if ec.get("met") else "0"
+    if sc:
+        return "1" if sc.get("heard_something") else "0"
+    return ""
 
 
 def row(case, rec, extra=""):
@@ -148,7 +211,8 @@ def row(case, rec, extra=""):
         return f"<tr><td>{E(case['id'])}</td><td colspan=6 class=err>{E(rec.get('error', 'missing'))}</td></tr>"
     pr = rec.get("prism") or {}
     flag = " class=flag" if leaked(rec) or (pr.get("severity") or 0) >= 3 else ""
-    return (f"<tr{flag}><td>{E(case['id'])}<br><small>take {rec['take']}</small></td>"
+    data = f" data-clip='{E(rec.get('wav_file') or '')}' data-auto='{auto_verdict(rec)}' data-group='{E(case['group'])}'"
+    return (f"<tr{flag}{data}><td>{E(case['id'])}<br><small>take {rec['take']}</small></td>"
             f"<td><div class=txt>{E(case['text'])}</div><div class=heard>heard: {E(rec['stt']['transcript'])}</div></td>"
             f"<td>{rec['cer']}</td><td>{E(pr.get('severity_label', '-'))}<br><small>same meaning p={pr.get('same_meaning_p', '-')}</small></td>"
             f"<td>{'yes' if leaked(rec) else 'no'}</td><td>{extra}</td><td>{player(rec)}</td></tr>")
@@ -222,12 +286,26 @@ td,th{{border-bottom:1px solid #e3e3e3;padding:.45rem;vertical-align:top;text-al
 .badge{{color:#fff;border-radius:4px;padding:.1rem .5rem;font-weight:600;white-space:nowrap}}
 .txt{{font-weight:500}} .heard{{color:#555}} .flag{{background:#fff4f2}} .err{{color:#b3261e}}
 .dry{{background:#b3261e;color:#fff;padding:.7rem 1rem;border-radius:6px;font-weight:600}} audio{{width:210px}}
-small{{color:#666}}</style></head><body>{banner}{note}
+small{{color:#666}}
+.tool{{background:#f6f8fa;border:1px solid #e3e3e3;border-radius:8px;padding:1rem 1.2rem;margin:1rem 0 2rem}}
+.tool textarea{{width:100%;min-height:5.5rem;font:15px/1.4 system-ui,sans-serif;padding:.5rem;box-sizing:border-box}}
+.tool button,.ear button{{font:inherit;padding:.25rem .8rem;margin:.3rem .3rem 0 0;border:1px solid #bbb;border-radius:5px;background:#fff;cursor:pointer}}
+.finding{{margin:.5rem 0;padding:.4rem .6rem;border-left:4px solid #a86b00;background:#fff}} .finding.error{{border-color:#b3261e}}
+.finding .ev{{color:#555;font-size:13px}} .ok{{color:#1f7a4d;font-weight:600}}
+.ear{{font-size:12px;color:#555;margin-top:.2rem}} .ear button{{padding:.05rem .5rem;font-size:12px}}
+.ear button.on{{background:#1d1d1f;color:#fff;border-color:#1d1d1f}} #tally{{font-weight:500}}</style></head><body>{banner}{note}
 <h1>TagCheck</h1><p class=sub>Round-trip test of Sarvam's latest TTS model against its own docs: text &rarr; speech &rarr; Saaras ({E(res['stt_model'])}) &rarr; Sarvam Prism.
 {n_clips} clips, {chars} characters sent.</p>
 <h2>Do the docs' claims hold?</h2><table><tr><th>Claim from the docs</th><th>Verdict</th><th>What we measured</th></tr>{cards}</table>
 <p><small>CER = character error rate between the words we sent (tags removed) and what Saaras heard. "Tag heard" = a tag word found in the transcript, by word match or Sarvam Prism (p &gt; 0.5).
 Emotion and sound checks compare each clip with an untagged twin using simple loudness, pitch and timing measures: they are heuristics, not an emotion classifier. Listen to the clips.</small></p>
+<section class=tool id=check><h2>Check your script before you spend credits</h2>
+<p>Paste a script for Sarvam's latest TTS model. TagCheck flags what its tests showed going wrong: unknown or closed tags, SSML, stage directions in brackets, dates like 3/11, an emotion stretched over several sentences, and the 500-character limit. It runs in your browser; nothing is sent anywhere. Same rules as <code>python harness/lint.py</code>.</p>
+<textarea id=script aria-label="Script to check"><whisper> Shh. Don't wake the baby. (softly) We leave on 3/11 [LAUGH][/LAUGH]</textarea>
+<button type=button id=runcheck>Check</button><div id=findings aria-live=polite></div></section>
+<section class=tool id=listen><h2>Listen and judge</h2>
+<p>The checks above are measurements, not ears. Under every clip you can answer <i>Does it do what the text asks?</i> Your answers stay in this browser. The tally shows how often your ear agrees with TagCheck's automatic check, so you can see where the heuristics are wrong.</p>
+<p id=tally>No clips judged yet.</p><button type=button id=export>Download my answers (JSON)</button><button type=button id=clear>Clear my answers</button></section>
 {table("Emotion tags", "Each emotion line, tagged, compared with the same words untagged.", rows("emotion", emo_fmt))}
 {table("Sound tags", "Is there a new, audible gap where the sound tag sits?", rows("sound", snd_fmt))}
 {table("Unsupported tags", "The docs say these are read as words.", rows("bad_tag", warn_fmt))}
@@ -238,8 +316,10 @@ Emotion and sound checks compare each clip with an untagged twin using simple lo
 {table("Dates and numbers", "'3 November' vs '3/11'.", rows("numbers"))}
 {table("Languages", "Text from Sarvam Translate, spoken neutral and happy.", rows("language", emo_fmt))}
 {table("Untagged twins", "Baselines used for the comparisons above.", rows("baseline"))}
+<script src="lint.js"></script><script>""" + PAGE_JS + """</script>
 </body></html>"""
     (Path(run_dir) / out_name).write_text(doc, encoding="utf-8")
+    shutil.copyfile(Path(__file__).resolve().parent / "web" / "lint.js", Path(run_dir) / "lint.js")
 
 
 if __name__ == "__main__":

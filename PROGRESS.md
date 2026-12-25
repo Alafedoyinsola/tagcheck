@@ -17,3 +17,7 @@
   - Whisper worked in 35 of 42 one-sentence takes, against 1 of 6 for our three-sentence lines: the earlier weak result was the fade the docs warn about, not the voices.
   - Strength varies about 3x: voiced share fell by 0.47 for roopa_hi_narration and by 0.14 for simran_hi_latenight.
 - Report: new "Which voices actually whisper?" ranking and verdict; republished at https://alafedoyinsola.github.io/tagcheck/
+- Script checker (`harness/lint.py`): turns the findings into warnings before a request is sent. It flags unknown/closed tags, SSML, `(stage directions)`, slash dates, emotion over several sentences, and more than 500 characters, and each warning cites its TagCheck evidence. It checks clean against the lines that worked on day 1 and flags every line that failed.
+- The same checker runs in the browser on the live report (`harness/web/lint.js`). A test runs both versions on the same scripts and checks they give identical output.
+- Listen-and-judge mode on the report: a Yes/No under every clip, stored in the browser, with a tally of how often a listener agrees with the automatic checks and a JSON download.
+- `tests/test_tagcheck.py`: 12 offline tests, including the Hindi word-splitting regression.
