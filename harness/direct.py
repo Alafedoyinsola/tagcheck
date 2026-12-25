@@ -154,6 +154,30 @@ def unused(units, plan):
                 c for c in u["cues"] if not (c.endswith(":") or SOUND_TAG.fullmatch(c) or EMOTION_TAG.fullmatch(c))])]
 
 
+def known(units, plan):
+    """The rule table settles plain directions such as (whispering) or *laughs*, so the model cannot get
+    them wrong. It also fills in for a longer direction the model left blank, if it holds a word we know."""
+    out = []
+    for u, p in zip(units, plan["lines"]):
+        p = dict(p)
+        for cue in u["cues"]:
+            if cue.endswith(":") or SOUND_TAG.fullmatch(cue) or EMOTION_TAG.fullmatch(cue):
+                continue
+            words = re.findall(r"\w+", cue)
+            blank = p["emotion"] == p["sound"] == "none"
+            for w in words if blank or len(words) == 1 else []:
+                tag = F._tag_for(w)
+                if tag.startswith("<"):
+                    p["emotion"] = tag[1:-1]
+                elif tag:
+                    p["sound"] = tag[1:-1]
+                if tag:
+                    p["cue"] = p["cue"] or w
+                    break
+        out.append(p)
+    return {"lines": out}
+
+
 def assemble(units, trailing, plan):
     """Author's lines + labels -> (lines, removed). A line is one stretch of one emotion."""
     lines, removed, author, held = [], [], None, None
@@ -180,7 +204,7 @@ def assemble(units, trailing, plan):
             emotion = held
         if u["mid"] and lines:
             emotion = lines[-1]["emotion"]
-        if lines and lines[-1]["emotion"] == emotion:
+        if lines and lines[-1]["emotion"] == emotion and not (u["new_line"] and not L.SENT_END.search(lines[-1]["text"])):
             lines[-1]["text"] += " " + text
         else:
             lines.append({"cue": p["cue"], "emotion": emotion, "text": text,
@@ -202,6 +226,16 @@ def to_requests(lines):
     return reqs, changes
 
 
+def result(units, trailing, plan, rejected):
+    lines, removed = assemble(units, trailing, plan)
+    reqs, changes = to_requests(lines)
+    advice = [F.WHISPER_ADVICE] if any(r.startswith("<whisper>") for r in reqs) else []
+    return {"source": "sarvam-105b", "requests": reqs, "changes": changes, "remaining": [f for r in reqs for f in L.lint(r)],
+            "advice": advice, "lines": lines, "removed": removed, "rejected": rejected,
+            "no_tag": [c for u, p in zip(units, plan["lines"]) if p["emotion"] == p["sound"] == "none" for c in u["cues"]
+                       if not (c.endswith(":") or SOUND_TAG.fullmatch(c) or EMOTION_TAG.fullmatch(c))]}
+
+
 def direct(client, script, tries=3):
     """Returns the same shape as fix.fix(), plus source, lines, removed and rejected."""
     units, trailing = cut(script)
@@ -214,6 +248,8 @@ def direct(client, script, tries=3):
         try:
             plan = parse(raw)
             problems = check(units, plan)
+            if not problems:
+                plan = known(units, plan)
             if not problems and first is None:
                 problems = unused(units, plan)  # one second look; a neutral answer is fine after that
                 first = plan if problems else None
@@ -223,26 +259,18 @@ def direct(client, script, tries=3):
         except ValueError:
             problems = ["the answer was not valid JSON"]
         if not problems:
-            lines, removed = assemble(units, trailing, plan)
-            reqs, changes = to_requests(lines)
-            left = [f for r in reqs for f in L.lint(r)]
-            if not any(f["level"] == "error" for f in left):
-                advice = [F.WHISPER_ADVICE] if any(r.startswith("<whisper>") for r in reqs) else []
-                return {"source": "sarvam-105b", "requests": reqs, "changes": changes, "remaining": left,
-                        "advice": advice, "lines": lines, "removed": removed, "rejected": rejected}
-            problems = [f["message"] for f in left]
+            out = result(units, trailing, plan, rejected)
+            if not any(f["level"] == "error" for f in out["remaining"]):
+                return out
+            problems = [f["message"] for f in out["remaining"]]
         rejected.append(problems)
         messages += [{"role": "assistant", "content": raw or "(empty)"},
                      {"role": "user", "content": "Rejected: " + "; ".join(problems) + ". Label all the lines again."}]
     if first:  # the second look never came back clean; the first answer was already valid
-        lines, removed = assemble(units, trailing, first)
-        reqs, changes = to_requests(lines)
-        return {"source": "sarvam-105b", "requests": reqs, "changes": changes,
-                "remaining": [f for r in reqs for f in L.lint(r)], "advice": [],
-                "lines": lines, "removed": removed, "rejected": rejected}
+        return result(units, trailing, first, rejected)
     out = F.fix(script)
     return {"source": "rules", "requests": out["requests"], "changes": out["changes"], "remaining": out["remaining"],
-            "advice": out["advice"], "lines": [], "removed": [], "rejected": rejected}
+            "advice": out["advice"], "lines": [], "removed": [], "rejected": rejected, "no_tag": []}
 
 
 def pairs(out):
@@ -261,6 +289,7 @@ def describe(out):
     if out["source"] == "rules":
         rows.append("Sarvam 105B's version did not pass the checks, so this is the rule fixer's version.")
     rows += [f"removed: {p}" for p in out["removed"]]
+    rows += [f"NO TAG for {c}: the line will be spoken plainly" for c in out.get("no_tag", [])]
     rows += [f"directed: <{ln['emotion']}> {ln['text']}  ({ln['cue'] or 'from the words'})" for ln in out["lines"] if ln["emotion"] != "none"]
     rows += [f"fixed: {c['before']} -> {c['after'] or '(removed)'}" for c in out["changes"]]
     return rows

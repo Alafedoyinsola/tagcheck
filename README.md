@@ -10,7 +10,7 @@ Sarvam's latest TTS model performs a script: you add emotion tags such as `<whis
 
 ## For Sarvam's TTS team
 
-[**Beta findings**](https://alafedoyinsola.github.io/tagcheck/findings.html) ([Markdown](FINDINGS.md)): 8 issues, ranked by severity, each with the exact request, what Saaras heard, the API's `warnings`, a clip and a suggested fix. The top one: SSML, closing sound tags and unknown sound tags are spoken aloud with an empty `warnings` list. The newest: happy, angry and sad often sound no different from an untagged line.
+[**Beta findings**](https://alafedoyinsola.github.io/tagcheck/findings.html) ([Markdown](FINDINGS.md)): 8 issues, ranked by severity, each with a suggested fix and the evidence: the exact request, what Saaras heard, the API's `warnings` and a clip, or the scores where it takes many clips to see. The top one: SSML, closing sound tags and unknown sound tags are spoken aloud with an empty `warnings` list. The newest: happy, angry and sad often sound no different from an untagged line.
 
 ## How it works
 
@@ -108,7 +108,8 @@ python harness/direct_eval.py                              # score it on 20 scri
 
 - **It can't change your words.** Code cuts the script into numbered lines and the model only labels them (emotion, sound). Our first version let the model write the script back, and it sometimes dropped a sentence.
 - **Every label is checked.** Unknown tags or a missing line are rejected and asked for again; if nothing passes, you get the rule fixer's version and are told so.
-- **Scored on scripts it was not tuned on:** 171 of 210 cues right (81%) over 10 scripts in 5 languages, 10 takes each. The rule fixer alone gets 1 of 21. It is weakest on hushed directions in Marathi and Hinglish (3 of 20). Answers vary between runs, so read the tags before you spend credits. [Every answer](docs/direct_eval.json).
+- **Plain directions don't depend on the model.** `(whispering)` or `*laughs*` follow fixed rules; Sarvam 105B handles the free-form ones. A direction that ends up with no tag is reported, never dropped quietly.
+- **Scored on scripts it was not tuned on:** 161 of 210 cues right (77%) over 10 scripts in 5 languages, 10 takes each. The rule fixer alone gets 1 of 21. It is weakest on hushed directions in Marathi and Hinglish (3 of 20). Answers vary: four full runs gave 161 to 171 of 210. Read the tags before you spend credits. [Every answer](docs/direct_eval.json).
 - **Heard in the audio:** on [one scene](https://alafedoyinsola.github.io/tagcheck/demo.html#director), rules only had every direction read aloud (0 of 1 passed). Directed, none were, and 1 of 4 lines passed: the whisper landed, the other emotions did not stand out with that voice.
 
 ### Start from a PDF or a photo
@@ -118,7 +119,7 @@ python harness/read_doc.py page.jpg --lang hi --kind handwritten      # just rea
 python harness/try_script.py -f scene.pdf --direct                    # read, pick tags, speak, check
 ```
 
-Document AI reads the page. `read_doc.py` then leaves out page numbers and running headers (and lists them), turns screenplay name lines and two-column tables into `NAME: line`, and joins lines the page width broke. All 6 test files came back exactly as written: a screenplay PDF, a table, a tilted note in a handwriting-style font, and Hindi, Tamil and Bengali pages. They are clean, made-up pages and none is real handwriting, so check a real photo before you spend credits. In audio, [the note](https://alafedoyinsola.github.io/tagcheck/demo.html#photo) passed 4 of 6 lines; one happy and one sad line did not stand out.
+Document AI reads the page. `read_doc.py` then leaves out page numbers and running headers (and lists them), turns screenplay name lines and two-column tables into `NAME: line`, and joins lines the page width broke. All 6 test files came back exactly as written: a screenplay PDF, a table, a tilted note in a handwriting-style font, and Hindi, Tamil and Bengali pages. Those are clean, made-up pages. On [one real handwritten page](https://alafedoyinsola.github.io/tagcheck/demo.html#handwriting) it read every spoken word correctly and misread one speaker name (MAYA as MATA, not spoken), and 4 of 5 lines passed; the fifth had "laughs" without brackets, which TagCheck flags. That is one page by one writer, so check your own photo before you spend credits. In audio, [the note](https://alafedoyinsola.github.io/tagcheck/demo.html#photo) passed 4 of 6 lines; one happy and one sad line did not stand out.
 
 The same checker and fixer run in the browser at the top of the [live report](https://alafedoyinsola.github.io/tagcheck/#studio). The report also has a **listen and judge** mode: answer "does it do what the text asks?" under any clip, and see how often your ear agrees with TagCheck's automatic checks.
 

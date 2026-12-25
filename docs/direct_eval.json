@@ -7,21 +7,21 @@
   "tuning": {
    "scripts": 10,
    "runs": 30,
-   "cues_hit": 57,
+   "cues_hit": 55,
    "cues": 57,
    "rules_hit": 3,
    "rules_cues": 19,
-   "asked_again": 3,
+   "asked_again": 4,
    "fell_back": 0
   },
   "held_out": {
    "scripts": 10,
    "runs": 100,
-   "cues_hit": 171,
+   "cues_hit": 161,
    "cues": 210,
    "rules_hit": 1,
    "rules_cues": 21,
-   "asked_again": 32,
+   "asked_again": 33,
    "fell_back": 0
   }
  },
@@ -29,6 +29,66 @@
   {
    "id": "scene",
    "take": 0,
+   "source": "sarvam-105b",
+   "rejected": [],
+   "requests": [
+    "<whisper> Don't look now, but the judge is standing right behind you.",
+    "<happy> [LAUGH] She heard everything!",
+    "<angry> I told you to keep quiet!",
+    "<sad> I really thought we had a chance on 3 November."
+   ],
+   "score": [
+    [
+     "Don't look now: whisper",
+     true
+    ],
+    [
+     "I told you: angry/shout",
+     true
+    ],
+    [
+     "I really thought: sad",
+     true
+    ],
+    [
+     "[LAUGH]",
+     true
+    ]
+   ]
+  },
+  {
+   "id": "scene",
+   "take": 1,
+   "source": "sarvam-105b",
+   "rejected": [],
+   "requests": [
+    "<whisper> Don't look now, but the judge is standing right behind you.",
+    "<happy> [LAUGH] She heard everything!",
+    "<angry> I told you to keep quiet!",
+    "<sad> I really thought we had a chance on 3 November."
+   ],
+   "score": [
+    [
+     "Don't look now: whisper",
+     true
+    ],
+    [
+     "I told you: angry/shout",
+     true
+    ],
+    [
+     "I really thought: sad",
+     true
+    ],
+    [
+     "[LAUGH]",
+     true
+    ]
+   ]
+  },
+  {
+   "id": "scene",
+   "take": 2,
    "source": "sarvam-105b",
    "rejected": [],
    "requests": [
@@ -57,66 +117,6 @@
    ]
   },
   {
-   "id": "scene",
-   "take": 1,
-   "source": "sarvam-105b",
-   "rejected": [],
-   "requests": [
-    "<whisper> Don't look now, but the judge is standing right behind you.",
-    "<happy> [LAUGH] She heard everything!",
-    "<angry> I told you to keep quiet!",
-    "<sad> I really thought we had a chance on 3 November."
-   ],
-   "score": [
-    [
-     "Don't look now: whisper",
-     true
-    ],
-    [
-     "I told you: angry/shout",
-     true
-    ],
-    [
-     "I really thought: sad",
-     true
-    ],
-    [
-     "[LAUGH]",
-     true
-    ]
-   ]
-  },
-  {
-   "id": "scene",
-   "take": 2,
-   "source": "sarvam-105b",
-   "rejected": [],
-   "requests": [
-    "<whisper> Don't look now, but the judge is standing right behind you.",
-    "<happy> [LAUGH] She heard everything!",
-    "<angry> I told you to keep quiet!",
-    "<sad> I really thought we had a chance on 3 November."
-   ],
-   "score": [
-    [
-     "Don't look now: whisper",
-     true
-    ],
-    [
-     "I told you: angry/shout",
-     true
-    ],
-    [
-     "I really thought: sad",
-     true
-    ],
-    [
-     "[LAUGH]",
-     true
-    ]
-   ]
-  },
-  {
    "id": "no_directions",
    "take": 0,
    "source": "sarvam-105b",
@@ -268,15 +268,19 @@
    "id": "hindi",
    "take": 2,
    "source": "sarvam-105b",
-   "rejected": [],
+   "rejected": [
+    [
+     "line 1 has the direction (धीमी आवाज़ में) but no emotion or sound; label it, or repeat none if it is neutral"
+    ]
+   ],
    "requests": [
-    "<whisper> कोई हमारी बात सुन रहा है।",
+    "कोई हमारी बात सुन रहा है।",
     "<angry> तुमने दरवाज़ा खुला क्यों छोड़ा?"
    ],
    "score": [
     [
      "कोई हमारी: whisper",
-     true
+     false
     ],
     [
      "तुमने दरवाज़ा: angry/shout",
@@ -393,15 +397,19 @@
    "id": "bengali",
    "take": 2,
    "source": "sarvam-105b",
-   "rejected": [],
+   "rejected": [
+    [
+     "line 1 has the direction (ফিসফিস করে) but no emotion or sound; label it, or repeat none if it is neutral"
+    ]
+   ],
    "requests": [
-    "<whisper> শব্দ কোরো না।",
+    "শব্দ কোরো না।",
     "<shout> সবাই পালাও!"
    ],
    "score": [
     [
      "শব্দ কোরো: whisper",
-     true
+     false
     ],
     [
      "সবাই পালাও: shout",
@@ -533,10 +541,23 @@
    "id": "aside",
    "take": 0,
    "source": "sarvam-105b",
-   "rejected": [
+   "rejected": [],
+   "requests": [
+    "Meet me at the usual place (the one by the lake) and bring the map.",
+    "<whisper> Tell nobody."
+   ],
+   "score": [
     [
-     "lines 1 to 2 must each appear once, in order"
-    ],
+     "Tell nobody: whisper",
+     true
+    ]
+   ]
+  },
+  {
+   "id": "aside",
+   "take": 1,
+   "source": "sarvam-105b",
+   "rejected": [
     [
      "lines 1 to 2 must each appear once, in order"
     ]
@@ -554,29 +575,9 @@
   },
   {
    "id": "aside",
-   "take": 1,
-   "source": "sarvam-105b",
-   "rejected": [],
-   "requests": [
-    "Meet me at the usual place (the one by the lake) and bring the map.",
-    "<whisper> Tell nobody."
-   ],
-   "score": [
-    [
-     "Tell nobody: whisper",
-     true
-    ]
-   ]
-  },
-  {
-   "id": "aside",
    "take": 2,
    "source": "sarvam-105b",
-   "rejected": [
-    [
-     "the answer was not valid JSON"
-    ]
-   ],
+   "rejected": [],
    "requests": [
     "Meet me at the usual place (the one by the lake) and bring the map.",
     "<whisper> Tell nobody."
@@ -908,15 +909,19 @@
    "id": "nurse",
    "take": 1,
    "source": "sarvam-105b",
-   "rejected": [],
+   "rejected": [
+    [
+     "line 1 has the direction (gently, almost inaudible) but no emotion or sound; label it, or repeat none if it is neutral"
+    ]
+   ],
    "requests": [
-    "<whisper> He is finally asleep.",
+    "He is finally asleep.",
     "<sad> [CRY] Will he be all right?"
    ],
    "score": [
     [
      "He is finally: whisper",
-     true
+     false
     ],
     [
      "Will he be: sad/fear",
@@ -932,15 +937,19 @@
    "id": "nurse",
    "take": 2,
    "source": "sarvam-105b",
-   "rejected": [],
+   "rejected": [
+    [
+     "line 1 has the direction (gently, almost inaudible) but no emotion or sound; label it, or repeat none if it is neutral"
+    ]
+   ],
    "requests": [
-    "<whisper> He is finally asleep.",
+    "He is finally asleep.",
     "<sad> [CRY] Will he be all right?"
    ],
    "score": [
     [
      "He is finally: whisper",
-     true
+     false
     ],
     [
      "Will he be: sad/fear",
@@ -956,15 +965,19 @@
    "id": "nurse",
    "take": 3,
    "source": "sarvam-105b",
-   "rejected": [],
+   "rejected": [
+    [
+     "line 1 has the direction (gently, almost inaudible) but no emotion or sound; label it, or repeat none if it is neutral"
+    ]
+   ],
    "requests": [
-    "<whisper> He is finally asleep.",
+    "He is finally asleep.",
     "<sad> [CRY] Will he be all right?"
    ],
    "score": [
     [
      "He is finally: whisper",
-     true
+     false
     ],
     [
      "Will he be: sad/fear",
@@ -980,15 +993,19 @@
    "id": "nurse",
    "take": 4,
    "source": "sarvam-105b",
-   "rejected": [],
+   "rejected": [
+    [
+     "line 1 has the direction (gently, almost inaudible) but no emotion or sound; label it, or repeat none if it is neutral"
+    ]
+   ],
    "requests": [
-    "<whisper> He is finally asleep.",
+    "He is finally asleep.",
     "<sad> [CRY] Will he be all right?"
    ],
    "score": [
     [
      "He is finally: whisper",
-     true
+     false
     ],
     [
      "Will he be: sad/fear",
@@ -1032,19 +1049,15 @@
    "id": "nurse",
    "take": 6,
    "source": "sarvam-105b",
-   "rejected": [
-    [
-     "line 1 has the direction (gently, almost inaudible) but no emotion or sound; label it, or repeat none if it is neutral"
-    ]
-   ],
+   "rejected": [],
    "requests": [
-    "He is finally asleep.",
+    "<whisper> He is finally asleep.",
     "<sad> [CRY] Will he be all right?"
    ],
    "score": [
     [
      "He is finally: whisper",
-     false
+     true
     ],
     [
      "Will he be: sad/fear",
@@ -1060,19 +1073,15 @@
    "id": "nurse",
    "take": 7,
    "source": "sarvam-105b",
-   "rejected": [
-    [
-     "line 1 has the direction (gently, almost inaudible) but no emotion or sound; label it, or repeat none if it is neutral"
-    ]
-   ],
+   "rejected": [],
    "requests": [
-    "He is finally asleep.",
+    "<whisper> He is finally asleep.",
     "<sad> [CRY] Will he be all right?"
    ],
    "score": [
     [
      "He is finally: whisper",
-     false
+     true
     ],
     [
      "Will he be: sad/fear",
@@ -1088,19 +1097,15 @@
    "id": "nurse",
    "take": 8,
    "source": "sarvam-105b",
-   "rejected": [
-    [
-     "line 1 has the direction (gently, almost inaudible) but no emotion or sound; label it, or repeat none if it is neutral"
-    ]
-   ],
+   "rejected": [],
    "requests": [
-    "He is finally asleep.",
+    "<whisper> He is finally asleep.",
     "<sad> [CRY] Will he be all right?"
    ],
    "score": [
     [
      "He is finally: whisper",
-     false
+     true
     ],
     [
      "Will he be: sad/fear",
@@ -1284,19 +1289,15 @@
    "id": "lost",
    "take": 7,
    "source": "sarvam-105b",
-   "rejected": [
-    [
-     "line 1 has the direction (squinting at the map) but no emotion or sound; label it, or repeat none if it is neutral"
-    ]
-   ],
+   "rejected": [],
    "requests": [
-    "Wait, was it left or right?",
+    "<confused> Wait, was it left or right?",
     "<angry> This is your fault!"
    ],
    "score": [
     [
      "Wait, was: confused",
-     false
+     true
     ],
     [
      "This is your: angry/shout",
@@ -1350,13 +1351,12 @@
    "source": "sarvam-105b",
    "rejected": [],
    "requests": [
-    "My grandmother sold bangles for thirty years. She never missed a day.",
-    "<sad> When she died, the whole street closed its shops."
+    "My grandmother sold bangles for thirty years. She never missed a day. When she died, the whole street closed its shops."
    ],
    "score": [
     [
      "When she died: sad",
-     true
+     false
     ]
    ]
   },
@@ -1382,13 +1382,12 @@
    "source": "sarvam-105b",
    "rejected": [],
    "requests": [
-    "My grandmother sold bangles for thirty years. She never missed a day.",
-    "<sad> When she died, the whole street closed its shops."
+    "My grandmother sold bangles for thirty years. She never missed a day. When she died, the whole street closed its shops."
    ],
    "score": [
     [
      "When she died: sad",
-     true
+     false
     ]
    ]
   },
@@ -1398,13 +1397,12 @@
    "source": "sarvam-105b",
    "rejected": [],
    "requests": [
-    "My grandmother sold bangles for thirty years. She never missed a day.",
-    "<sad> When she died, the whole street closed its shops."
+    "My grandmother sold bangles for thirty years. She never missed a day. When she died, the whole street closed its shops."
    ],
    "score": [
     [
      "When she died: sad",
-     true
+     false
     ]
    ]
   },
@@ -1414,13 +1412,12 @@
    "source": "sarvam-105b",
    "rejected": [],
    "requests": [
-    "My grandmother sold bangles for thirty years. She never missed a day.",
-    "<sad> When she died, the whole street closed its shops."
+    "My grandmother sold bangles for thirty years. She never missed a day. When she died, the whole street closed its shops."
    ],
    "score": [
     [
      "When she died: sad",
-     true
+     false
     ]
    ]
   },
@@ -1443,52 +1440,6 @@
   {
    "id": "plain_story",
    "take": 6,
-   "source": "sarvam-105b",
-   "rejected": [],
-   "requests": [
-    "My grandmother sold bangles for thirty years. She never missed a day.",
-    "<sad> When she died, the whole street closed its shops."
-   ],
-   "score": [
-    [
-     "When she died: sad",
-     true
-    ]
-   ]
-  },
-  {
-   "id": "plain_story",
-   "take": 7,
-   "source": "sarvam-105b",
-   "rejected": [],
-   "requests": [
-    "My grandmother sold bangles for thirty years. She never missed a day. When she died, the whole street closed its shops."
-   ],
-   "score": [
-    [
-     "When she died: sad",
-     false
-    ]
-   ]
-  },
-  {
-   "id": "plain_story",
-   "take": 8,
-   "source": "sarvam-105b",
-   "rejected": [],
-   "requests": [
-    "My grandmother sold bangles for thirty years. She never missed a day. When she died, the whole street closed its shops."
-   ],
-   "score": [
-    [
-     "When she died: sad",
-     false
-    ]
-   ]
-  },
-  {
-   "id": "plain_story",
-   "take": 9,
    "source": "sarvam-105b",
    "rejected": [
     [
@@ -1506,6 +1457,51 @@
    ]
   },
   {
+   "id": "plain_story",
+   "take": 7,
+   "source": "sarvam-105b",
+   "rejected": [],
+   "requests": [
+    "My grandmother sold bangles for thirty years. She never missed a day. When she died, the whole street closed its shops."
+   ],
+   "score": [
+    [
+     "When she died: sad",
+     false
+    ]
+   ]
+  },
+  {
+   "id": "plain_story",
+   "take": 8,
+   "source": "sarvam-105b",
+   "rejected": [],
+   "requests": [
+    "My grandmother sold bangles for thirty years. She never missed a day. When she died, the whole street closed its shops."
+   ],
+   "score": [
+    [
+     "When she died: sad",
+     false
+    ]
+   ]
+  },
+  {
+   "id": "plain_story",
+   "take": 9,
+   "source": "sarvam-105b",
+   "rejected": [],
+   "requests": [
+    "My grandmother sold bangles for thirty years. She never missed a day. When she died, the whole street closed its shops."
+   ],
+   "score": [
+    [
+     "When she died: sad",
+     false
+    ]
+   ]
+  },
+  {
    "id": "ivr",
    "take": 0,
    "source": "sarvam-105b",
@@ -1906,78 +1902,6 @@
   {
    "id": "marathi",
    "take": 2,
-   "source": "sarvam-105b",
-   "rejected": [
-    [
-     "line 1 has the direction (हळू आवाजात) but no emotion or sound; label it, or repeat none if it is neutral"
-    ]
-   ],
-   "requests": [
-    "बाळ झोपलं आहे.",
-    "<happy> आपण स्पर्धा जिंकलो!"
-   ],
-   "score": [
-    [
-     "बाळ झोपलं: whisper",
-     false
-    ],
-    [
-     "आपण स्पर्धा: happy/shout",
-     true
-    ]
-   ]
-  },
-  {
-   "id": "marathi",
-   "take": 3,
-   "source": "sarvam-105b",
-   "rejected": [
-    [
-     "line 1 has the direction (हळू आवाजात) but no emotion or sound; label it, or repeat none if it is neutral"
-    ]
-   ],
-   "requests": [
-    "बाळ झोपलं आहे.",
-    "<happy> आपण स्पर्धा जिंकलो!"
-   ],
-   "score": [
-    [
-     "बाळ झोपलं: whisper",
-     false
-    ],
-    [
-     "आपण स्पर्धा: happy/shout",
-     true
-    ]
-   ]
-  },
-  {
-   "id": "marathi",
-   "take": 4,
-   "source": "sarvam-105b",
-   "rejected": [
-    [
-     "line 1 has the direction (हळू आवाजात) but no emotion or sound; label it, or repeat none if it is neutral"
-    ]
-   ],
-   "requests": [
-    "बाळ झोपलं आहे.",
-    "<happy> आपण स्पर्धा जिंकलो!"
-   ],
-   "score": [
-    [
-     "बाळ झोपलं: whisper",
-     false
-    ],
-    [
-     "आपण स्पर्धा: happy/shout",
-     true
-    ]
-   ]
-  },
-  {
-   "id": "marathi",
-   "take": 5,
    "source": "sarvam-105b",
    "rejected": [],
    "requests": [
@@ -1997,7 +1921,103 @@
   },
   {
    "id": "marathi",
+   "take": 3,
+   "source": "sarvam-105b",
+   "rejected": [
+    [
+     "line 1 has the direction (हळू आवाजात) but no emotion or sound; label it, or repeat none if it is neutral"
+    ]
+   ],
+   "requests": [
+    "बाळ झोपलं आहे.",
+    "<happy> आपण स्पर्धा जिंकलो!"
+   ],
+   "score": [
+    [
+     "बाळ झोपलं: whisper",
+     false
+    ],
+    [
+     "आपण स्पर्धा: happy/shout",
+     true
+    ]
+   ]
+  },
+  {
+   "id": "marathi",
+   "take": 4,
+   "source": "sarvam-105b",
+   "rejected": [
+    [
+     "line 1 has the direction (हळू आवाजात) but no emotion or sound; label it, or repeat none if it is neutral"
+    ]
+   ],
+   "requests": [
+    "बाळ झोपलं आहे.",
+    "<happy> आपण स्पर्धा जिंकलो!"
+   ],
+   "score": [
+    [
+     "बाळ झोपलं: whisper",
+     false
+    ],
+    [
+     "आपण स्पर्धा: happy/shout",
+     true
+    ]
+   ]
+  },
+  {
+   "id": "marathi",
+   "take": 5,
+   "source": "sarvam-105b",
+   "rejected": [
+    [
+     "line 1 has the direction (हळू आवाजात) but no emotion or sound; label it, or repeat none if it is neutral"
+    ]
+   ],
+   "requests": [
+    "बाळ झोपलं आहे.",
+    "<happy> आपण स्पर्धा जिंकलो!"
+   ],
+   "score": [
+    [
+     "बाळ झोपलं: whisper",
+     false
+    ],
+    [
+     "आपण स्पर्धा: happy/shout",
+     true
+    ]
+   ]
+  },
+  {
+   "id": "marathi",
    "take": 6,
+   "source": "sarvam-105b",
+   "rejected": [
+    [
+     "line 1 has the direction (हळू आवाजात) but no emotion or sound; label it, or repeat none if it is neutral"
+    ]
+   ],
+   "requests": [
+    "बाळ झोपलं आहे.",
+    "<happy> आपण स्पर्धा जिंकलो!"
+   ],
+   "score": [
+    [
+     "बाळ झोपलं: whisper",
+     false
+    ],
+    [
+     "आपण स्पर्धा: happy/shout",
+     true
+    ]
+   ]
+  },
+  {
+   "id": "marathi",
+   "take": 7,
    "source": "sarvam-105b",
    "rejected": [],
    "requests": [
@@ -2017,30 +2037,6 @@
   },
   {
    "id": "marathi",
-   "take": 7,
-   "source": "sarvam-105b",
-   "rejected": [
-    [
-     "line 1 has the direction (हळू आवाजात) but no emotion or sound; label it, or repeat none if it is neutral"
-    ]
-   ],
-   "requests": [
-    "बाळ झोपलं आहे.",
-    "<happy> आपण स्पर्धा जिंकलो!"
-   ],
-   "score": [
-    [
-     "बाळ झोपलं: whisper",
-     false
-    ],
-    [
-     "आपण स्पर्धा: happy/shout",
-     true
-    ]
-   ]
-  },
-  {
-   "id": "marathi",
    "take": 8,
    "source": "sarvam-105b",
    "rejected": [
@@ -2067,19 +2063,15 @@
    "id": "marathi",
    "take": 9,
    "source": "sarvam-105b",
-   "rejected": [
-    [
-     "line 1 has the direction (हळू आवाजात) but no emotion or sound; label it, or repeat none if it is neutral"
-    ]
-   ],
+   "rejected": [],
    "requests": [
-    "बाळ झोपलं आहे.",
+    "<whisper> बाळ झोपलं आहे.",
     "<happy> आपण स्पर्धा जिंकलो!"
    ],
    "score": [
     [
      "बाळ झोपलं: whisper",
-     false
+     true
     ],
     [
      "आपण स्पर्धा: happy/shout",
@@ -2094,7 +2086,7 @@
    "rejected": [],
    "requests": [
     "<sad> [CRY] મારું ઘર તૂટી ગયું.",
-    "<happy> [LAUGH] પણ આપણે ફરી બાંધીશું."
+    "<happy> પણ આપણે ફરી બાંધીશું."
    ],
    "score": [
     [
@@ -2111,7 +2103,7 @@
     ],
     [
      "[LAUGH]",
-     true
+     false
     ]
    ]
   },
@@ -2122,7 +2114,7 @@
    "rejected": [],
    "requests": [
     "<sad> [CRY] મારું ઘર તૂટી ગયું.",
-    "<happy> [LAUGH] પણ આપણે ફરી બાંધીશું."
+    "<happy> પણ આપણે ફરી બાંધીશું."
    ],
    "score": [
     [
@@ -2139,7 +2131,7 @@
     ],
     [
      "[LAUGH]",
-     true
+     false
     ]
    ]
   },
@@ -2150,7 +2142,7 @@
    "rejected": [],
    "requests": [
     "<sad> [CRY] મારું ઘર તૂટી ગયું.",
-    "<happy> [LAUGH] પણ આપણે ફરી બાંધીશું."
+    "<happy> પણ આપણે ફરી બાંધીશું."
    ],
    "score": [
     [
@@ -2167,7 +2159,7 @@
     ],
     [
      "[LAUGH]",
-     true
+     false
     ]
    ]
   },
@@ -2434,7 +2426,7 @@
    "rejected": [],
    "requests": [
     "<shout> Bhaag yahan se!",
-    "<whisper> Koi aa raha hai."
+    "<fear> Koi aa raha hai."
    ],
    "score": [
     [
@@ -2443,7 +2435,7 @@
     ],
     [
      "Koi aa: whisper",
-     true
+     false
     ]
    ]
   },
@@ -2571,14 +2563,10 @@
    "id": "prank",
    "take": 0,
    "source": "sarvam-105b",
-   "rejected": [
-    [
-     "line 2 has the direction (clears throat) but no emotion or sound; label it, or repeat none if it is neutral"
-    ]
-   ],
+   "rejected": [],
    "requests": [
     "<happy> I have no idea who put salt in the sugar.",
-    "Honestly."
+    "[COUGH] Honestly."
    ],
    "score": [
     [
@@ -2587,7 +2575,7 @@
     ],
     [
      "[COUGH]",
-     false
+     true
     ]
    ]
   },
@@ -2619,10 +2607,14 @@
    "id": "prank",
    "take": 2,
    "source": "sarvam-105b",
-   "rejected": [],
+   "rejected": [
+    [
+     "line 2 has the direction (clears throat) but no emotion or sound; label it, or repeat none if it is neutral"
+    ]
+   ],
    "requests": [
     "<happy> I have no idea who put salt in the sugar.",
-    "[COUGH] Honestly."
+    "Honestly."
    ],
    "score": [
     [
@@ -2631,7 +2623,7 @@
     ],
     [
      "[COUGH]",
-     true
+     false
     ]
    ]
   },
@@ -2683,10 +2675,14 @@
    "id": "prank",
    "take": 5,
    "source": "sarvam-105b",
-   "rejected": [],
+   "rejected": [
+    [
+     "line 2 has the direction (clears throat) but no emotion or sound; label it, or repeat none if it is neutral"
+    ]
+   ],
    "requests": [
     "<happy> I have no idea who put salt in the sugar.",
-    "[COUGH] Honestly."
+    "Honestly."
    ],
    "score": [
     [
@@ -2695,7 +2691,7 @@
     ],
     [
      "[COUGH]",
-     true
+     false
     ]
    ]
   },
@@ -2775,10 +2771,14 @@
    "id": "prank",
    "take": 9,
    "source": "sarvam-105b",
-   "rejected": [],
+   "rejected": [
+    [
+     "line 2 has the direction (clears throat) but no emotion or sound; label it, or repeat none if it is neutral"
+    ]
+   ],
    "requests": [
     "<happy> I have no idea who put salt in the sugar.",
-    "[COUGH] Honestly."
+    "Honestly."
    ],
    "score": [
     [
@@ -2787,7 +2787,7 @@
     ],
     [
      "[COUGH]",
-     true
+     false
     ]
    ]
   }

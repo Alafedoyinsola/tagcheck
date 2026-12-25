@@ -1,6 +1,6 @@
 # Beta findings: Sarvam's latest TTS model
 
-8 findings from TagCheck's run, for Sarvam's TTS team. Each one has the exact request, what Saaras heard, the API's `warnings`, a clip and a suggested fix. Live version with players: https://alafedoyinsola.github.io/tagcheck/findings.html
+8 findings from TagCheck's run, for Sarvam's TTS team. Each one has the evidence and a suggested fix. Where one request shows the problem: the exact request, what Saaras heard, the API's `warnings` and a clip. Live version with players: https://alafedoyinsola.github.io/tagcheck/findings.html
 
 ## 1. Unsupported markup is spoken aloud, with no warning (High)
 

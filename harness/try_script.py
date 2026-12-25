@@ -55,6 +55,16 @@ _ORD = ("first second third fourth fifth sixth seventh eighth ninth tenth eleven
 NUMBER_WORDS = set(_UNITS + _ORD + ["and", "oh"])
 
 
+# "laughs it's your cake!": a direction whose brackets or stars got lost, often on a handwritten page.
+BARE_DIRECTION = re.compile(r"^(laughs|giggles|chuckles|sighs|coughs|cries|sobs|whispers|shouts|yells|screams|gasps)\b[,.:]?\s+"
+                            r"(?!(?:of|and|or|are|were|from|at|in|with|for|to|come|came|fill|filled)\b)\w", re.I)
+
+
+def bare_direction(request):
+    m = BARE_DIRECTION.match(T.strip_tags(request).strip())
+    return m.group(1) if m else None
+
+
 def words_ok_but_numbers(ref, heard):
     """True if the words match once numerals and spoken numbers are set aside
     ('3 November' heard as 'third November' is fine)."""
@@ -103,6 +113,10 @@ def verdict(rec, emo_check):
     if said:
         ok = False
         notes.append(f"stage directions were read aloud: {', '.join(said)}")
+    bare = bare_direction(rec_text(rec))
+    if bare:
+        ok = False
+        notes.append(f"'{bare}' was spoken as a word; if it is a direction, write *{bare}* or ({bare})")
     if rec["cer"] > CER_OK:
         if words_ok_but_numbers(T.strip_tags(rec_text(rec)), rec["stt"]["transcript"]):
             notes.append("numbers came back as words")
@@ -231,7 +245,10 @@ def main(argv=None):
     write_html(res, run_dir)
     passed = sum(r["verdict"] == "pass" for r in rows)
     print(f"\n{passed} of {len(rows)} requests passed. Report: {run_dir / 'report.html'}")
-    return 0 if passed == len(rows) else 1
+    lost = (directed or {}).get("no_tag", [])
+    if lost:
+        print(f"But no tag was found for: {', '.join(lost)}. Add one yourself if the line needs it.")
+    return 0 if passed == len(rows) and not lost else 1
 
 
 def write_html(res, run_dir):
@@ -257,6 +274,7 @@ def write_html(res, run_dir):
     ch = "".join(change(c) for c in res["changes"])
     d = res.get("directed") or {}
     ch = "".join(f"<li><s>{E(' '.join(r))}</s> &rarr; <ins>{E(g)}</ins></li>" for r, g in D.pairs(d)) + ch
+    ch += "".join(f"<li><s>{E(c)}</s> &rarr; <b>no tag found, spoken plainly</b></li>" for c in d.get("no_tag", []))
     passed = sum(r["verdict"] == "pass" for r in res["requests"])
     dry = "<div class=dry>DRY RUN: synthetic audio, not real model output.</div>" if res["dry_run"] else ""
     doc = f"""{report.head_html("TagCheck: your script")}{report.nav_html([])}<main class=wrap>{dry}

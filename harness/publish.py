@@ -69,6 +69,26 @@ emotion and a sound; code puts the script together from the author's own words, 
 <div class=steps>{''.join(steps)}</div>{proof}{''.join(blocks)}</section>"""
 
 
+def handwritten_html(cards, out):
+    """A real handwritten page, exactly as it was written."""
+    run = ROOT / "runs" / "try-demo-handwritten"
+    if not (run / "results.json").exists():
+        return ""
+    E, res = report.E, json.loads((run / "results.json").read_text(encoding="utf-8"))
+    shutil.copy(ROOT / "tests/pages/handwritten.jpg", out / "handwritten.jpg")
+    steps, blocks = cards([("try-demo-handwritten", "A real handwritten page", "Read by Document AI, tags by Sarvam 105B.", run, res)])
+    became = "".join(f"<li><s>{E(' '.join(cues))}</s> &rarr; <ins>{E(tag)}</ins></li>" for cues, tag in direct.pairs(res["directed"]))
+    return f"""<section class=block id=handwriting><div class=kicker>Real handwriting</div><h2>From a notebook page to a performance.</h2>
+<p class=intro>Someone wrote this script by hand and photographed it. Document AI read it, Sarvam 105B turned the directions into tags, the TTS model spoke,
+and Saaras and Prism checked.</p>
+<img src=handwritten.jpg alt="A photographed notebook page with a five-line handwritten script" width=1395 height=515
+style="width:100%;max-width:820px;height:auto;border-radius:16px;display:block"><div class=scriptbox style='white-space:pre-line;margin-top:16px'>{E(res['script'])}</div>
+<ul class=changes>{became}</ul><div class=steps>{''.join(steps)}</div>
+<p class=notice>What went wrong, too: the name MAYA was read as MATA (names are not spoken). On the page, "laughs" has no brackets or stars, so it was
+spoken as a word, and TagCheck flags it. This is one page by one writer, trimmed, with a printed logo covered.</p>
+{''.join(blocks)}</section>"""
+
+
 def photo_html(cards, out):
     """A photographed page, read by Document AI, directed, spoken and checked."""
     run = ROOT / "runs" / "try-demo-note"
@@ -79,6 +99,7 @@ def photo_html(cards, out):
     steps, blocks = cards([("try-demo-note", "From page to performance", "Read by Document AI, tags by Sarvam 105B.", run, res)])
     became = "".join(f"<li><s>{E(' '.join(cues))}</s> &rarr; <ins>{E(tag)}</ins></li>" for cues, tag in direct.pairs(res["directed"]))
     pages = json.loads((ROOT / "docs/read_eval.json").read_text(encoding="utf-8"))
+    pages = [p for p in pages if p["page"] != "handwritten.jpg"]  # it has its own section
     exact = sum(p["same_lines"] for p in pages)
     return f"""<section class=block id=photo><div class=kicker>Document AI</div><h2>Start from a photo or a PDF.</h2>
 <p class=intro>Document AI reads the page. TagCheck then drops page numbers and running headers, and turns name lines and tables into speakers.
@@ -86,7 +107,7 @@ Sarvam 105B picks the tags, the TTS model speaks, and Saaras and Prism check.</p
 <img src=note.jpg alt="A tilted note in a handwriting-style font: a voicemail script with the directions hushed, excited and sighs" width=1240 height=1000
 style="width:100%;max-width:620px;height:auto;border-radius:16px;display:block"><div class=scriptbox style='white-space:pre-line;margin-top:16px'>{E(res['script'])}</div>
 <ul class=changes>{became}</ul><div class=steps>{''.join(steps)}</div>
-<p class=notice>We drew this page with a handwriting-style font; it is not real handwriting. On our {len(pages)} test files (a screenplay PDF, a table, this
+<p class=notice>We drew this page with a handwriting-style font; it is not real handwriting (the page above is). On our {len(pages)} test files (a screenplay PDF, a table, this
 note, and Hindi, Tamil and Bengali pages) {exact} of {len(pages)} came back exactly as written. All are clean, made-up pages, so check a real photo before you
 spend credits. The title line is spoken too, because nothing on the page marks it as a title. <a href='read_eval.json'>Every page's result</a>.</p>
 {''.join(blocks)}</section>"""
@@ -132,7 +153,7 @@ def publish_demo(out):
         return steps, blocks
 
     steps, blocks = cards(runs)
-    scene = scene_html(cards) + photo_html(cards, out)
+    scene = scene_html(cards) + handwritten_html(cards, out) + photo_html(cards, out)
     links = [("Report", "./"), ("Studio", "./#studio"), ("Voices", "./#voices"), ("Findings", "findings.html")]
     doc = f"""{report.head_html("TagCheck: one script, fixed and re-tested")}{report.nav_html(links)}<main class=wrap>
 <section class=hero><div class=eyebrow>Live demo &middot; harness/try_script.py</div><h1>One messy script, fixed and re-tested.</h1>

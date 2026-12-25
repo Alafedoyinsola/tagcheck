@@ -229,8 +229,8 @@ def write_html(res, out_dir, nav_demo=True):
 .toc .badge{{margin-left:6px;vertical-align:middle}} .works li{{margin:8px 0}}</style>
 <main class=wrap><section class=hero><div class=eyebrow>Beta Testers track &middot; for Sarvam's TTS team</div>
 <h1>Beta findings: Sarvam's latest TTS model</h1>
-<p class=lede>{len(iss)} findings from {sum(len(r['takes']) for r in res['results'].values())} clips, each with the exact request, what Saaras heard back,
-the API's warnings, the clip, and a suggested fix. {summary}. Every number on this page is read from the run's results.</p>
+<p class=lede>{len(iss)} findings from {sum(len(r['takes']) for r in res['results'].values())} clips, each with the evidence and a suggested fix. Where one request shows the problem,
+you get the exact request, what Saaras heard back, the API's warnings and the clip. {summary}. Every number on this page is read from the run's results.</p>
 <div class=cta><a class='btn primary' href='#i1'>Start with the top issue</a><a class=btn href='./'>Full report</a><a class=btn href='{report.GITHUB}'>Code and data</a></div></section>
 <section class=block><div class=kicker>Contents</div><ol class='card toc'>{toc}</ol></section>
 <section class=block><div class=kicker>Findings</div>{''.join(cards)}</section>
@@ -259,8 +259,8 @@ def _strip(html_text):
 def write_md(res, path, base=LIVE):
     iss, works = issues(res)
     out = ["# Beta findings: Sarvam's latest TTS model", "",
-           f"{len(iss)} findings from TagCheck's run, for Sarvam's TTS team. Each one has the exact request, what Saaras heard, "
-           f"the API's `warnings`, a clip and a suggested fix. Live version with players: {base}findings.html", ""]
+           f"{len(iss)} findings from TagCheck's run, for Sarvam's TTS team. Each one has the evidence and a suggested fix. Where one request "
+           f"shows the problem: the exact request, what Saaras heard, the API's `warnings` and a clip. Live version with players: {base}findings.html", ""]
     for n, i in enumerate(iss, 1):
         out += [f"## {n}. {i['title']} ({i['sev']})", "", _strip(i["what"]), ""]
         for e in i["evidence"]:

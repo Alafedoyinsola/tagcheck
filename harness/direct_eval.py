@@ -7,7 +7,8 @@ sound tags it should produce. The rule fixer is scored on the same lines.
 The prompt was tuned on the "tuning" scripts. The "held_out" ones were written
 afterwards and the prompt was not changed for them, so theirs is the fair score.
 Answers vary from run to run even at temperature 0 (3-take totals ranged from 46
-to 53 of 63), so the held-out scripts get 10 takes each.
+to 53 of 63), so the held-out scripts get 10 takes each. Four such
+runs, two versions of the code, gave 161, 167, 167 and 171 of 210.
 """
 import json
 import re
