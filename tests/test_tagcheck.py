@@ -12,6 +12,7 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "harness"))
 
 import cases  # noqa: E402
+import fix as F  # noqa: E402
 import lint  # noqa: E402
 import textscore as T  # noqa: E402
 
@@ -99,6 +100,49 @@ def test_cli_exit_codes():
     assert ok.returncode == 0 and bad.returncode == 1
 
 
+# --- fixer -------------------------------------------------------------
+
+MESSY = [
+    "<excited>We won the final! (laughing) I can't believe it. See you on 3/11. [chuckle][/LAUGH] <speak>Bye.</speak> [YAWN]",
+    "<whisper> Shh. Don't wake the baby. Put the bag down very slowly.",
+    "<whisper> आवाज़ मत करना। पहरेदार 3/11 को बाहर है।",
+    "(softly) Come here. [sigh] <furious>You lied!</happy> <sad> I waited. You never called.",
+    "Plain text with no tags at all. " * 30,
+    "<shout> " + "Run now, " * 80 + "go!",
+]
+
+
+def test_fixed_requests_are_clean():
+    for text in MESSY:
+        out = F.fix(text)
+        assert out["requests"], text
+        assert out["remaining"] == [], (text, out["remaining"])
+        assert all(len(r) <= lint.MAX_CHARS for r in out["requests"])
+
+
+def test_fixer_keeps_the_words():
+    for text in MESSY[:4]:
+        out = F.fix(text)
+        before = T.normalize(T.strip_tags(text))
+        after = T.normalize(T.strip_tags(" ".join(out["requests"])))
+        dropped = {"speak", "laughing", "softly", "whisper", "chuckle", "yawn", "sigh"}  # lowercase [sigh] reads as a word to strip_tags
+        assert [w for w in before if w not in dropped and not w.isdigit()] == \
+               [w for w in after if not w.isdigit() and w not in {"november", "नवंबर"}], text
+
+
+def test_fixer_mappings():
+    reqs = F.fix("<excited>Yes! (whispering) Quiet. [GIGGLE] ok. On 25/12/2026.")["requests"]
+    assert reqs == ["<happy> Yes!", "<whisper> Quiet.", "<whisper> [LAUGH] ok.", "<whisper> On 25 December 2026."]
+    assert F.fix("Due 13/13.")["remaining"][0]["rule"] == "slash_date"  # not a date: left, still warned
+    assert F.fix("மார்ச் 3/11 அன்று")["remaining"][0]["rule"] == "slash_date"  # no Tamil months: left
+
+
+def test_every_split_whisper_matches_the_sweep_format():
+    # The fixer's output for a whisper paragraph is what passed 35 of 42 times: one sentence, one tag.
+    for r in F.fix("<whisper> " + cases.EMOTION_LINES["en"]["whisper"])["requests"]:
+        assert r.startswith("<whisper> ") and lint.sentences(r) == 1
+
+
 # --- the browser copy must say the same thing -----------------------------
 
 PARITY = [
@@ -126,6 +170,26 @@ def test_browser_checker_matches_python():
         py_out = lint.lint(text)
         key = lambda fs: [(f["rule"], f["level"], f["text"], f["message"], f["evidence"], f["start"]) for f in fs]
         assert key(js_out) == key(py_out), text
+
+
+def test_browser_fixer_matches_python():
+    node = shutil.which("node")
+    if not node:
+        print("  (node not found: browser parity skipped)")
+        return
+    js = ROOT / "harness/web/lint.js"
+    prog = ("const {fix}=require(process.argv[1]);const xs=JSON.parse(require('fs').readFileSync(0,'utf8'));"
+            "process.stdout.write(JSON.stringify(xs.map(fix)))")
+    texts = MESSY + PARITY
+    got = json.loads(subprocess.run([node, "-e", prog, str(js)], input=json.dumps(texts),
+                                    capture_output=True, text=True, encoding="utf-8", check=True).stdout)
+    for text, js_out in zip(texts, got):
+        py_out = F.fix(text)
+        assert js_out["fixed"] == py_out["fixed"], text
+        assert js_out["requests"] == py_out["requests"], text
+        assert js_out["changes"] == py_out["changes"], text
+        assert js_out["advice"] == py_out["advice"], text
+        assert [f["rule"] for f in js_out["remaining"]] == [f["rule"] for f in py_out["remaining"]], text
 
 
 if __name__ == "__main__":

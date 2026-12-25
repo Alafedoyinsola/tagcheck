@@ -53,7 +53,26 @@ python harness/lint.py "<whisper> Shh. Don't wake the baby. We leave on 3/11 [LA
 python harness/lint.py -f script.txt --json   # exit code 1 on errors, for CI
 ```
 
-The same checker runs in the browser at the top of the [live report](https://alafedoyinsola.github.io/tagcheck/#check). The report also has a **listen and judge** mode: answer "does it do what the text asks?" under any clip, and see how often your ear agrees with TagCheck's automatic checks.
+### Fix it, then prove the fix
+
+`fix.py` rewrites the script so the checker has nothing left to flag. It maps stage directions and unknown tags to the nearest supported tag (`(whispering)` → `<whisper>`, `<excited>` → `<happy>`, `[CHUCKLE]` → `[LAUGH]`), removes SSML and closing tags, writes dates in words, and splits the result into requests: one sentence per request after an emotion tag, the format that passed 35 of 42 whisper takes. When a whisper is involved, it also says which voice to use, based on the voice sweep.
+
+`try_script.py` then round-trips **your** script. It speaks every request, has Saaras listen back, checks with Prism that no tag was read aloud, and compares each emotion request with the same words untagged:
+
+```bash
+python harness/fix.py "<excited>We won! (whispering) Don't tell anyone. Party on 3/11 [chuckle][/LAUGH]."
+python harness/try_script.py "<excited>We won! ..." --voice roopa_hi_narration
+```
+
+[One messy script, before and after](https://alafedoyinsola.github.io/tagcheck/demo.html):
+
+| | Requests passing | Heard |
+| --- | --- | --- |
+| As written | 0 of 1 | "...the final, **whispering**, do not tell anyone yet. The party is on **three by eleven**. **Chuckle by**." |
+| Fixed by TagCheck | 1 of 3 | No tag read aloud; the whispers came out weak with the default voice |
+| Fixed, soft voice | 2 of 3 | Both whispers landed; the happy line came out flat with the narration voice |
+
+The same checker and fixer run in the browser at the top of the [live report](https://alafedoyinsola.github.io/tagcheck/#check). The report also has a **listen and judge** mode: answer "does it do what the text asks?" under any clip, and see how often your ear agrees with TagCheck's automatic checks.
 
 ## Run it
 
@@ -80,7 +99,8 @@ Open `runs/day1/report.html`. Clips and API answers are cached in `runs/<name>/c
 - `harness/audio.py`, `harness/textscore.py`: measurements
 - `harness/run.py`: the round trip; `harness/report.py`: the HTML report
 - `harness/publish.py`: copies a run to `docs/` (report + MP3 clips) for GitHub Pages
-- `harness/lint.py`, `harness/web/lint.js`: the script checker, in Python and in the browser
+- `harness/lint.py`, `harness/fix.py`, `harness/web/lint.js`: the script checker and fixer, in Python and in the browser
+- `harness/try_script.py`: round-trip test for your own script
 - `tests/test_tagcheck.py`: offline tests for scoring and the checker
 - `PROGRESS.md`: daily build log
 

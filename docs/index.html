@@ -12,17 +12,18 @@ small{color:#666}
 .tool button,.ear button{font:inherit;padding:.25rem .8rem;margin:.3rem .3rem 0 0;border:1px solid #bbb;border-radius:5px;background:#fff;cursor:pointer}
 .finding{margin:.5rem 0;padding:.4rem .6rem;border-left:4px solid #a86b00;background:#fff} .finding.error{border-color:#b3261e}
 .finding .ev{color:#555;font-size:13px} .ok{color:#1f7a4d;font-weight:600}
+#fixed ol{padding-left:1.4rem} #fixed code{white-space:pre-wrap}
 .ear{font-size:12px;color:#555;margin-top:.2rem} .ear button{padding:.05rem .5rem;font-size:12px}
-.ear button.on{background:#1d1d1f;color:#fff;border-color:#1d1d1f} #tally{font-weight:500}</style></head><body><p class=sub><b>All voices on this page are AI-generated</b> by Sarvam's latest TTS model, from test lines we wrote (or Sarvam Translate wrote). Code: <a href='https://github.com/Alafedoyinsola/tagcheck'>github.com/Alafedoyinsola/tagcheck</a>.</p>
+.ear button.on{background:#1d1d1f;color:#fff;border-color:#1d1d1f} #tally{font-weight:500}</style></head><body><p class=sub><b>All voices on this page are AI-generated</b> by Sarvam's latest TTS model, from test lines we wrote (or Sarvam Translate wrote). Code: <a href='https://github.com/Alafedoyinsola/tagcheck'>github.com/Alafedoyinsola/tagcheck</a>. <b><a href='demo.html'>See one messy script fixed and re-tested &rarr;</a></b></p>
 <h1>TagCheck</h1><p class=sub>Round-trip test of Sarvam's latest TTS model against its own docs: text &rarr; speech &rarr; Saaras (saaras:v4) &rarr; Sarvam Prism.
 204 clips, 12723 characters sent.</p>
 <h2>Do the docs' claims hold?</h2><table><tr><th>Claim from the docs</th><th>Verdict</th><th>What we measured</th></tr><tr><td>Tags are not spoken.</td><td><span class=badge style='background:#1f7a4d'>Holds</span></td><td>A tag word was heard in 0 of 93 tagged clips.</td></tr><tr><td>An emotion tag before a sentence sets how it is performed.</td><td><span class=badge style='background:#a86b00'>Mixed</span></td><td>31 of 48 emotion takes moved the delivery the expected way vs the untagged twin (65%).</td></tr><tr><td>Happy, angry and shout are the most reliable. Cry, cough and lust need the most tries.</td><td><span class=badge style='background:#5a5a5a'>Inconclusive</span></td><td>Pass rate per tag over our takes: shout 6/6, happy 5/6, confused 5/6, lust 5/6, angry 4/6, sad 3/6, fear 2/6, whisper 1/6. Each tag has its own rule (fear, confused and lust only need &#x27;some change&#x27;), so rates are not strictly comparable. Listen to the clips.</td></tr><tr><td>A sound tag is heard exactly where it is placed.</td><td><span class=badge style='background:#1f7a4d'>Holds</span></td><td>An extra audible gap appeared at the tag position in 24 of 24 sound-tag takes.</td></tr><tr><td>Tags outside the 12, closed sound tags and SSML are read as words.</td><td><span class=badge style='background:#a86b00'>Mixed</span></td><td>4 of 5 unsupported tags were read aloud or flagged in warnings.</td></tr><tr><td>An emotion is strongest in its sentence and can fade after it, whisper most of all. Send each important sentence as its own request.</td><td><span class=badge style='background:#1f7a4d'>Holds</span></td><td>In one long whisper request, the last sentence was clearly more voiced (less whispered) than the first in 2 of 2 languages. Whisper passed in 35 of 42 one-sentence takes (voice sweep) but only 1 of 6 three-sentence takes.</td></tr><tr><td>Write dates as &#x27;3 November&#x27;, not &#x27;3/11&#x27;.</td><td><span class=badge style='background:#1f7a4d'>Holds</span></td><td>en: &#x27;3 November&#x27; heard as &quot;Your appointment is on third November at four p.m.&quot;; &#x27;3/11&#x27; heard as &quot;Your appointment is on three by eleven at four p.m.&quot; | hi: &#x27;3 November&#x27; heard as &quot;आपकी अपॉइंटमेंट तीन नवंबर को शाम चार बजे है।&quot;; &#x27;3/11&#x27; heard as &quot;आपकी अपॉइंटमेंट तीन बाय ग्यारह को शाम चार बजे है।&quot;</td></tr><tr><td>Some voices whisper clearly and others only speak more softly. Start with the soft and whisper-like voices.</td><td><span class=badge style='background:#a86b00'>Mixed</span></td><td>7 of 7 soft voices whispered clearly in at least half their takes (35 of 42 takes overall), but strength varied: voiced share fell by 0.47 for roopa_hi_narration and by 0.14 for simran_hi_latenight.</td></tr><tr><td>Works in 11 languages: hi, en, bn, ta, te, gu, kn, ml, mr, pa, od.</td><td><span class=badge style='background:#1f7a4d'>Holds</span></td><td>22 of 22 language clips generated.</td></tr></table>
 <p><small>CER = character error rate between the words we sent (tags removed) and what Saaras heard. "Tag heard" = a tag word found in the transcript, by word match or Sarvam Prism (p &gt; 0.5).
 Emotion and sound checks compare each clip with an untagged twin using simple loudness, pitch and timing measures: they are heuristics, not an emotion classifier. Listen to the clips.</small></p>
 <section class=tool id=check><h2>Check your script before you spend credits</h2>
-<p>Paste a script for Sarvam's latest TTS model. TagCheck flags what its tests showed going wrong: unknown or closed tags, SSML, stage directions in brackets, dates like 3/11, an emotion stretched over several sentences, and the 500-character limit. It runs in your browser; nothing is sent anywhere. Same rules as <code>python harness/lint.py</code>.</p>
+<p>Paste a script for Sarvam's latest TTS model. TagCheck flags what its tests showed going wrong: unknown or closed tags, SSML, stage directions in brackets, dates like 3/11, an emotion stretched over several sentences, and the 500-character limit. It runs in your browser; nothing is sent anywhere. <b>Fix it</b> rewrites the script with the nearest supported tags, writes dates in words (day/month) and splits it into requests: one sentence per request after an emotion tag, the format that passed 35 of 42 whisper takes. Same rules as <code>python harness/lint.py</code> and <code>harness/fix.py</code>.</p>
 <textarea id=script aria-label="Script to check"><whisper> Shh. Don't wake the baby. (softly) We leave on 3/11 [LAUGH][/LAUGH]</textarea>
-<button type=button id=runcheck>Check</button><div id=findings aria-live=polite></div></section>
+<button type=button id=runcheck>Check</button><button type=button id=runfix>Fix it and split into requests</button><div id=findings aria-live=polite></div><div id=fixed aria-live=polite></div></section>
 <section class=tool id=listen><h2>Listen and judge</h2>
 <p>The checks above are measurements, not ears. Under every clip you can answer <i>Does it do what the text asks?</i> Your answers stay in this browser. The tally shows how often your ear agrees with TagCheck's automatic check, so you can see where the heuristics are wrong.</p>
 <p id=tally>No clips judged yet.</p><button type=button id=export>Download my answers (JSON)</button><button type=button id=clear>Clear my answers</button></section>
@@ -45,8 +46,22 @@ Emotion and sound checks compare each clip with an untagged twin using simple lo
     out.innerHTML = fs.length ? fs.map(f => `<div class="finding ${f.level}"><b>${f.level}</b> ${esc(f.message)}` +
       `<div class=ev>${esc(f.evidence)}</div></div>`).join("") : "<p class=ok>No problems found.</p>";
   }
+  const fixedEl = document.getElementById("fixed");
+  function runFix() {
+    const r = TagCheckLint.fix(box.value);
+    const ch = r.changes.map(c => `<li>${esc(c.before)} &rarr; ${c.after ? esc(c.after) : "<i>removed</i>"}</li>`).join("");
+    const rq = r.requests.map(q => `<li><code>${esc(q)}</code></li>`).join("");
+    const left = r.remaining.map(f => `<div class="finding ${f.level}"><b>still</b> ${esc(f.message)}</div>`).join("");
+    fixedEl.innerHTML = `<h3>${r.requests.length} request${r.requests.length === 1 ? "" : "s"} to send</h3><ol>${rq}</ol>` +
+      (ch ? `<p><b>Changed</b></p><ul>${ch}</ul>` : "<p>Nothing needed changing.</p>") + left +
+      r.advice.map(t => `<div class=finding><b>tip</b> ${esc(t)}</div>`).join("") +
+      `<button type=button id=copyfix>Copy requests as JSON</button> <span id=copied></span>`;
+    document.getElementById("copyfix").onclick = () => navigator.clipboard.writeText(JSON.stringify(r.requests, null, 1))
+      .then(() => { document.getElementById("copied").textContent = "Copied."; });
+  }
   document.getElementById("runcheck").onclick = check;
-  box.addEventListener("input", check);
+  document.getElementById("runfix").onclick = runFix;
+  box.addEventListener("input", () => { check(); fixedEl.innerHTML = ""; });
   check();
 
   const KEY = "tagcheck-ear-v1";

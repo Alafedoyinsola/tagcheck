@@ -21,3 +21,9 @@
 - The same checker runs in the browser on the live report (`harness/web/lint.js`). A test runs both versions on the same scripts and checks they give identical output.
 - Listen-and-judge mode on the report: a Yes/No under every clip, stored in the browser, with a tally of how often a listener agrees with the automatic checks and a JSON download.
 - `tests/test_tagcheck.py`: 12 offline tests, including the Hindi word-splitting regression.
+- Fixer (`harness/fix.py`, and in the browser): rewrites a script so the checker has nothing left to flag, and splits it into one-sentence requests per emotion tag. A test checks that every request it outputs passes the checker cleanly, and that the Python and browser versions agree. It also recommends a soft voice for whispers, based on the sweep.
+- Round trip for your own script (`harness/try_script.py`): fix, speak, have Saaras listen, check with Prism, and compare each emotion request with an untagged twin. Spoken numbers ("third November") count as a match.
+- Live before/after on one messy script (demo.html):
+  - As written, the model said "whispering", "three by eleven" and "Chuckle by" aloud: 0 of 1 passed.
+  - Fixed: no tags were read aloud, 1 of 3 passed.
+  - Fixed with roopa_hi_narration: both whispers landed, 2 of 3 passed. The happy line came out flat with that voice.

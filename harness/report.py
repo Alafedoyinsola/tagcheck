@@ -145,8 +145,22 @@ PAGE_JS = r"""
     out.innerHTML = fs.length ? fs.map(f => `<div class="finding ${f.level}"><b>${f.level}</b> ${esc(f.message)}` +
       `<div class=ev>${esc(f.evidence)}</div></div>`).join("") : "<p class=ok>No problems found.</p>";
   }
+  const fixedEl = document.getElementById("fixed");
+  function runFix() {
+    const r = TagCheckLint.fix(box.value);
+    const ch = r.changes.map(c => `<li>${esc(c.before)} &rarr; ${c.after ? esc(c.after) : "<i>removed</i>"}</li>`).join("");
+    const rq = r.requests.map(q => `<li><code>${esc(q)}</code></li>`).join("");
+    const left = r.remaining.map(f => `<div class="finding ${f.level}"><b>still</b> ${esc(f.message)}</div>`).join("");
+    fixedEl.innerHTML = `<h3>${r.requests.length} request${r.requests.length === 1 ? "" : "s"} to send</h3><ol>${rq}</ol>` +
+      (ch ? `<p><b>Changed</b></p><ul>${ch}</ul>` : "<p>Nothing needed changing.</p>") + left +
+      r.advice.map(t => `<div class=finding><b>tip</b> ${esc(t)}</div>`).join("") +
+      `<button type=button id=copyfix>Copy requests as JSON</button> <span id=copied></span>`;
+    document.getElementById("copyfix").onclick = () => navigator.clipboard.writeText(JSON.stringify(r.requests, null, 1))
+      .then(() => { document.getElementById("copied").textContent = "Copied."; });
+  }
   document.getElementById("runcheck").onclick = check;
-  box.addEventListener("input", check);
+  document.getElementById("runfix").onclick = runFix;
+  box.addEventListener("input", () => { check(); fixedEl.innerHTML = ""; });
   check();
 
   const KEY = "tagcheck-ear-v1";
@@ -292,6 +306,7 @@ small{{color:#666}}
 .tool button,.ear button{{font:inherit;padding:.25rem .8rem;margin:.3rem .3rem 0 0;border:1px solid #bbb;border-radius:5px;background:#fff;cursor:pointer}}
 .finding{{margin:.5rem 0;padding:.4rem .6rem;border-left:4px solid #a86b00;background:#fff}} .finding.error{{border-color:#b3261e}}
 .finding .ev{{color:#555;font-size:13px}} .ok{{color:#1f7a4d;font-weight:600}}
+#fixed ol{{padding-left:1.4rem}} #fixed code{{white-space:pre-wrap}}
 .ear{{font-size:12px;color:#555;margin-top:.2rem}} .ear button{{padding:.05rem .5rem;font-size:12px}}
 .ear button.on{{background:#1d1d1f;color:#fff;border-color:#1d1d1f}} #tally{{font-weight:500}}</style></head><body>{banner}{note}
 <h1>TagCheck</h1><p class=sub>Round-trip test of Sarvam's latest TTS model against its own docs: text &rarr; speech &rarr; Saaras ({E(res['stt_model'])}) &rarr; Sarvam Prism.
@@ -300,9 +315,9 @@ small{{color:#666}}
 <p><small>CER = character error rate between the words we sent (tags removed) and what Saaras heard. "Tag heard" = a tag word found in the transcript, by word match or Sarvam Prism (p &gt; 0.5).
 Emotion and sound checks compare each clip with an untagged twin using simple loudness, pitch and timing measures: they are heuristics, not an emotion classifier. Listen to the clips.</small></p>
 <section class=tool id=check><h2>Check your script before you spend credits</h2>
-<p>Paste a script for Sarvam's latest TTS model. TagCheck flags what its tests showed going wrong: unknown or closed tags, SSML, stage directions in brackets, dates like 3/11, an emotion stretched over several sentences, and the 500-character limit. It runs in your browser; nothing is sent anywhere. Same rules as <code>python harness/lint.py</code>.</p>
+<p>Paste a script for Sarvam's latest TTS model. TagCheck flags what its tests showed going wrong: unknown or closed tags, SSML, stage directions in brackets, dates like 3/11, an emotion stretched over several sentences, and the 500-character limit. It runs in your browser; nothing is sent anywhere. <b>Fix it</b> rewrites the script with the nearest supported tags, writes dates in words (day/month) and splits it into requests: one sentence per request after an emotion tag, the format that passed 35 of 42 whisper takes. Same rules as <code>python harness/lint.py</code> and <code>harness/fix.py</code>.</p>
 <textarea id=script aria-label="Script to check"><whisper> Shh. Don't wake the baby. (softly) We leave on 3/11 [LAUGH][/LAUGH]</textarea>
-<button type=button id=runcheck>Check</button><div id=findings aria-live=polite></div></section>
+<button type=button id=runcheck>Check</button><button type=button id=runfix>Fix it and split into requests</button><div id=findings aria-live=polite></div><div id=fixed aria-live=polite></div></section>
 <section class=tool id=listen><h2>Listen and judge</h2>
 <p>The checks above are measurements, not ears. Under every clip you can answer <i>Does it do what the text asks?</i> Your answers stay in this browser. The tally shows how often your ear agrees with TagCheck's automatic check, so you can see where the heuristics are wrong.</p>
 <p id=tally>No clips judged yet.</p><button type=button id=export>Download my answers (JSON)</button><button type=button id=clear>Clear my answers</button></section>

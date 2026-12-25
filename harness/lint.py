@@ -98,7 +98,7 @@ def lint(text):
             rule = "whisper_fade" if name == "whisper" else "emotion_fade"
             out.append(_f(rule, "warning", s, e, text[s:e],
                           f"<{name}> covers {n} sentences and may fade after the first. "
-                          f"Send each sentence as its own request, or repeat the tag."))
+                          f"Send each sentence as its own request."))
     out.sort(key=lambda f: (f["start"], f["rule"]))
     return out
 
