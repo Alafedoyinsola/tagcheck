@@ -136,37 +136,67 @@ def voice_ranking(res):
     return sorted(out, key=lambda a: (-a["met"] / max(a["n"], 1), a["voiced"], a["loud"]))
 
 
+
+# ---------------------------------------------------------------- page ----
+
 PAGE_JS = r"""
 (function () {
-  const esc = s => s.replace(/[&<>"]/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c]));
-  const box = document.getElementById("script"), out = document.getElementById("findings");
-  function check() {
-    const fs = window.TagCheckLint ? TagCheckLint.lint(box.value) : [];
-    out.innerHTML = fs.length ? fs.map(f => `<div class="finding ${f.level}"><b>${f.level}</b> ${esc(f.message)}` +
-      `<div class=ev>${esc(f.evidence)}</div></div>`).join("") : "<p class=ok>No problems found.</p>";
+  const $ = id => document.getElementById(id);
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c]));
+  const box = $("script");
+  if (box && window.TagCheckLint) {
+    const SAMPLES = {
+      messy: "<excited>We won the final! (whispering) Don't tell anyone yet. The party is on 3/11 [chuckle][/LAUGH].",
+      long: "<whisper> Shh. Don't wake the baby. Just put the bag down very slowly.",
+      hindi: "<whisper> आवाज़ मत करना। पहरेदार 3/11 को दरवाज़े के ठीक बाहर है।",
+      ssml: "<speak>Please hold the line.</speak> <angry>You promised me!</angry> [YAWN]",
+      clean: "<happy> You came back, I knew you would! [LAUGH]",
+    };
+    let tab = "check";
+    function render() {
+      const text = box.value, n = [...text].length;
+      const m = $("meter"); m.classList.toggle("over", n > 500);
+      m.querySelector("i").style.width = Math.min(100, n / 5) + "%";
+      m.querySelector("span").textContent = `${n} / 500 characters`;
+      const fs = TagCheckLint.lint(text);
+      const ne = fs.filter(f => f.level === "error").length, nw = fs.length - ne;
+      $("sum").innerHTML = (ne ? `<span class="pill err">${ne} error${ne > 1 ? "s" : ""}</span>` : "") +
+        (nw ? `<span class="pill warn">${nw} warning${nw > 1 ? "s" : ""}</span>` : "") +
+        (!fs.length && text.trim() ? `<span class="pill ok">Ready to send</span>` : "");
+      $("out-check").innerHTML = !text.trim() ? `<p class=empty>Paste a script to check it.</p>` : fs.length ?
+        fs.map(f => `<div class="finding ${f.level}"><b>${f.level}</b>${esc(f.message)}<div class=ev>${esc(f.evidence)}</div></div>`).join("") :
+        `<div class=clean>No problems found. Every tag is supported and nothing will be read aloud.</div>`;
+      const r = TagCheckLint.fix(text);
+      const ch = r.changes.map(c => `<li><s>${esc(c.before)}</s> &rarr; ${c.after ? `<ins>${esc(c.after)}</ins>` : "<i>removed</i>"}</li>`).join("");
+      $("out-fix").innerHTML = !text.trim() ? `<p class=empty>Paste a script to fix it.</p>` :
+        `<ol class=reqs>${r.requests.map(q => `<li><code>${esc(q)}</code></li>`).join("")}</ol>` +
+        (ch ? `<ul class=changes>${ch}</ul>` : `<p class=empty>Nothing needed changing.</p>`) +
+        r.remaining.map(f => `<div class="finding ${f.level}"><b>still</b>${esc(f.message)}</div>`).join("") +
+        r.advice.map(t => `<div class="finding tip"><b>tip</b>${esc(t)}</div>`).join("") +
+        `<button type=button class="btn small" id=copyfix>Copy ${r.requests.length} request${r.requests.length === 1 ? "" : "s"} as JSON</button> <span id=copied class=empty></span>`;
+      $("copyfix").onclick = () => navigator.clipboard.writeText(JSON.stringify(r.requests, null, 1))
+        .then(() => { $("copied").textContent = "Copied."; }, () => { $("copied").textContent = "Copy blocked by the browser."; });
+      $("tab-fix").textContent = `Fixed: ${r.requests.length} request${r.requests.length === 1 ? "" : "s"}`;
+    }
+    function show(t) {
+      tab = t;
+      for (const k of ["check", "fix"]) {
+        $("tab-" + k).setAttribute("aria-selected", k === t);
+        $("out-" + k).hidden = k !== t;
+      }
+    }
+    document.querySelectorAll("[data-sample]").forEach(b => b.onclick = () => { box.value = SAMPLES[b.dataset.sample]; render(); });
+    $("tab-check").onclick = () => show("check");
+    $("tab-fix").onclick = () => show("fix");
+    box.addEventListener("input", render);
+    render(); show("check");
   }
-  const fixedEl = document.getElementById("fixed");
-  function runFix() {
-    const r = TagCheckLint.fix(box.value);
-    const ch = r.changes.map(c => `<li>${esc(c.before)} &rarr; ${c.after ? esc(c.after) : "<i>removed</i>"}</li>`).join("");
-    const rq = r.requests.map(q => `<li><code>${esc(q)}</code></li>`).join("");
-    const left = r.remaining.map(f => `<div class="finding ${f.level}"><b>still</b> ${esc(f.message)}</div>`).join("");
-    fixedEl.innerHTML = `<h3>${r.requests.length} request${r.requests.length === 1 ? "" : "s"} to send</h3><ol>${rq}</ol>` +
-      (ch ? `<p><b>Changed</b></p><ul>${ch}</ul>` : "<p>Nothing needed changing.</p>") + left +
-      r.advice.map(t => `<div class=finding><b>tip</b> ${esc(t)}</div>`).join("") +
-      `<button type=button id=copyfix>Copy requests as JSON</button> <span id=copied></span>`;
-    document.getElementById("copyfix").onclick = () => navigator.clipboard.writeText(JSON.stringify(r.requests, null, 1))
-      .then(() => { document.getElementById("copied").textContent = "Copied."; });
-  }
-  document.getElementById("runcheck").onclick = check;
-  document.getElementById("runfix").onclick = runFix;
-  box.addEventListener("input", () => { check(); fixedEl.innerHTML = ""; });
-  check();
 
   const KEY = "tagcheck-ear-v1";
   const load = () => { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { return {}; } };
   let ans = load();
   const rows = [...document.querySelectorAll("tr[data-clip]")].filter(r => r.dataset.clip);
+  const tally = $("tally");
   function paint() {
     let n = 0, comp = 0, agree = 0;
     for (const r of rows) {
@@ -176,16 +206,16 @@ PAGE_JS = r"""
       n++;
       if (r.dataset.auto) { comp++; if (r.dataset.auto === v) agree++; }
     }
-    document.getElementById("tally").textContent = n
+    if (tally) tally.textContent = n
       ? `You judged ${n} of ${rows.length} clips. On the ${comp} with an automatic check, your ear agreed with TagCheck on ${agree}` +
         (comp ? ` (${Math.round(100 * agree / comp)}%).` : ".")
-      : "No clips judged yet.";
+      : `No clips judged yet. Open any table under "Every clip" and answer under the player.`;
   }
   for (const r of rows) r.querySelectorAll(".ear button").forEach(b => b.onclick = () => {
     if (ans[r.dataset.clip] === b.dataset.v) delete ans[r.dataset.clip]; else ans[r.dataset.clip] = b.dataset.v;
     localStorage.setItem(KEY, JSON.stringify(ans)); paint();
   });
-  document.getElementById("export").onclick = () => {
+  if ($("export")) $("export").onclick = () => {
     const data = rows.filter(r => ans[r.dataset.clip] !== undefined).map(r => ({
       clip: r.dataset.clip, group: r.dataset.group, case: r.cells[0].firstChild.textContent,
       your_ear: ans[r.dataset.clip] === "1", tagcheck: r.dataset.auto === "" ? null : r.dataset.auto === "1"}));
@@ -193,12 +223,17 @@ PAGE_JS = r"""
     a.href = URL.createObjectURL(new Blob([JSON.stringify(data, null, 1)], {type: "application/json"}));
     a.download = "tagcheck-listening.json"; a.click();
   };
-  document.getElementById("clear").onclick = () => { ans = {}; localStorage.removeItem(KEY); paint(); };
+  if ($("clear")) $("clear").onclick = () => { ans = {}; localStorage.removeItem(KEY); paint(); };
   paint();
 })();
 """
 
-BADGE = {"Holds": "#1f7a4d", "Mixed": "#a86b00", "Fails": "#b3261e", "Inconclusive": "#5a5a5a"}
+WEB = Path(__file__).resolve().parent / "web"
+GITHUB = "https://github.com/Alafedoyinsola/tagcheck"
+
+
+def badge(status):
+    return f"<span class='badge b-{E(status.lower().replace(' ', '-'))}'>{E(status)}</span>"
 
 
 def player(rec):
@@ -220,6 +255,10 @@ def auto_verdict(rec):
     return ""
 
 
+def _p(x):
+    return f"{x:.2f}" if isinstance(x, (int, float)) else "-"
+
+
 def row(case, rec, extra=""):
     if not _ok(rec):
         return f"<tr><td>{E(case['id'])}</td><td colspan=6 class=err>{E(rec.get('error', 'missing'))}</td></tr>"
@@ -228,21 +267,90 @@ def row(case, rec, extra=""):
     data = f" data-clip='{E(rec.get('wav_file') or '')}' data-auto='{auto_verdict(rec)}' data-group='{E(case['group'])}'"
     return (f"<tr{flag}{data}><td>{E(case['id'])}<br><small>take {rec['take']}</small></td>"
             f"<td><div class=txt>{E(case['text'])}</div><div class=heard>heard: {E(rec['stt']['transcript'])}</div></td>"
-            f"<td>{rec['cer']}</td><td>{E(pr.get('severity_label', '-'))}<br><small>same meaning p={pr.get('same_meaning_p', '-')}</small></td>"
+            f"<td>{rec['cer']}</td><td>{E(pr.get('severity_label', '-'))}<br><small>same meaning p={_p(pr.get('same_meaning_p'))}</small></td>"
             f"<td>{'yes' if leaked(rec) else 'no'}</td><td>{extra}</td><td>{player(rec)}</td></tr>")
 
 
 def table(title, intro, items):
     head = "<tr><th>Case</th><th>Sent / heard</th><th>CER</th><th>Prism</th><th>Tag heard?</th><th>Check</th><th>Audio</th></tr>"
-    return f"<section><h2>{E(title)}</h2><p>{intro}</p><table>{head}{''.join(items)}</table></section>"
+    return (f"<details class='data card'><summary>{E(title)} <small>{len(items)} clip{'s' if len(items) != 1 else ''}</small></summary>"
+            f"<p class=intro style='padding:0 20px'>{intro}</p><div class=tablewrap><table>{head}{''.join(items)}</table></div></details>")
 
 
-def write(res, run_dir, out_name="report.html", note=""):
+def headline(res):
+    """The four numbers at the top of the page, computed from the results."""
+    R = res["results"]
+    tagged = [t for r in R.values() if r["case"]["group"] in ("emotion", "sound", "fade", "fade_split")
+              or r["case"]["id"].startswith("lang_") and r["case"].get("emotion") for t in r["takes"] if _ok(t)]
+    snd = [t for r in R.values() if r["case"]["group"] == "sound" for t in r["takes"] if _ok(t) and t.get("sound_check")]
+    sweep = [t for r in R.values() if r["case"]["group"] == "voice_sweep" for t in r["takes"] if _ok(t) and t.get("emotion_check")]
+    long_w = [t for r in R.values() if r["case"]["group"] == "emotion" and r["case"].get("emotion") == "whisper"
+              for t in r["takes"] if _ok(t) and t.get("emotion_check")]
+    langs = {r["case"]["lang"] for r in R.values() if r["case"]["group"] == "language" and _ok(r["takes"][0])}
+    out = [(sum(leaked(t) for t in tagged), len(tagged), "tags read aloud", "across every tagged clip, by word match and Sarvam Prism"),
+           (sum(t["sound_check"]["heard_something"] for t in snd), len(snd), "sound tags on cue", "a new, audible gap right where the tag sits")]
+    if sweep:
+        out.append((sum(t["emotion_check"]["met"] for t in sweep), len(sweep), "one-sentence whispers landed",
+                    f"vs {sum(t['emotion_check']['met'] for t in long_w)} of {len(long_w)} in three-sentence lines"))
+    out.append((len(langs), None, "languages round-tripped", "text by Sarvam Translate, heard back by Saaras"))
+    return out
+
+
+def featured_pairs(res):
+    """Three tagged-vs-untagged pairs worth hearing first."""
+    R = res["results"]
+
+    def best(group, pick, key):
+        cands = [(r, t) for r in R.values() if r["case"]["group"] == group and pick(r["case"])
+                 for t in r["takes"] if _ok(t) and t.get("wav_file") and key(t) is not None]
+        return max(cands, key=lambda rt: key(rt[1]), default=None)
+
+    pairs = []
+    w = best("voice_sweep", lambda c: True, lambda t: -t["emotion_check"]["deltas"]["voiced_ratio"])
+    if w:
+        d = w[1]["emotion_check"]["deltas"]
+        pairs.append(("&lt;whisper&gt; with a soft voice", w, f"Voiced share {d['voiced_ratio']:+.2f}, loudness {d['loudness_db']:+} dB "
+                      f"vs the same voice untagged ({E(w[0]['case']['voice'])})."))
+    s = best("emotion", lambda c: c.get("emotion") == "shout", lambda t: (t.get("emotion_check") or {}).get("deltas", {}).get("loudness_db"))
+    if s:
+        d = s[1]["emotion_check"]["deltas"]
+        pairs.append(("&lt;shout&gt;", s, f"Loudness {d['loudness_db']:+} dB, pitch {d['pitch_pct']:+}% vs untagged."))
+    l = best("sound", lambda c: c.get("sound") == "LAUGH", lambda t: (t.get("sound_check") or {}).get("extra_pause_s"))
+    if l:
+        sc = l[1]["sound_check"]
+        pairs.append(("[LAUGH] placed mid-line", l, f"A {sc['gap_s']} s sound gap at the tag, vs {sc['baseline_gap_s']} s untagged."))
+    cards = []
+    for title, (r, t), delta in pairs:
+        base = R.get(r["case"].get("baseline"), {}).get("takes", [{}])[0]
+        if not base.get("wav_file"):
+            continue
+        cards.append(f"<div class=card><h3>{title}</h3><div class=line>{E(r['case']['text'])}</div><div class=pair>"
+                     f"<div><small>Untagged</small><audio controls preload=none src='{E(base['wav_file'])}'></audio></div>"
+                     f"<div><small>Tagged</small><audio controls preload=none src='{E(t['wav_file'])}'></audio></div></div>"
+                     f"<div class=delta>{delta}</div></div>")
+    return "".join(cards)
+
+
+def head_html(title):
+    return (f"<!DOCTYPE html><html lang=en><head><meta charset=utf-8><meta name=viewport content='width=device-width,initial-scale=1'>"
+            f"<title>{E(title)}</title><meta name=description content=\"TagCheck tests the docs' claims about Sarvam's latest TTS model, "
+            f"then checks and fixes your scripts.\"><link rel=stylesheet href='style.css'></head><body>")
+
+
+def nav_html(links):
+    a = "".join(f"<a href='{h}'>{E(t)}</a>" for t, h in links)
+    return (f"<header class=nav><div class=wrap><a class=brand href='./'><i>T</i>TagCheck</a><nav>{a}</nav>"
+            f"<a class=gh href='{GITHUB}'>GitHub &rarr;</a></div></header>")
+
+
+def copy_assets(run_dir):
+    for f in ("lint.js", "style.css"):
+        shutil.copyfile(WEB / f, Path(run_dir) / f)
+
+
+def write(res, run_dir, out_name="report.html", note="", demo=False):
     R = res["results"]
     v = verdicts(res)
-    cards = "".join(
-        f"<tr><td>{E(res['claims'][k])}</td><td><span class=badge style='background:{BADGE.get(s, '#555')}'>{E(s)}</span></td><td>{E(d)}</td></tr>"
-        for k, (s, d) in v.items())
 
     def rows(group, fmt=lambda c, t: ""):
         out = []
@@ -278,63 +386,95 @@ def write(res, run_dir, out_name="report.html", note=""):
         w = t.get("tts", {}).get("warnings")
         return f"<small>warnings: {E(json.dumps(w, ensure_ascii=False))}</small>" if w else "<small>no warnings</small>"
 
-    rk = voice_ranking(res)
-    ranking_html = ""
-    if rk:
-        trs = "".join(f"<tr><td>{i + 1}</td><td>{E(a['voice'])}</td><td>{a['met']}/{a['n']}</td>"
-                      f"<td>{a['loud']:+} dB</td><td>{a['voiced']:+}</td></tr>" for i, a in enumerate(rk))
-        ranking_html = ("<section><h2>Which voices actually whisper?</h2><p>The docs' soft and whisper-like voices, "
-                        "each saying one sentence with and without &lt;whisper&gt; (English and Hindi, several takes). "
-                        "A take passes if it is 3 dB quieter or clearly less voiced than the same voice untagged. "
-                        "Lower voiced share = more breath, less voice.</p><table><tr><th>#</th><th>Voice</th><th>Passed</th>"
-                        f"<th>Mean loudness change</th><th>Mean voiced-share change</th></tr>{trs}</table></section>")
-    banner = ("<div class=dry>DRY RUN: synthetic tones and fake transcripts, not real model output. "
-              "For testing the pipeline only.</div>") if res["dry_run"] else ""
     n_clips = sum(len(r["takes"]) for r in R.values())
     chars = sum(t.get("tts", {}).get("chars", 0) for r in R.values() for t in r["takes"])
-    doc = f"""<!DOCTYPE html><html lang=en><head><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1">
-<title>TagCheck report</title><style>
-body{{font:15px/1.5 system-ui,sans-serif;max-width:1180px;margin:2rem auto;padding:0 1rem;color:#1d1d1f}}
-h1{{margin-bottom:.2rem}} .sub{{color:#555;margin-top:0}} table{{border-collapse:collapse;width:100%;margin:.5rem 0 2rem}}
-td,th{{border-bottom:1px solid #e3e3e3;padding:.45rem;vertical-align:top;text-align:left}} th{{background:#f6f6f6}}
-.badge{{color:#fff;border-radius:4px;padding:.1rem .5rem;font-weight:600;white-space:nowrap}}
-.txt{{font-weight:500}} .heard{{color:#555}} .flag{{background:#fff4f2}} .err{{color:#b3261e}}
-.dry{{background:#b3261e;color:#fff;padding:.7rem 1rem;border-radius:6px;font-weight:600}} audio{{width:210px}}
-small{{color:#666}}
-.tool{{background:#f6f8fa;border:1px solid #e3e3e3;border-radius:8px;padding:1rem 1.2rem;margin:1rem 0 2rem}}
-.tool textarea{{width:100%;min-height:5.5rem;font:15px/1.4 system-ui,sans-serif;padding:.5rem;box-sizing:border-box}}
-.tool button,.ear button{{font:inherit;padding:.25rem .8rem;margin:.3rem .3rem 0 0;border:1px solid #bbb;border-radius:5px;background:#fff;cursor:pointer}}
-.finding{{margin:.5rem 0;padding:.4rem .6rem;border-left:4px solid #a86b00;background:#fff}} .finding.error{{border-color:#b3261e}}
-.finding .ev{{color:#555;font-size:13px}} .ok{{color:#1f7a4d;font-weight:600}}
-#fixed ol{{padding-left:1.4rem}} #fixed code{{white-space:pre-wrap}}
-.ear{{font-size:12px;color:#555;margin-top:.2rem}} .ear button{{padding:.05rem .5rem;font-size:12px}}
-.ear button.on{{background:#1d1d1f;color:#fff;border-color:#1d1d1f}} #tally{{font-weight:500}}</style></head><body>{banner}{note}
-<h1>TagCheck</h1><p class=sub>Round-trip test of Sarvam's latest TTS model against its own docs: text &rarr; speech &rarr; Saaras ({E(res['stt_model'])}) &rarr; Sarvam Prism.
-{n_clips} clips, {chars} characters sent.</p>
-<h2>Do the docs' claims hold?</h2><table><tr><th>Claim from the docs</th><th>Verdict</th><th>What we measured</th></tr>{cards}</table>
-<p><small>CER = character error rate between the words we sent (tags removed) and what Saaras heard. "Tag heard" = a tag word found in the transcript, by word match or Sarvam Prism (p &gt; 0.5).
-Emotion and sound checks compare each clip with an untagged twin using simple loudness, pitch and timing measures: they are heuristics, not an emotion classifier. Listen to the clips.</small></p>
-<section class=tool id=check><h2>Check your script before you spend credits</h2>
-<p>Paste a script for Sarvam's latest TTS model. TagCheck flags what its tests showed going wrong: unknown or closed tags, SSML, stage directions in brackets, dates like 3/11, an emotion stretched over several sentences, and the 500-character limit. It runs in your browser; nothing is sent anywhere. <b>Fix it</b> rewrites the script with the nearest supported tags, writes dates in words (day/month) and splits it into requests: one sentence per request after an emotion tag, the format that passed 35 of 42 whisper takes. Same rules as <code>python harness/lint.py</code> and <code>harness/fix.py</code>.</p>
-<textarea id=script aria-label="Script to check"><whisper> Shh. Don't wake the baby. (softly) We leave on 3/11 [LAUGH][/LAUGH]</textarea>
-<button type=button id=runcheck>Check</button><button type=button id=runfix>Fix it and split into requests</button><div id=findings aria-live=polite></div><div id=fixed aria-live=polite></div></section>
-<section class=tool id=listen><h2>Listen and judge</h2>
-<p>The checks above are measurements, not ears. Under every clip you can answer <i>Does it do what the text asks?</i> Your answers stay in this browser. The tally shows how often your ear agrees with TagCheck's automatic check, so you can see where the heuristics are wrong.</p>
-<p id=tally>No clips judged yet.</p><button type=button id=export>Download my answers (JSON)</button><button type=button id=clear>Clear my answers</button></section>
+    stats = "".join(
+        f"<div class=stat><b>{a}{f'<small> / {n}</small>' if n is not None else ''}</b><span>{E(label)}</span><em>{E(sub)}</em></div>"
+        for a, n, label, sub in headline(res))
+    cards = "".join(f"<div class='card verdict'>{badge(s)}<div class=claim>{E(res['claims'][k])}</div><p>{E(d)}</p></div>"
+                    for k, (s, d) in v.items())
+
+    rk = voice_ranking(res)
+    bars = ""
+    if rk:
+        top = max(abs(a["voiced"]) for a in rk) or 1
+        bars = "".join(
+            f"<div class=barrow><span class=rank>{i + 1}</span><code>{E(a['voice'])}</code>"
+            f"<span class=track><i style='width:{100 * abs(a['voiced']) / top:.0f}%'></i></span>"
+            f"<span class=num><b>{a['met']}/{a['n']}</b> &middot; {a['loud']:+} dB</span></div>" for i, a in enumerate(rk))
+        bars = (f"<section class=block id=voices><div class=kicker>Voices</div><h2>Which voices actually whisper?</h2>"
+                f"<p class=intro>The docs' seven soft and whisper-like voices, each saying one sentence with and without &lt;whisper&gt;, "
+                f"in English and Hindi, three takes each. A take passes if it is 3 dB quieter or clearly less voiced than the same voice "
+                f"untagged. The bar shows how far the voiced share fell, so a longer bar means more breath and less voice.</p>"
+                f"<div class='card bars'>{bars}</div></section>")
+
+    hl = headline(res)
+    whisper_rate = f"{hl[2][0]} of {hl[2][1]}" if rk and len(hl) == 4 else "most"
+    pairs = featured_pairs(res)
+    links = [("Findings", "#findings"), ("Studio", "#studio"), ("Hear it", "#hear"), ("Voices", "#voices"),
+             ("Listen", "#listen"), ("Every clip", "#clips")]
+    if demo:
+        links.append(("Demo", "demo.html"))
+    dry = ("<div class=dry>DRY RUN: synthetic tones and fake transcripts, not real model output. "
+           "For testing the pipeline only.</div>") if res["dry_run"] else ""
+    demo_btn = "<a class=btn href='demo.html'>See a script fixed &rarr;</a>" if demo else ""
+
+    doc = f"""{head_html("TagCheck: Sarvam's latest TTS model, tested")}{nav_html(links)}<main class=wrap>{dry}
+<section class=hero><div class=eyebrow>Beta test &middot; Sarvam's latest TTS model</div>
+<h1>We tested every promise in the docs.</h1>
+<p class=lede>TagCheck sends each tag claim through a round trip: the model speaks, Saaras listens back, Sarvam Prism judges,
+and every clip is compared with the same words untagged. Then it turns what it learned into a checker and fixer you can use before you spend credits.</p>
+<div class=cta><a class='btn primary' href='#studio'>Check a script</a>{demo_btn}<a class=btn href='{GITHUB}'>Code on GitHub</a></div>
+<div class=stats>{stats}</div>
+<p class=notice>{n_clips} clips, {chars:,} characters sent, {len(v)} claims. All voices are AI-generated. {note}</p></section>
+
+<section class=block id=findings><div class=kicker>Findings</div><h2>Do the docs' claims hold?</h2>
+<p class=intro>One verdict per claim, with the numbers behind it. The audio checks are simple loudness, pitch and timing measures, not an emotion
+classifier, so each verdict links back to clips you can hear.</p><div class=verdicts>{cards}</div></section>
+
+<section class=block id=studio><div class=kicker>Studio</div><h2>Check and fix a script before you spend credits</h2>
+<p class=intro>Every rule comes from a result on this page. The checker flags what went wrong in testing. The fixer rewrites the script with
+supported tags, writes dates in words and splits it into one-sentence requests, the format that passed {whisper_rate} whisper takes. It runs in your browser and nothing is sent anywhere. The same code is in
+<code>harness/lint.py</code> and <code>harness/fix.py</code>.</p>
+<div class='card studio'><div class=pane>
+<div class=chips><button class=chip data-sample=messy>Messy script</button><button class=chip data-sample=long>Long whisper</button>
+<button class=chip data-sample=hindi>Hindi</button><button class=chip data-sample=ssml>SSML and closing tags</button><button class=chip data-sample=clean>Clean</button></div>
+<textarea id=script spellcheck=false aria-label="Script to check"><excited>We won the final! (whispering) Don't tell anyone yet. The party is on 3/11 [chuckle][/LAUGH].</textarea>
+<div class=meter id=meter><div class=bar><i></i></div><span></span></div><div class=summary id=sum></div></div>
+<div class=pane><div class=tabs role=tablist><button class=tab id=tab-check role=tab>Problems</button><button class=tab id=tab-fix role=tab>Fixed</button></div>
+<div id=out-check aria-live=polite></div><div id=out-fix aria-live=polite hidden></div></div></div></section>
+
+{f'''<section class=block id=hear><div class=kicker>Hear it</div><h2>Hear the difference</h2>
+<p class=intro>Same voice, same words, with and without the tag. These are the strongest pairs in the run; the full tables below have every take.</p>
+<div class=ab>{pairs}</div></section>''' if pairs else ''}
+{bars}
+
+<section class=block id=listen><div class=kicker>Your ears</div><h2>Listen and judge</h2>
+<p class=intro>Measurements are not ears. Under every clip in the tables below you can answer <i>Does it do what the text asks?</i> Your answers
+stay in this browser, and the tally shows how often your ear agrees with TagCheck's automatic check, so you can see where the heuristics are wrong.</p>
+<div class='card listen'><p id=tally></p><button type=button class='btn small' id=export>Download my answers</button>
+<button type=button class='btn small' id=clear>Clear</button></div></section>
+
+<section class=block id=clips><div class=kicker>Data</div><h2>Every clip</h2>
+<p class=intro>CER = character error rate between the words sent (tags removed) and what Saaras heard. "Tag heard" = a tag word in the transcript, by word
+match or Sarvam Prism (p &gt; 0.5). Red rows need a listen.</p>
 {table("Emotion tags", "Each emotion line, tagged, compared with the same words untagged.", rows("emotion", emo_fmt))}
 {table("Sound tags", "Is there a new, audible gap where the sound tag sits?", rows("sound", snd_fmt))}
 {table("Unsupported tags", "The docs say these are read as words.", rows("bad_tag", warn_fmt))}
 {table("Whisper fade: one request", "Four sentences, one whisper tag. Does the whisper fade (voiced share rising)?", rows("fade", fade_fmt))}
 {table("Whisper fade: one request per sentence", "The docs' fix: tag every sentence in its own request.", rows("fade_split", split_fmt))}
-{ranking_html}
-{table("Whisper voice sweep: every take", "One short sentence per request, tagged vs untagged, for each soft voice.", rows("voice_sweep", emo_fmt))}
+{table("Whisper voice sweep", "One short sentence per request, tagged vs untagged, for each soft voice.", rows("voice_sweep", emo_fmt))}
 {table("Dates and numbers", "'3 November' vs '3/11'.", rows("numbers"))}
 {table("Languages", "Text from Sarvam Translate, spoken neutral and happy.", rows("language", emo_fmt))}
 {table("Untagged twins", "Baselines used for the comparisons above.", rows("baseline"))}
+</section></main>
+<footer><div class=wrap><p><b>TagCheck</b> is a beta-testing harness for Sarvam's latest TTS model, built for the Sarvam AI Year-End Hackathon
+(Beta Testers track). It uses Sarvam's latest TTS model, Saaras ({E(res['stt_model'])}), Sarvam Prism and Sarvam Translate. All voices on these pages are
+AI-generated from test lines we wrote or Sarvam Translate wrote. Code and method: <a href='{GITHUB}'>{GITHUB.replace('https://', '')}</a>.</p></div></footer>
 <script src="lint.js"></script><script>""" + PAGE_JS + """</script>
 </body></html>"""
     (Path(run_dir) / out_name).write_text(doc, encoding="utf-8")
-    shutil.copyfile(Path(__file__).resolve().parent / "web" / "lint.js", Path(run_dir) / "lint.js")
+    copy_assets(run_dir)
 
 
 if __name__ == "__main__":

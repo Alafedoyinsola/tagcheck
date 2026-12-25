@@ -38,46 +38,55 @@ def _mp3(src, dst):
 
 def publish_demo(out):
     E = report.E
-    color = {"pass": "#1f7a4d", "check": "#a86b00", "error": "#b3261e"}
     (out / "audio" / "demo").mkdir(parents=True, exist_ok=True)
-    blocks, script = [], ""
+    runs, script = [], ""
     for name, title, intro in DEMOS:
         run = ROOT / "runs" / name
-        if not (run / "results.json").exists():
-            continue
-        res = json.loads((run / "results.json").read_text(encoding="utf-8"))
-        script = res["script"]
+        if (run / "results.json").exists():
+            res = json.loads((run / "results.json").read_text(encoding="utf-8"))
+            script = res["script"]
+            runs.append((name, title, intro, run, res))
+    if not runs:
+        return
 
-        def clip(rec, label):
-            f = (rec or {}).get("wav_file")
-            if not f:
-                return ""
-            dst = out / "audio" / "demo" / (name + "_" + Path(f).stem + ".mp3")
-            _mp3(run / f, dst)
-            return f"<div><small>{label}</small><br><audio controls preload=none src='audio/demo/{E(dst.name)}'></audio></div>"
+    def clip(name, run, rec, label):
+        f = (rec or {}).get("wav_file")
+        if not f:
+            return ""
+        dst = out / "audio" / "demo" / (name + "_" + Path(f).stem + ".mp3")
+        _mp3(run / f, dst)
+        return f"<div><small>{label}</small><audio controls preload=none src='audio/demo/{E(dst.name)}'></audio></div>"
 
+    steps, blocks = [], []
+    for name, title, intro, run, res in runs:
+        reqs = res["requests"]
+        passed = sum(r["verdict"] == "pass" for r in reqs)
+        spoken = sum(report.leaked(r["take"]) for r in reqs if r["take"])
+        steps.append(f"<div class='card step'><b>{passed}<small style='font-size:22px;color:var(--muted)'> / {len(reqs)}</small></b>"
+                     f"<span>{E(title)}</span><div class=meterbar><i style='width:{100 * passed / max(len(reqs), 1):.0f}%'></i></div>"
+                     f"<em>{'tags read aloud' if spoken else 'no tag read aloud'} &middot; {E(intro)}</em></div>")
         trs = "".join(
             f"<tr><td><code>{E(r['request'])}</code><div class=heard>heard: {E(r['take']['stt']['transcript'])}</div></td>"
-            f"<td><span class=badge style='background:{color[r['verdict']]}'>{E(r['verdict'])}</span><br><small>{E(r['why'])}</small></td>"
-            f"<td>{clip(r['take'], 'tagged')}{clip(r['untagged'], 'untagged twin')}</td></tr>"
-            for r in res["requests"])
-        passed = sum(r["verdict"] == "pass" for r in res["requests"])
-        blocks.append(f"<h2>{E(title)}: {passed} of {len(res['requests'])} pass</h2><p>{E(intro)}</p>"
-                      f"<table><tr><th>Sent / heard</th><th>Verdict</th><th>Listen</th></tr>{trs}</table>")
-    if not blocks:
-        return
-    doc = f"""<!DOCTYPE html><html lang=en><head><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1">
-<title>TagCheck: one script, fixed</title><style>body{{font:15px/1.5 system-ui,sans-serif;max-width:1000px;margin:2rem auto;padding:0 1rem;color:#1d1d1f}}
-table{{border-collapse:collapse;width:100%;margin-bottom:2rem}} td,th{{border-bottom:1px solid #e3e3e3;padding:.5rem;vertical-align:top;text-align:left}} th{{background:#f6f6f6}}
-.badge{{color:#fff;border-radius:4px;padding:.1rem .5rem;font-weight:600}} .heard{{color:#555}} small{{color:#555}} audio{{width:230px}}
-code{{white-space:pre-wrap}}</style></head><body>
-<p><a href="./">&larr; Full TagCheck report</a></p><h1>One script, fixed and re-tested</h1>
-<p><b>All voices on this page are AI-generated</b> by Sarvam's latest TTS model. This is <code>python harness/try_script.py</code>:
-it fixes the script, speaks every request, has Saaras listen back, checks with Sarvam Prism that no tag was read aloud, and compares each
-emotion request with the same words untagged.</p><p>The script:</p><p><code>{E(script)}</code></p>
-{''.join(blocks)}
-<p><small>"pass" = Saaras heard the words (numbers may come back as words), no tag was read aloud, and the emotion tag changed the delivery
-against the untagged twin. One take each, and the checks are heuristics: listen to the clips.</small></p></body></html>"""
+            f"<td>{report.badge(r['verdict'])}<br><small class=heard>{E(r['why'])}</small></td>"
+            f"<td style='min-width:240px'>{clip(name, run, r['take'], 'tagged')}{clip(name, run, r['untagged'], 'untagged twin')}</td></tr>"
+            for r in reqs)
+        blocks.append(f"<details class='data card' open><summary>{E(title)} <small>{passed} of {len(reqs)} pass</small></summary>"
+                      f"<div class=tablewrap><table><tr><th>Sent / heard</th><th>Verdict</th><th>Listen</th></tr>{trs}</table></div></details>")
+    links = [("Report", "./"), ("Studio", "./#studio"), ("Voices", "./#voices")]
+    doc = f"""{report.head_html("TagCheck: one script, fixed and re-tested")}{report.nav_html(links)}<main class=wrap>
+<section class=hero><div class=eyebrow>Live demo &middot; harness/try_script.py</div><h1>One messy script, fixed and re-tested.</h1>
+<p class=lede>The same script three ways. Each request is spoken by Sarvam's latest TTS model, heard back by Saaras, checked by Sarvam Prism
+for tags read aloud, and compared with the same words untagged.</p><div class=scriptbox>{E(script)}</div>
+<div class=steps>{''.join(steps)}</div>
+<p class=notice>One take per request. Requests count as "pass" when the words came back (numbers may come back as words), no tag was read aloud,
+and the emotion tag changed the delivery against the untagged twin. These are heuristics, so listen to the clips.</p></section>
+<section class=block><div class=kicker>Every request</div><h2>Listen to each step</h2>
+<p class=intro>The fixed versions use the requests the Studio produces. The third run only changes the voice, to the best whisperer in the voice sweep.</p>
+{''.join(blocks)}</section>
+<section class=block><div class=cta><a class='btn primary' href='./#studio'>Fix your own script</a><a class=btn href='./'>Full report</a>
+<a class=btn href='{report.GITHUB}'>Code on GitHub</a></div></section></main>
+<footer><div class=wrap><p>All voices on this page are AI-generated by Sarvam's latest TTS model. Built for the Sarvam AI Year-End Hackathon
+(Beta Testers track).</p></div></footer></body></html>"""
     (out / "demo.html").write_text(doc, encoding="utf-8")
     print("Published demo.html")
 
@@ -104,7 +113,7 @@ def main(name):
             t["wav_file"] = "audio/" + mp3.name
             n += 1
     (out / "results.json").write_text(json.dumps(pub, ensure_ascii=False, indent=1), encoding="utf-8")
-    report.write(pub, out, "index.html", NOTE)
+    report.write(pub, out, "index.html", demo=True)
     (out / ".nojekyll").write_text("")
     publish_demo(out)
     print(f"Published {n} clips to {out}")

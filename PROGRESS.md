@@ -27,3 +27,10 @@
   - As written, the model said "whispering", "three by eleven" and "Chuckle by" aloud: 0 of 1 passed.
   - Fixed: no tags were read aloud, 1 of 3 passed.
   - Fixed with roopa_hi_narration: both whispers landed, 2 of 3 passed. The happy line came out flat with that voice.
+- Premium redesign of the live pages, with one shared stylesheet (`harness/web/style.css`), a light and a dark theme, and mobile layouts:
+  - Headline numbers are computed from the results: 0/93 tags read aloud, 24/24 sound tags on cue, 35/42 one-sentence whispers, 11 languages.
+  - Verdicts appear as cards.
+  - The Studio has sample scripts, a 500-character meter, and Problems/Fixed tabs that update as you type.
+  - "Hear the difference" puts the strongest tagged vs untagged pairs side by side.
+  - Voice ranking bars, plus every clip table folded into a collapsible section.
+  - The demo page shows the before/after steps (0/1 → 1/3 → 2/3), and the script reports use the same design.
