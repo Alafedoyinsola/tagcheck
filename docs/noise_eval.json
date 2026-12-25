@@ -1,0 +1,2983 @@
+{
+ "summary": {
+  "whisper": {
+   "tagged_pass": 16,
+   "tagged": 16,
+   "no_tag_pass": 2,
+   "no_tag": 16,
+   "old_no_tag_pass": 0,
+   "old_no_tag": 48
+  },
+  "all": {
+   "tagged_pass": 44,
+   "tagged": 80,
+   "no_tag_pass": 3,
+   "no_tag": 80,
+   "old_no_tag_pass": 63,
+   "old_no_tag": 240
+  },
+  "happy": {
+   "tagged_pass": 4,
+   "tagged": 16,
+   "no_tag_pass": 0,
+   "no_tag": 16,
+   "old_no_tag_pass": 22,
+   "old_no_tag": 48
+  },
+  "angry": {
+   "tagged_pass": 7,
+   "tagged": 16,
+   "no_tag_pass": 1,
+   "no_tag": 16,
+   "old_no_tag_pass": 14,
+   "old_no_tag": 48
+  },
+  "sad": {
+   "tagged_pass": 1,
+   "tagged": 16,
+   "no_tag_pass": 0,
+   "no_tag": 16,
+   "old_no_tag_pass": 24,
+   "old_no_tag": 48
+  },
+  "shout": {
+   "tagged_pass": 16,
+   "tagged": 16,
+   "no_tag_pass": 0,
+   "no_tag": 16,
+   "old_no_tag_pass": 3,
+   "old_no_tag": 48
+  }
+ },
+ "calibration": {
+  "lines": 51,
+  "plain_takes": 286,
+  "sd": [
+   0.5144,
+   0.0367,
+   0.0839,
+   0.0668,
+   0.2819
+  ],
+  "cutoffs": {
+   "whisper": [
+    1.92,
+    2.27,
+    2.56,
+    2.71
+   ],
+   "shout": [
+    2.06,
+    2.28,
+    2.54,
+    2.65
+   ],
+   "angry": [
+    2.13,
+    2.3,
+    2.54,
+    2.65
+   ],
+   "happy": [
+    1.85,
+    2.17,
+    2.3,
+    2.36
+   ],
+   "sad": [
+    2.4,
+    2.75,
+    3.7,
+    3.74
+   ],
+   "other": [
+    3.04,
+    3.42,
+    3.73,
+    3.74
+   ]
+  }
+ },
+ "rows": [
+  {
+   "emotion": "whisper",
+   "lang": "en-IN",
+   "voice": "roopa_hi_narration",
+   "text": "They are still in the kitchen.",
+   "tagged": [
+    {
+     "expected": "quieter or breathier",
+     "met": true,
+     "strength": 15.7,
+     "cutoff": 1.92,
+     "plain_takes": 4,
+     "tries": 1,
+     "deltas": {
+      "loudness_db": -4.74,
+      "voiced_ratio": -0.644,
+      "speech_time_pct": 66.9,
+      "pitch_pct": 44.7,
+      "pitch_spread_pct": -22.9
+     }
+    },
+    {
+     "expected": "quieter or breathier",
+     "met": true,
+     "strength": 10.88,
+     "cutoff": 1.92,
+     "plain_takes": 4,
+     "tries": 1,
+     "deltas": {
+      "loudness_db": -6.26,
+      "voiced_ratio": -0.385,
+      "speech_time_pct": 41.8,
+      "pitch_pct": 54.6,
+      "pitch_spread_pct": 73.9
+     }
+    },
+    {
+     "expected": "quieter or breathier",
+     "met": true,
+     "strength": 13.95,
+     "cutoff": 1.92,
+     "plain_takes": 4,
+     "tries": 1,
+     "deltas": {
+      "loudness_db": -8.03,
+      "voiced_ratio": -0.436,
+      "speech_time_pct": 54.8,
+      "pitch_pct": 44.7,
+      "pitch_spread_pct": 56.4
+     }
+    },
+    {
+     "expected": "quieter or breathier",
+     "met": true,
+     "strength": 15.34,
+     "cutoff": 1.92,
+     "plain_takes": 4,
+     "tries": 1,
+     "deltas": {
+      "loudness_db": -5.97,
+      "voiced_ratio": -0.629,
+      "speech_time_pct": 1.7,
+      "pitch_pct": 34.9,
+      "pitch_spread_pct": -12.9
+     }
+    }
+   ],
+   "no_tag": [
+    {
+     "expected": "quieter or breathier",
+     "met": false,
+     "strength": 1.11,
+     "cutoff": 1.92,
+     "plain_takes": 3,
+     "tries": 1,
+     "deltas": {
+      "loudness_db": -0.66,
+      "voiced_ratio": 0.046,
+      "speech_time_pct": -1.5,
+      "pitch_pct": -19.9,
+      "pitch_spread_pct": -36.0
+     }
+    },
+    {
+     "expected": "quieter or breathier",
+     "met": false,
+     "strength": 0.32,
+     "cutoff": 1.92,
+     "plain_takes": 3,
+     "tries": 1,
+     "deltas": {
+      "loudness_db": -0.13,
+      "voiced_ratio": -0.014,
+      "speech_time_pct": -0.3,
+      "pitch_pct": 23.4,
+      "pitch_spread_pct": 37.2
+     }
+    },
+    {
+     "expected": "quieter or breathier",
+     "met": false,
+     "strength": -0.12,
+     "cutoff": 1.92,
+     "plain_takes": 3,
+     "tries": 1,
+     "deltas": {
+      "loudness_db": 0.35,
+      "voiced_ratio": 0.005,
+      "speech_time_pct": -2.7,
+      "pitch_pct": -2.3,
+      "pitch_spread_pct": 7.0
+     }
+    },
+    {
+     "expected": "quieter or breathier",
+     "met": false,
+     "strength": 0.89,
+     "cutoff": 1.92,
+     "plain_takes": 3,
+     "tries": 1,
+     "deltas": {
+      "loudness_db": 0.43,
+      "voiced_ratio": -0.038,
+      "speech_time_pct": 4.6,
+      "pitch_pct": 3.6,
+      "pitch_spread_pct": 6.4
+     }
+    }
+   ],
+   "no_tag_old_check": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ]
+  },
+  {
+   "emotion": "whisper",
+   "lang": "en-IN",
+   "voice": "aparna_en_companion",
+   "text": "They are still in the kitchen.",
+   "tagged": [
+    {
+     "expected": "quieter or breathier",
+     "met": true,
+     "strength": 5.62,
+     "cutoff": 1.92,
+     "plain_takes": 4,
+     "tries": 1,
+     "deltas": {
+      "loudness_db": -2.8,
+      "voiced_ratio": -0.231,
+      "speech_time_pct": -14.2,
+      "pitch_pct": -5.4,
+      "pitch_spread_pct": 52.3
+     }
+    },
+    {
+     "expected": "quieter or breathier",
+     "met": true,
+     "strength": 16.57,
+     "cutoff": 1.92,
+     "plain_takes": 4,
+     "tries": 1,
+     "deltas": {
+      "loudness_db": -4.43,
+      "voiced_ratio": -0.68,
+      "speech_time_pct": -24.0,
+      "pitch_pct": 119.7,
+      "pitch_spread_pct": null
+     }
+    },
+    {
+     "expected": "quieter or breathier",
+     "met": true,
+     "strength": 7.58,
+     "cutoff": 1.92,
+     "plain_takes": 4,
+     "tries": 1,
+     "deltas": {
+      "loudness_db": -4.36,
+      "voiced_ratio": -0.193,
+      "speech_time_pct": -25.4,
+      "pitch_pct": -8.5,
+      "pitch_spread_pct": 30.9
+     }
+    },
+    {
+     "expected": "quieter or breathier",
+     "met": true,
+     "strength": 8.14,
+     "cutoff": 1.92,
+     "plain_takes": 4,
+     "tries": 1,
+     "deltas": {
+      "loudness_db": -4.68,
+      "voiced_ratio": -0.25,
+      "speech_time_pct": -29.5,
+      "pitch_pct": -7.4,
+      "pitch_spread_pct": 73.5
+     }
+    }
+   ],
+   "no_tag": [
+    {
+     "expected": "quieter or breathier",
+     "met": true,
+     "strength": 2.11,
+     "cutoff": 1.92,
+     "plain_takes": 3,
+     "tries": 1,
+     "deltas": {
+      "loudness_db": -1.25,
+      "voiced_ratio": -0.001,
+      "speech_time_pct": -0.3,
+      "pitch_pct": -10.8,
+      "pitch_spread_pct": 48.9
+     }
+    },
+    {
+     "expected": "quieter or breathier",
+     "met": false,
+     "strength": -0.01,
+     "cutoff": 1.92,
+     "plain_takes": 3,
+     "tries": 1,
+     "deltas": {
+      "loudness_db": 0.55,
+      "voiced_ratio": 0.0,
+      "speech_time_pct": 36.4,
+      "pitch_pct": -5.6,
+      "pitch_spread_pct": -24.3
+     }
+    },
+    {
+     "expected": "quieter or breathier",
+     "met": false,
+     "strength": 0.31,
+     "cutoff": 1.92,
+     "plain_takes": 3,
+     "tries": 1,
+     "deltas": {
+      "loudness_db": -0.19,
+      "voiced_ratio": -0.012,
+      "speech_time_pct": -7.7,
+      "pitch_pct": 17.9,
+      "pitch_spread_pct": 4.9
+     }
+    },
+    {
+     "expected": "quieter or breathier",
+     "met": false,
+     "strength": -0.29,
+     "cutoff": 1.92,
+     "plain_takes": 3,
+     "tries": 1,
+     "deltas": {
+      "loudness_db": 0.89,
+      "voiced_ratio": 0.012,
+      "speech_time_pct": -20.3,
+      "pitch_pct": 0.7,
+      "pitch_spread_pct": -15.4
+     }
+    }
+   ],
+   "no_tag_old_check": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ]
+  },
+  {
+   "emotion": "whisper",
+   "lang": "hi-IN",
+   "voice": "roopa_hi_narration",
+   "text": "वे अभी भी रसोई में हैं।",
+   "tagged": [
+    {
+     "expected": "quieter or breathier",
+     "met": true,
+     "strength": 19.02,
+     "cutoff": 1.92,
+     "plain_takes": 4,
+     "tries": 1,
+     "deltas": {
+      "loudness_db": -8.19,
+      "voiced_ratio": -0.78,
+      "speech_time_pct": 14.4,
+      "pitch_pct": 82.3,
+      "pitch_spread_pct": -25.2
+     }
+    },
+    {
+     "expected": "quieter or breathier",
+     "met": true,
+     "strength": 18.7,
+     "cutoff": 1.92,
+     "plain_takes": 4,
+     "tries": 1,
+     "deltas": {
+      "loudness_db": -6.72,
+      "voiced_ratio": -0.767,
+      "speech_time_pct": 19.5,
+      "pitch_pct": 84.1,
+      "pitch_spread_pct": 103.7
+     }
+    },
+    {
+     "expected": "quieter or breathier",
+     "met": true,
+     "strength": 17.3,
+     "cutoff": 1.92,
+     "plain_takes": 4,
+     "tries": 1,
+     "deltas": {
+      "loudness_db": -9.95,
+      "voiced_ratio": -0.685,
+      "speech_time_pct": 18.8,
+      "pitch_pct": 89.5,
+      "pitch_spread_pct": 57.0
+     }
+    },
+    {
+     "expected": "quieter or breathier",
+     "met": true,
+     "strength": 14.75,
+     "cutoff": 1.92,
+     "plain_takes": 4,
+     "tries": 1,
+     "deltas": {
+      "loudness_db": -3.14,
+      "voiced_ratio": -0.605,
+      "speech_time_pct": 80.8,
+      "pitch_pct": 53.4,
+      "pitch_spread_pct": -14.3
+     }
+    }
+   ],
+   "no_tag": [
+    {
+     "expected": "quieter or breathier",
+     "met": false,
+     "strength": -0.56,
+     "cutoff": 1.92,
+     "plain_takes": 3,
+     "tries": 1,
+     "deltas": {
+      "loudness_db": 0.48,
+      "voiced_ratio": 0.024,
+      "speech_time_pct": -1.5,
+      "pitch_pct": -4.5,
+      "pitch_spread_pct": -16.4
+     }
+    },
+    {
+     "expected": "quieter or breathier",
+     "met": false,
+     "strength": 0.65,
+     "cutoff": 1.92,
+     "plain_takes": 3,
+     "tries": 1,
+     "deltas": {
+      "loudness_db": -0.38,
+      "voiced_ratio": 0.012,
+      "speech_time_pct": 9.5,
+      "pitch_pct": -3.2,
+      "pitch_spread_pct": -18.0
+     }
+    },
+    {
+     "expected": "quieter or breathier",
+     "met": false,
+     "strength": -0.15,
+     "cutoff": 1.92,
+     "plain_takes": 3,
+     "tries": 1,
+     "deltas": {
+      "loudness_db": 1.12,
+      "voiced_ratio": 0.006,
+      "speech_time_pct": -22.5,
+      "pitch_pct": 11.6,
+      "pitch_spread_pct": 48.6
+     }
+    },
+    {
+     "expected": "quieter or breathier",
+     "met": true,
+     "strength": 2.06,
+     "cutoff": 1.92,
+     "plain_takes": 3,
+     "tries": 1,
+     "deltas": {
+      "loudness_db": -1.22,
+      "voiced_ratio": -0.042,
+      "speech_time_pct": 19.6,
+      "pitch_pct": -3.2,
+      "pitch_spread_pct": -1.9
+     }
+    }
+   ],
+   "no_tag_old_check": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ]
+  },
+  {
+   "emotion": "whisper",
+   "lang": "hi-IN",
+   "voice": "roopa_hi_companion",
+   "text": "वे अभी भी रसोई में हैं।",
+   "tagged": [
+    {
+     "expected": "quieter or breathier",
+     "met": true,
+     "strength": 10.81,
+     "cutoff": 1.92,
+     "plain_takes": 4,
+     "tries": 1,
+     "deltas": {
+      "loudness_db": -5.4,
+      "voiced_ratio": -0.444,
+      "speech_time_pct": 25.2,
+      "pitch_pct": -10.0,
+      "pitch_spread_pct": -27.2
+     }
+    },
+    {
+     "expected": "quieter or breathier",
+     "met": true,
+     "strength": 4.38,
+     "cutoff": 1.92,
+     "plain_takes": 4,
+     "tries": 1,
+     "deltas": {
+      "loudness_db": -0.84,
+      "voiced_ratio": -0.18,
+      "speech_time_pct": 14.0,
+      "pitch_pct": -17.9,
+      "pitch_spread_pct": 69.3
+     }
+    },
+    {
+     "expected": "quieter or breathier",
+     "met": true,
+     "strength": 10.6,
+     "cutoff": 1.92,
+     "plain_takes": 4,
+     "tries": 1,
+     "deltas": {
+      "loudness_db": -5.9,
+      "voiced_ratio": -0.435,
+      "speech_time_pct": 5.9,
+      "pitch_pct": -11.6,
+      "pitch_spread_pct": -21.1
+     }
+    },
+    {
+     "expected": "quieter or breathier",
+     "met": true,
+     "strength": 8.19,
+     "cutoff": 1.92,
+     "plain_takes": 4,
+     "tries": 1,
+     "deltas": {
+      "loudness_db": -4.71,
+      "voiced_ratio": -0.207,
+      "speech_time_pct": 19.6,
+      "pitch_pct": -11.6,
+      "pitch_spread_pct": 5.5
+     }
+    }
+   ],
+   "no_tag": [
+    {
+     "expected": "quieter or breathier",
+     "met": false,
+     "strength": -0.1,
+     "cutoff": 1.92,
+     "plain_takes": 3,
+     "tries": 1,
+     "deltas": {
+      "loudness_db": 0.44,
+      "voiced_ratio": 0.004,
+      "speech_time_pct": 5.8,
+      "pitch_pct": 6.3,
+      "pitch_spread_pct": -29.7
+     }
+    },
+    {
+     "expected": "quieter or breathier",
+     "met": false,
+     "strength": 0.12,
+     "cutoff": 1.92,
+     "plain_takes": 3,
+     "tries": 1,
+     "deltas": {
+      "loudness_db": -0.04,
+      "voiced_ratio": -0.005,
+      "speech_time_pct": -6.0,
+      "pitch_pct": -0.5,
+      "pitch_spread_pct": 13.7
+     }
+    },
+    {
+     "expected": "quieter or breathier",
+     "met": false,
+     "strength": 0.13,
+     "cutoff": 1.92,
+     "plain_takes": 3,
+     "tries": 1,
+     "deltas": {
+      "loudness_db": -0.08,
+      "voiced_ratio": -0.005,
+      "speech_time_pct": -6.0,
+      "pitch_pct": -0.5,
+      "pitch_spread_pct": -19.5
+     }
+    },
+    {
+     "expected": "quieter or breathier",
+     "met": false,
+     "strength": 0.54,
+     "cutoff": 1.92,
+     "plain_takes": 3,
+     "tries": 1,
+     "deltas": {
+      "loudness_db": -0.32,
+      "voiced_ratio": 0.006,
+      "speech_time_pct": 6.9,
+      "pitch_pct": -4.9,
+      "pitch_spread_pct": 55.4
+     }
+    }
+   ],
+   "no_tag_old_check": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ]
+  },
+  {
+   "emotion": "happy",
+   "lang": "en-IN",
+   "voice": "roopa_hi_narration",
+   "text": "My sister is coming home today!",
+   "tagged": [
+    {
+     "expected": "higher or more pitch movement",
+     "met": false,
+     "strength": 1.49,
+     "cutoff": 1.85,
+     "plain_takes": 4,
+     "tries": 1,
+     "deltas": {
+      "loudness_db": -0.39,
+      "voiced_ratio": -0.027,
+      "speech_time_pct": 14.6,
+      "pitch_pct": 11.7,
+      "pitch_spread_pct": 37.4
+     }
+    },
+    {
+     "expected": "higher or more pitch movement",
+     "met": false,
+     "strength": -0.09,
+     "cutoff": 1.85,
+     "plain_takes": 4,
+     "tries": 1,
+     "deltas": {
+      "loudness_db": -0.01,
+      "voiced_ratio": -0.025,
+      "speech_time_pct": 20.8,
+      "pitch_pct": -0.8,
+      "pitch_spread_pct": -2.7
+     }
+    },
+    {
+     "expected": "higher or more pitch movement",
+     "met": false,
+     "strength": 1.8,
+     "cutoff": 1.85,
+     "plain_takes": 4,
+     "tries": 1,
+     "deltas": {
+      "loudness_db": 0.43,
+      "voiced_ratio": -0.007,
+      "speech_time_pct": 13.3,
+      "pitch_pct": 14.4,
+      "pitch_spread_pct": 13.5
+     }
+    },
+    {
+     "expected": "higher or more pitch movement",
+     "met": false,
+     "strength": 0.81,
+     "cutoff": 1.85,
+     "plain_takes": 4,
+     "tries": 1,
+     "deltas": {
+      "loudness_db": 0.23,
+      "voiced_ratio": -0.015,
+      "speech_time_pct": 23.3,
+      "pitch_pct": 6.3,
+      "pitch_spread_pct": 20.2
+     }
+    }
+   ],
+   "no_tag": [
+    {
+     "expected": "higher or more pitch movement",
+     "met": false,
+     "strength": 0.43,
+     "cutoff": 1.85,
+     "plain_takes": 3,
+     "tries": 1,
+     "deltas": {
+      "loudness_db": 0.12,
+      "voiced_ratio": -0.024,
+      "speech_time_pct": -7.9,
+      "pitch_pct": -1.0,
+      "pitch_spread_pct": 15.0
+     }
+    },
+    {
+     "expected": "higher or more pitch movement",
+     "met": false,
+     "strength": -0.31,
+     "cutoff": 1.85,
+     "plain_takes": 3,
+     "tries": 1,
+     "deltas": {
+      "loudness_db": -0.01,
+      "voiced_ratio": 0.009,
+      "speech_time_pct": 16.4,
+      "pitch_pct": -2.4,
+      "pitch_spread_pct": -14.0
+     }
+    },
+    {
+     "expected": "higher or more pitch movement",
+     "met": false,
+     "strength": 0.63,
+     "cutoff": 1.85,
+     "plain_takes": 3,
+     "tries": 1,
+     "deltas": {
+      "loudness_db": 0.08,
+      "voiced_ratio": 0.035,
+      "speech_time_pct": -4.7,
+      "pitch_pct": -1.0,
+      "pitch_spread_pct": 22.8
+     }
+    },
+    {
+     "expected": "higher or more pitch movement",
+     "met": false,
+     "strength": 0.59,
+     "cutoff": 1.85,
+     "plain_takes": 3,
+     "tries": 1,
+     "deltas": {
+      "loudness_db": -0.19,
+      "voiced_ratio": -0.02,
+      "speech_time_pct": -2.2,
+      "pitch_pct": 4.6,
+      "pitch_spread_pct": -17.7
+     }
+    }
+   ],
+   "no_tag_old_check": [
+    true,
+    false,
+    true,
+    false,
+    false,
+    false,
+    false,
+    true,
+    true,
+    false,
+    true,
+    false
+   ]
+  },
+  {
+   "emotion": "happy",
+   "lang": "en-IN",
+   "voice": "aparna_en_companion",
+   "text": "My sister is coming home today!",
+   "tagged": [
+    {
+     "expected": "higher or more pitch movement",
+     "met": false,
+     "strength": 1.36,
+     "cutoff": 1.85,
+     "plain_takes": 4,
+     "tries": 1,
+     "deltas": {
+      "loudness_db": 0.36,
+      "voiced_ratio": 0.007,
+      "speech_time_pct": 10.0,
+      "pitch_pct": 10.7,
+      "pitch_spread_pct": 52.7
+     }
+    },
+    {
+     "expected": "higher or more pitch movement",
+     "met": true,
+     "strength": 3.88,
+     "cutoff": 1.85,
+     "plain_takes": 4,
+     "tries": 1,
+     "deltas": {
+      "loudness_db": 0.52,
+      "voiced_ratio": 0.037,
+      "speech_time_pct": -4.8,
+      "pitch_pct": 33.6,
+      "pitch_spread_pct": 71.4
+     }
+    },
+    {
+     "expected": "higher or more pitch movement",
+     "met": false,
+     "strength": 1.49,
+     "cutoff": 1.85,
+     "plain_takes": 4,
+     "tries": 1,
+     "deltas": {
+      "loudness_db": 0.07,
+      "voiced_ratio": 0.018,
+      "speech_time_pct": 21.7,
+      "pitch_pct": 11.8,
+      "pitch_spread_pct": 57.4
+     }
+    },
+    {
+     "expected": "higher or more pitch movement",
+     "met": false,
+     "strength": 1.61,
+     "cutoff": 1.85,
+     "plain_takes": 4,
+     "tries": 1,
+     "deltas": {
+      "loudness_db": -0.71,
+      "voiced_ratio": -0.035,
+      "speech_time_pct": 6.8,
+      "pitch_pct": 0.3,
+      "pitch_spread_pct": 66.3
+     }
+    }
+   ],
+   "no_tag": [
+    {
+     "expected": "higher or more pitch movement",
+     "met": false,
+     "strength": 0.15,
+     "cutoff": 1.85,
+     "plain_takes": 3,
+     "tries": 1,
+     "deltas": {
+      "loudness_db": 0.23,
+      "voiced_ratio": 0.031,
+      "speech_time_pct": 21.7,
+      "pitch_pct": -2.2,
+      "pitch_spread_pct": 4.9
+     }
+    },
+    {
+     "expected": "higher or more pitch movement",
+     "met": false,
+     "strength": -0.97,
+     "cutoff": 1.85,
+     "plain_takes": 3,
+     "tries": 1,
+     "deltas": {
+      "loudness_db": -0.82,
+      "voiced_ratio": -0.011,
+      "speech_time_pct": -14.7,
+      "pitch_pct": -7.2,
+      "pitch_spread_pct": -48.2
+     }
+    },
+    {
+     "expected": "higher or more pitch movement",
+     "met": false,
+     "strength": 1.78,
+     "cutoff": 1.85,
+     "plain_takes": 3,
+     "tries": 1,
+     "deltas": {
+      "loudness_db": -0.12,
+      "voiced_ratio": -0.013,
+      "speech_time_pct": -4.3,
+      "pitch_pct": 4.4,
+      "pitch_spread_pct": 78.2
+     }
+    },
+    {
+     "expected": "higher or more pitch movement",
+     "met": false,
+     "strength": 0.71,
+     "cutoff": 1.85,
+     "plain_takes": 3,
+     "tries": 1,
+     "deltas": {
+      "loudness_db": 0.71,
+      "voiced_ratio": -0.007,
+      "speech_time_pct": 0.6,
+      "pitch_pct": 5.6,
+      "pitch_spread_pct": 3.2
+     }
+    }
+   ],
+   "no_tag_old_check": [
+    true,
+    false,
+    false,
+    false,
+    false,
+    false,
+    true,
+    true,
+    true,
+    true,
+    true,
+    false
+   ]
+  },
+  {
+   "emotion": "happy",
+   "lang": "hi-IN",
+   "voice": "roopa_hi_narration",
+   "text": "आज मेरी बहन घर आ रही है!",
+   "tagged": [
+    {
+     "expected": "higher or more pitch movement",
+     "met": false,
+     "strength": -0.02,
+     "cutoff": 1.85,
+     "plain_takes": 4,
+     "tries": 1,
+     "deltas": {
+      "loudness_db": 0.48,
+      "voiced_ratio": 0.019,
+      "speech_time_pct": 4.1,
+      "pitch_pct": -0.5,
+      "pitch_spread_pct": -0.6
+     }
+    },
+    {
+     "expected": "higher or more pitch movement",
+     "met": false,
+     "strength": 0.86,
+     "cutoff": 1.85,
+     "plain_takes": 4,
+     "tries": 1,
+     "deltas": {
+      "loudness_db": 0.66,
+      "voiced_ratio": 0.005,
+      "speech_time_pct": 17.8,
+      "pitch_pct": 6.6,
+      "pitch_spread_pct": -3.0
+     }
+    },
+    {
+     "expected": "higher or more pitch movement",
+     "met": true,
+     "strength": 2.45,
+     "cutoff": 1.85,
+     "plain_takes": 4,
+     "tries": 1,
+     "deltas": {
+      "loudness_db": 0.61,
+      "voiced_ratio": 0.016,
+      "speech_time_pct": 6.8,
+      "pitch_pct": 20.1,
+      "pitch_spread_pct": 5.2
+     }
+    },
+    {
+     "expected": "higher or more pitch movement",
+     "met": true,
+     "strength": 2.07,
+     "cutoff": 1.85,
+     "plain_takes": 4,
+     "tries": 1,
+     "deltas": {
+      "loudness_db": 0.89,
+      "voiced_ratio": 0.014,
+      "speech_time_pct": 17.8,
+      "pitch_pct": 16.7,
+      "pitch_spread_pct": 4.7
+     }
+    }
+   ],
+   "no_tag": [
+    {
+     "expected": "higher or more pitch movement",
+     "met": false,
+     "strength": 0.06,
+     "cutoff": 1.85,
+     "plain_takes": 3,
+     "tries": 1,
+     "deltas": {
+      "loudness_db": -0.6,
+      "voiced_ratio": 0.014,
+      "speech_time_pct": 15.9,
+      "pitch_pct": -1.9,
+      "pitch_spread_pct": 2.0
+     }
+    },
+    {
+     "expected": "higher or more pitch movement",
+     "met": false,
+     "strength": 0.93,
+     "cutoff": 1.85,
+     "plain_takes": 3,
+     "tries": 1,
+     "deltas": {
+      "loudness_db": -0.17,
+      "voiced_ratio": 0.006,
+      "speech_time_pct": -10.5,
+      "pitch_pct": -0.7,
+      "pitch_spread_pct": 35.1
+     }
+    },
+    {
+     "expected": "higher or more pitch movement",
+     "met": false,
+     "strength": 1.46,
+     "cutoff": 1.85,
+     "plain_takes": 3,
+     "tries": 1,
+     "deltas": {
+      "loudness_db": 0.76,
+      "voiced_ratio": 0.03,
+      "speech_time_pct": -10.5,
+      "pitch_pct": 11.9,
+      "pitch_spread_pct": 22.1
+     }
+    },
+    {
+     "expected": "higher or more pitch movement",
+     "met": false,
+     "strength": -1.12,
+     "cutoff": 1.85,
+     "plain_takes": 3,
+     "tries": 1,
+     "deltas": {
+      "loudness_db": 0.0,
+      "voiced_ratio": -0.049,
+      "speech_time_pct": 7.7,
+      "pitch_pct": -8.3,
+      "pitch_spread_pct": -40.6
+     }
+    }
+   ],
+   "no_tag_old_check": [
+    false,
+    false,
+    true,
+    true,
+    false,
+    true,
+    true,
+    true,
+    true,
+    false,
+    false,
+    false
+   ]
+  },
+  {
+   "emotion": "happy",
+   "lang": "hi-IN",
+   "voice": "roopa_hi_companion",
+   "text": "आज मेरी बहन घर आ रही है!",
+   "tagged": [
+    {
+     "expected": "higher or more pitch movement",
+     "met": false,
+     "strength": 0.59,
+     "cutoff": 1.85,
+     "plain_takes": 4,
+     "tries": 1,
+     "deltas": {
+      "loudness_db": -0.23,
+      "voiced_ratio": 0.043,
+      "speech_time_pct": 36.3,
+      "pitch_pct": 4.5,
+      "pitch_spread_pct": 6.3
+     }
+    },
+    {
+     "expected": "higher or more pitch movement",
+     "met": false,
+     "strength": 0.46,
+     "cutoff": 1.85,
+     "plain_takes": 4,
+     "tries": 1,
+     "deltas": {
+      "loudness_db": 0.23,
+      "voiced_ratio": 0.025,
+      "speech_time_pct": 15.7,
+      "pitch_pct": 3.5,
+      "pitch_spread_pct": 2.3
+     }
+    },
+    {
+     "expected": "higher or more pitch movement",
+     "met": true,
+     "strength": 2.53,
+     "cutoff": 1.85,
+     "plain_takes": 4,
+     "tries": 1,
+     "deltas": {
+      "loudness_db": -0.42,
+      "voiced_ratio": 0.016,
+      "speech_time_pct": -7.4,
+      "pitch_pct": 20.8,
+      "pitch_spread_pct": 106.4
+     }
+    },
+    {
+     "expected": "higher or more pitch movement",
+     "met": false,
+     "strength": 0.2,
+     "cutoff": 1.85,
+     "plain_takes": 4,
+     "tries": 1,
+     "deltas": {
+      "loudness_db": -0.22,
+      "voiced_ratio": 0.037,
+      "speech_time_pct": 32.7,
+      "pitch_pct": 1.5,
+      "pitch_spread_pct": -20.8
+     }
+    }
+   ],
+   "no_tag": [
+    {
+     "expected": "higher or more pitch movement",
+     "met": false,
+     "strength": 0.08,
+     "cutoff": 1.85,
+     "plain_takes": 3,
+     "tries": 1,
+     "deltas": {
+      "loudness_db": -0.36,
+      "voiced_ratio": -0.048,
+      "speech_time_pct": 9.2,
+      "pitch_pct": 0.6,
+      "pitch_spread_pct": -20.3
+     }
+    },
+    {
+     "expected": "higher or more pitch movement",
+     "met": false,
+     "strength": 1.04,
+     "cutoff": 1.85,
+     "plain_takes": 3,
+     "tries": 1,
+     "deltas": {
+      "loudness_db": -0.11,
+      "voiced_ratio": 0.039,
+      "speech_time_pct": -9.0,
+      "pitch_pct": -0.6,
+      "pitch_spread_pct": 40.5
+     }
+    },
+    {
+     "expected": "higher or more pitch movement",
+     "met": false,
+     "strength": 0.08,
+     "cutoff": 1.85,
+     "plain_takes": 3,
+     "tries": 1,
+     "deltas": {
+      "loudness_db": 0.44,
+      "voiced_ratio": 0.016,
+      "speech_time_pct": 4.3,
+      "pitch_pct": 0.6,
+      "pitch_spread_pct": -21.3
+     }
+    },
+    {
+     "expected": "higher or more pitch movement",
+     "met": false,
+     "strength": 0.39,
+     "cutoff": 1.85,
+     "plain_takes": 3,
+     "tries": 1,
+     "deltas": {
+      "loudness_db": 0.03,
+      "voiced_ratio": -0.007,
+      "speech_time_pct": -3.5,
+      "pitch_pct": -0.6,
+      "pitch_spread_pct": 13.5
+     }
+    }
+   ],
+   "no_tag_old_check": [
+    false,
+    false,
+    false,
+    true,
+    true,
+    true,
+    false,
+    false,
+    false,
+    true,
+    false,
+    true
+   ]
+  },
+  {
+   "emotion": "angry",
+   "lang": "en-IN",
+   "voice": "roopa_hi_narration",
+   "text": "You broke it and said nothing!",
+   "tagged": [
+    {
+     "expected": "louder, higher or more pitch movement",
+     "met": true,
+     "strength": 2.82,
+     "cutoff": 2.13,
+     "plain_takes": 4,
+     "tries": 1,
+     "deltas": {
+      "loudness_db": 1.62,
+      "voiced_ratio": 0.001,
+      "speech_time_pct": 2.3,
+      "pitch_pct": 19.5,
+      "pitch_spread_pct": 12.3
+     }
+    },
+    {
+     "expected": "louder, higher or more pitch movement",
+     "met": true,
+     "strength": 2.97,
+     "cutoff": 2.13,
+     "plain_takes": 4,
+     "tries": 1,
+     "deltas": {
+      "loudness_db": 1.18,
+      "voiced_ratio": -0.02,
+      "speech_time_pct": 10.2,
+      "pitch_pct": 24.8,
+      "pitch_spread_pct": 18.9
+     }
+    },
+    {
+     "expected": "louder, higher or more pitch movement",
+     "met": false,
+     "strength": 1.22,
+     "cutoff": 2.13,
+     "plain_takes": 4,
+     "tries": 1,
+     "deltas": {
+      "loudness_db": 0.6,
+      "voiced_ratio": 0.027,
+      "speech_time_pct": 12.1,
+      "pitch_pct": 9.6,
+      "pitch_spread_pct": 6.3
+     }
+    },
+    {
+     "expected": "louder, higher or more pitch movement",
+     "met": false,
+     "strength": 2.07,
+     "cutoff": 2.13,
+     "plain_takes": 4,
+     "tries": 1,
+     "deltas": {
+      "loudness_db": 0.59,
+      "voiced_ratio": -0.061,
+      "speech_time_pct": 17.0,
+      "pitch_pct": 16.7,
+      "pitch_spread_pct": 36.8
+     }
+    }
+   ],
+   "no_tag": [
+    {
+     "expected": "louder, higher or more pitch movement",
+     "met": false,
+     "strength": 1.58,
+     "cutoff": 2.13,
+     "plain_takes": 3,
+     "tries": 1,
+     "deltas": {
+      "loudness_db": 0.33,
+      "voiced_ratio": -0.027,
+      "speech_time_pct": 4.7,
+      "pitch_pct": 12.9,
+      "pitch_spread_pct": -9.0
+     }
+    },
+    {
+     "expected": "louder, higher or more pitch movement",
+     "met": false,
+     "strength": 0.58,
+     "cutoff": 2.13,
+     "plain_takes": 3,
+     "tries": 1,
+     "deltas": {
+      "loudness_db": 0.35,
+      "voiced_ratio": 0.063,
+      "speech_time_pct": -5.8,
+      "pitch_pct": -4.4,
+      "pitch_spread_pct": 13.5
+     }
+    },
+    {
+     "expected": "louder, higher or more pitch movement",
+     "met": false,
+     "strength": 0.02,
+     "cutoff": 2.13,
+     "plain_takes": 3,
+     "tries": 1,
+     "deltas": {
+      "loudness_db": -0.75,
+      "voiced_ratio": -0.02,
+      "speech_time_pct": -8.9,
+      "pitch_pct": -0.6,
+      "pitch_spread_pct": 0.5
+     }
+    },
+    {
+     "expected": "louder, higher or more pitch movement",
+     "met": false,
+     "strength": 0.11,
+     "cutoff": 2.13,
+     "plain_takes": 3,
+     "tries": 1,
+     "deltas": {
+      "loudness_db": 0.07,
+      "voiced_ratio": -0.016,
+      "speech_time_pct": 11.4,
+      "pitch_pct": -6.9,
+      "pitch_spread_pct": -3.7
+     }
+    }
+   ],
+   "no_tag_old_check": [
+    false,
+    false,
+    false,
+    true,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ]
+  },
+  {
+   "emotion": "angry",
+   "lang": "en-IN",
+   "voice": "aparna_en_companion",
+   "text": "You broke it and said nothing!",
+   "tagged": [
+    {
+     "expected": "louder, higher or more pitch movement",
+     "met": false,
+     "strength": 1.49,
+     "cutoff": 2.13,
+     "plain_takes": 4,
+     "tries": 1,
+     "deltas": {
+      "loudness_db": 0.83,
+      "voiced_ratio": 0.159,
+      "speech_time_pct": -8.5,
+      "pitch_pct": 11.8,
+      "pitch_spread_pct": 54.9
+     }
+    },
+    {
+     "expected": "louder, higher or more pitch movement",
+     "met": false,
+     "strength": 0.97,
+     "cutoff": 2.13,
+     "plain_takes": 4,
+     "tries": 1,
+     "deltas": {
+      "loudness_db": 0.18,
+      "voiced_ratio": 0.096,
+      "speech_time_pct": 2.1,
+      "pitch_pct": -1.2,
+      "pitch_spread_pct": 35.7
+     }
+    },
+    {
+     "expected": "louder, higher or more pitch movement",
+     "met": false,
+     "strength": 1.56,
+     "cutoff": 2.13,
+     "plain_takes": 4,
+     "tries": 1,
+     "deltas": {
+      "loudness_db": -0.41,
+      "voiced_ratio": 0.05,
+      "speech_time_pct": 17.6,
+      "pitch_pct": 12.3,
+      "pitch_spread_pct": 15.7
+     }
+    },
+    {
+     "expected": "louder, higher or more pitch movement",
+     "met": false,
+     "strength": 1.81,
+     "cutoff": 2.13,
+     "plain_takes": 4,
+     "tries": 1,
+     "deltas": {
+      "loudness_db": 0.27,
+      "voiced_ratio": 0.047,
+      "speech_time_pct": 15.9,
+      "pitch_pct": 10.1,
+      "pitch_spread_pct": 76.8
+     }
+    }
+   ],
+   "no_tag": [
+    {
+     "expected": "louder, higher or more pitch movement",
+     "met": false,
+     "strength": -0.51,
+     "cutoff": 2.13,
+     "plain_takes": 3,
+     "tries": 1,
+     "deltas": {
+      "loudness_db": -0.37,
+      "voiced_ratio": -0.176,
+      "speech_time_pct": 21.0,
+      "pitch_pct": -3.8,
+      "pitch_spread_pct": -20.1
+     }
+    },
+    {
+     "expected": "louder, higher or more pitch movement",
+     "met": false,
+     "strength": 1.67,
+     "cutoff": 2.13,
+     "plain_takes": 3,
+     "tries": 1,
+     "deltas": {
+      "loudness_db": 0.16,
+      "voiced_ratio": 0.116,
+      "speech_time_pct": -21.0,
+      "pitch_pct": 13.7,
+      "pitch_spread_pct": 46.7
+     }
+    },
+    {
+     "expected": "louder, higher or more pitch movement",
+     "met": false,
+     "strength": -0.07,
+     "cutoff": 2.13,
+     "plain_takes": 3,
+     "tries": 1,
+     "deltas": {
+      "loudness_db": -0.62,
+      "voiced_ratio": 0.024,
+      "speech_time_pct": -9.0,
+      "pitch_pct": -0.5,
+      "pitch_spread_pct": -40.4
+     }
+    },
+    {
+     "expected": "louder, higher or more pitch movement",
+     "met": false,
+     "strength": 1.4,
+     "cutoff": 2.13,
+     "plain_takes": 3,
+     "tries": 1,
+     "deltas": {
+      "loudness_db": 0.83,
+      "voiced_ratio": 0.035,
+      "speech_time_pct": 14.9,
+      "pitch_pct": -8.1,
+      "pitch_spread_pct": 43.0
+     }
+    }
+   ],
+   "no_tag_old_check": [
+    false,
+    true,
+    false,
+    true,
+    true,
+    false,
+    false,
+    false,
+    false,
+    true,
+    false,
+    true
+   ]
+  },
+  {
+   "emotion": "angry",
+   "lang": "hi-IN",
+   "voice": "roopa_hi_narration",
+   "text": "तुमने इसे तोड़ा और कुछ नहीं कहा!",
+   "tagged": [
+    {
+     "expected": "louder, higher or more pitch movement",
+     "met": false,
+     "strength": 1.32,
+     "cutoff": 2.13,
+     "plain_takes": 4,
+     "tries": 1,
+     "deltas": {
+      "loudness_db": 0.76,
+      "voiced_ratio": -0.02,
+      "speech_time_pct": -8.1,
+      "pitch_pct": 1.4,
+      "pitch_spread_pct": -27.5
+     }
+    },
+    {
+     "expected": "louder, higher or more pitch movement",
+     "met": true,
+     "strength": 2.46,
+     "cutoff": 2.13,
+     "plain_takes": 4,
+     "tries": 1,
+     "deltas": {
+      "loudness_db": 0.67,
+      "voiced_ratio": 0.028,
+      "speech_time_pct": -4.8,
+      "pitch_pct": 20.2,
+      "pitch_spread_pct": -0.6
+     }
+    },
+    {
+     "expected": "louder, higher or more pitch movement",
+     "met": true,
+     "strength": 2.96,
+     "cutoff": 2.13,
+     "plain_takes": 4,
+     "tries": 1,
+     "deltas": {
+      "loudness_db": 1.7,
+      "voiced_ratio": 0.016,
+      "speech_time_pct": -8.7,
+      "pitch_pct": 23.8,
+      "pitch_spread_pct": -14.2
+     }
+    },
+    {
+     "expected": "louder, higher or more pitch movement",
+     "met": false,
+     "strength": 1.1,
+     "cutoff": 2.13,
+     "plain_takes": 4,
+     "tries": 1,
+     "deltas": {
+      "loudness_db": 0.45,
+      "voiced_ratio": -0.014,
+      "speech_time_pct": -8.1,
+      "pitch_pct": 8.6,
+      "pitch_spread_pct": -16.3
+     }
+    }
+   ],
+   "no_tag": [
+    {
+     "expected": "louder, higher or more pitch movement",
+     "met": false,
+     "strength": 0.03,
+     "cutoff": 2.13,
+     "plain_takes": 3,
+     "tries": 1,
+     "deltas": {
+      "loudness_db": -0.08,
+      "voiced_ratio": -0.033,
+      "speech_time_pct": -1.8,
+      "pitch_pct": 0.2,
+      "pitch_spread_pct": -6.9
+     }
+    },
+    {
+     "expected": "louder, higher or more pitch movement",
+     "met": false,
+     "strength": 1.37,
+     "cutoff": 2.13,
+     "plain_takes": 3,
+     "tries": 1,
+     "deltas": {
+      "loudness_db": 0.81,
+      "voiced_ratio": 0.047,
+      "speech_time_pct": -5.5,
+      "pitch_pct": 10.6,
+      "pitch_spread_pct": -15.0
+     }
+    },
+    {
+     "expected": "louder, higher or more pitch movement",
+     "met": false,
+     "strength": 0.27,
+     "cutoff": 2.13,
+     "plain_takes": 3,
+     "tries": 1,
+     "deltas": {
+      "loudness_db": -0.19,
+      "voiced_ratio": 0.007,
+      "speech_time_pct": 3.5,
+      "pitch_pct": -7.2,
+      "pitch_spread_pct": 9.1
+     }
+    },
+    {
+     "expected": "louder, higher or more pitch movement",
+     "met": false,
+     "strength": 0.45,
+     "cutoff": 2.13,
+     "plain_takes": 3,
+     "tries": 1,
+     "deltas": {
+      "loudness_db": -0.55,
+      "voiced_ratio": -0.021,
+      "speech_time_pct": 4.2,
+      "pitch_pct": -2.9,
+      "pitch_spread_pct": 15.9
+     }
+    }
+   ],
+   "no_tag_old_check": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    true,
+    false,
+    true,
+    true,
+    false
+   ]
+  },
+  {
+   "emotion": "angry",
+   "lang": "hi-IN",
+   "voice": "roopa_hi_companion",
+   "text": "तुमने इसे तोड़ा और कुछ नहीं कहा!",
+   "tagged": [
+    {
+     "expected": "louder, higher or more pitch movement",
+     "met": true,
+     "strength": 3.24,
+     "cutoff": 2.13,
+     "plain_takes": 4,
+     "tries": 1,
+     "deltas": {
+      "loudness_db": -0.09,
+      "voiced_ratio": 0.029,
+      "speech_time_pct": -4.0,
+      "pitch_pct": 27.4,
+      "pitch_spread_pct": 99.7
+     }
+    },
+    {
+     "expected": "louder, higher or more pitch movement",
+     "met": true,
+     "strength": 3.6,
+     "cutoff": 2.13,
+     "plain_takes": 4,
+     "tries": 1,
+     "deltas": {
+      "loudness_db": 0.8,
+      "voiced_ratio": 0.03,
+      "speech_time_pct": -11.6,
+      "pitch_pct": 30.8,
+      "pitch_spread_pct": 50.8
+     }
+    },
+    {
+     "expected": "louder, higher or more pitch movement",
+     "met": true,
+     "strength": 5.33,
+     "cutoff": 2.13,
+     "plain_takes": 4,
+     "tries": 1,
+     "deltas": {
+      "loudness_db": 0.37,
+      "voiced_ratio": -0.009,
+      "speech_time_pct": 0.4,
+      "pitch_pct": 48.9,
+      "pitch_spread_pct": 54.4
+     }
+    },
+    {
+     "expected": "louder, higher or more pitch movement",
+     "met": false,
+     "strength": 1.74,
+     "cutoff": 2.13,
+     "plain_takes": 4,
+     "tries": 1,
+     "deltas": {
+      "loudness_db": 0.97,
+      "voiced_ratio": 0.016,
+      "speech_time_pct": 8.0,
+      "pitch_pct": 13.9,
+      "pitch_spread_pct": 26.6
+     }
+    }
+   ],
+   "no_tag": [
+    {
+     "expected": "louder, higher or more pitch movement",
+     "met": false,
+     "strength": -0.17,
+     "cutoff": 2.13,
+     "plain_takes": 3,
+     "tries": 1,
+     "deltas": {
+      "loudness_db": -0.66,
+      "voiced_ratio": -0.01,
+      "speech_time_pct": 6.5,
+      "pitch_pct": -12.5,
+      "pitch_spread_pct": -5.2
+     }
+    },
+    {
+     "expected": "louder, higher or more pitch movement",
+     "met": false,
+     "strength": -0.74,
+     "cutoff": 2.13,
+     "plain_takes": 3,
+     "tries": 1,
+     "deltas": {
+      "loudness_db": -0.44,
+      "voiced_ratio": -0.002,
+      "speech_time_pct": -2.8,
+      "pitch_pct": -9.1,
+      "pitch_spread_pct": -24.5
+     }
+    },
+    {
+     "expected": "louder, higher or more pitch movement",
+     "met": false,
+     "strength": 0.63,
+     "cutoff": 2.13,
+     "plain_takes": 3,
+     "tries": 1,
+     "deltas": {
+      "loudness_db": 0.38,
+      "voiced_ratio": -0.004,
+      "speech_time_pct": 4.8,
+      "pitch_pct": -1.6,
+      "pitch_spread_pct": -2.2
+     }
+    },
+    {
+     "expected": "louder, higher or more pitch movement",
+     "met": true,
+     "strength": 3.19,
+     "cutoff": 2.13,
+     "plain_takes": 3,
+     "tries": 1,
+     "deltas": {
+      "loudness_db": 0.72,
+      "voiced_ratio": 0.016,
+      "speech_time_pct": -7.8,
+      "pitch_pct": 27.9,
+      "pitch_spread_pct": 42.9
+     }
+    }
+   ],
+   "no_tag_old_check": [
+    true,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    true,
+    false,
+    true,
+    true,
+    true
+   ]
+  },
+  {
+   "emotion": "sad",
+   "lang": "en-IN",
+   "voice": "roopa_hi_narration",
+   "text": "The house feels empty without her.",
+   "tagged": [
+    {
+     "expected": "quieter, slower or lower",
+     "met": true,
+     "strength": 3.25,
+     "cutoff": 2.4,
+     "plain_takes": 4,
+     "tries": 1,
+     "deltas": {
+      "loudness_db": -0.51,
+      "voiced_ratio": -0.02,
+      "speech_time_pct": 35.7,
+      "pitch_pct": -4.2,
+      "pitch_spread_pct": -31.5
+     }
+    },
+    {
+     "expected": "quieter, slower or lower",
+     "met": false,
+     "strength": 1.22,
+     "cutoff": 2.4,
+     "plain_takes": 4,
+     "tries": 1,
+     "deltas": {
+      "loudness_db": -0.21,
+      "voiced_ratio": 0.072,
+      "speech_time_pct": 12.1,
+      "pitch_pct": -1.0,
+      "pitch_spread_pct": 0.8
+     }
+    },
+    {
+     "expected": "quieter, slower or lower",
+     "met": false,
+     "strength": 1.98,
+     "cutoff": 2.4,
+     "plain_takes": 4,
+     "tries": 1,
+     "deltas": {
+      "loudness_db": -1.14,
+      "voiced_ratio": 0.021,
+      "speech_time_pct": -4.0,
+      "pitch_pct": 6.8,
+      "pitch_spread_pct": -18.4
+     }
+    },
+    {
+     "expected": "quieter, slower or lower",
+     "met": false,
+     "strength": 1.11,
+     "cutoff": 2.4,
+     "plain_takes": 4,
+     "tries": 1,
+     "deltas": {
+      "loudness_db": -0.42,
+      "voiced_ratio": 0.018,
+      "speech_time_pct": 11.0,
+      "pitch_pct": -4.2,
+      "pitch_spread_pct": -9.1
+     }
+    }
+   ],
+   "no_tag": [
+    {
+     "expected": "quieter, slower or lower",
+     "met": false,
+     "strength": 0.58,
+     "cutoff": 2.4,
+     "plain_takes": 3,
+     "tries": 1,
+     "deltas": {
+      "loudness_db": 0.55,
+      "voiced_ratio": 0.013,
+      "speech_time_pct": -1.5,
+      "pitch_pct": -4.4,
+      "pitch_spread_pct": -24.8
+     }
+    },
+    {
+     "expected": "quieter, slower or lower",
+     "met": false,
+     "strength": 0.24,
+     "cutoff": 2.4,
+     "plain_takes": 3,
+     "tries": 1,
+     "deltas": {
+      "loudness_db": -0.14,
+      "voiced_ratio": 0.013,
+      "speech_time_pct": -10.6,
+      "pitch_pct": 0.7,
+      "pitch_spread_pct": -5.0
+     }
+    },
+    {
+     "expected": "quieter, slower or lower",
+     "met": false,
+     "strength": 1.38,
+     "cutoff": 2.4,
+     "plain_takes": 3,
+     "tries": 1,
+     "deltas": {
+      "loudness_db": -0.22,
+      "voiced_ratio": -0.023,
+      "speech_time_pct": 10.1,
+      "pitch_pct": -10.1,
+      "pitch_spread_pct": 29.2
+     }
+    },
+    {
+     "expected": "quieter, slower or lower",
+     "met": false,
+     "strength": 0.32,
+     "cutoff": 2.4,
+     "plain_takes": 3,
+     "tries": 1,
+     "deltas": {
+      "loudness_db": -0.18,
+      "voiced_ratio": -0.004,
+      "speech_time_pct": 3.1,
+      "pitch_pct": 15.5,
+      "pitch_spread_pct": 8.4
+     }
+    }
+   ],
+   "no_tag_old_check": [
+    false,
+    false,
+    true,
+    false,
+    false,
+    true,
+    true,
+    true,
+    true,
+    false,
+    true,
+    false
+   ]
+  },
+  {
+   "emotion": "sad",
+   "lang": "en-IN",
+   "voice": "aparna_en_companion",
+   "text": "The house feels empty without her.",
+   "tagged": [
+    {
+     "expected": "quieter, slower or lower",
+     "met": false,
+     "strength": 0.2,
+     "cutoff": 2.4,
+     "plain_takes": 4,
+     "tries": 1,
+     "deltas": {
+      "loudness_db": 0.12,
+      "voiced_ratio": -0.001,
+      "speech_time_pct": 1.9,
+      "pitch_pct": 10.4,
+      "pitch_spread_pct": 24.4
+     }
+    },
+    {
+     "expected": "quieter, slower or lower",
+     "met": false,
+     "strength": -0.43,
+     "cutoff": 2.4,
+     "plain_takes": 4,
+     "tries": 1,
+     "deltas": {
+      "loudness_db": 0.73,
+      "voiced_ratio": 0.072,
+      "speech_time_pct": -3.9,
+      "pitch_pct": 4.0,
+      "pitch_spread_pct": 34.4
+     }
+    },
+    {
+     "expected": "quieter, slower or lower",
+     "met": false,
+     "strength": 1.35,
+     "cutoff": 2.4,
+     "plain_takes": 4,
+     "tries": 1,
+     "deltas": {
+      "loudness_db": 0.31,
+      "voiced_ratio": -0.005,
+      "speech_time_pct": 13.5,
+      "pitch_pct": 5.8,
+      "pitch_spread_pct": 131.9
+     }
+    },
+    {
+     "expected": "quieter, slower or lower",
+     "met": false,
+     "strength": 0.27,
+     "cutoff": 2.4,
+     "plain_takes": 4,
+     "tries": 1,
+     "deltas": {
+      "loudness_db": -0.15,
+      "voiced_ratio": 0.101,
+      "speech_time_pct": -14.5,
+      "pitch_pct": -1.6,
+      "pitch_spread_pct": -31.3
+     }
+    }
+   ],
+   "no_tag": [
+    {
+     "expected": "quieter, slower or lower",
+     "met": false,
+     "strength": 0.45,
+     "cutoff": 2.4,
+     "plain_takes": 3,
+     "tries": 1,
+     "deltas": {
+      "loudness_db": 0.15,
+      "voiced_ratio": 0.004,
+      "speech_time_pct": 4.5,
+      "pitch_pct": 7.8,
+      "pitch_spread_pct": -6.3
+     }
+    },
+    {
+     "expected": "quieter, slower or lower",
+     "met": false,
+     "strength": 1.22,
+     "cutoff": 2.4,
+     "plain_takes": 3,
+     "tries": 1,
+     "deltas": {
+      "loudness_db": -0.73,
+      "voiced_ratio": -0.008,
+      "speech_time_pct": -8.3,
+      "pitch_pct": -0.1,
+      "pitch_spread_pct": -26.2
+     }
+    },
+    {
+     "expected": "quieter, slower or lower",
+     "met": false,
+     "strength": 0.68,
+     "cutoff": 2.4,
+     "plain_takes": 3,
+     "tries": 1,
+     "deltas": {
+      "loudness_db": 0.29,
+      "voiced_ratio": 0.024,
+      "speech_time_pct": -2.0,
+      "pitch_pct": -5.1,
+      "pitch_spread_pct": 212.3
+     }
+    },
+    {
+     "expected": "quieter, slower or lower",
+     "met": false,
+     "strength": 0.65,
+     "cutoff": 2.4,
+     "plain_takes": 3,
+     "tries": 1,
+     "deltas": {
+      "loudness_db": 0.29,
+      "voiced_ratio": -0.021,
+      "speech_time_pct": 6.5,
+      "pitch_pct": -2.2,
+      "pitch_spread_pct": -53.7
+     }
+    }
+   ],
+   "no_tag_old_check": [
+    true,
+    false,
+    false,
+    true,
+    false,
+    false,
+    true,
+    false,
+    false,
+    true,
+    true,
+    false
+   ]
+  },
+  {
+   "emotion": "sad",
+   "lang": "hi-IN",
+   "voice": "roopa_hi_narration",
+   "text": "उसके बिना घर खाली लगता है।",
+   "tagged": [
+    {
+     "expected": "quieter, slower or lower",
+     "met": false,
+     "strength": 0.97,
+     "cutoff": 2.4,
+     "plain_takes": 4,
+     "tries": 1,
+     "deltas": {
+      "loudness_db": 0.93,
+      "voiced_ratio": 0.038,
+      "speech_time_pct": 3.4,
+      "pitch_pct": -7.0,
+      "pitch_spread_pct": -32.6
+     }
+    },
+    {
+     "expected": "quieter, slower or lower",
+     "met": false,
+     "strength": 1.37,
+     "cutoff": 2.4,
+     "plain_takes": 4,
+     "tries": 1,
+     "deltas": {
+      "loudness_db": -0.13,
+      "voiced_ratio": -0.032,
+      "speech_time_pct": 13.7,
+      "pitch_pct": 15.7,
+      "pitch_spread_pct": -40.2
+     }
+    },
+    {
+     "expected": "quieter, slower or lower",
+     "met": false,
+     "strength": 0.57,
+     "cutoff": 2.4,
+     "plain_takes": 4,
+     "tries": 1,
+     "deltas": {
+      "loudness_db": 0.08,
+      "voiced_ratio": -0.017,
+      "speech_time_pct": 5.5,
+      "pitch_pct": 4.8,
+      "pitch_spread_pct": -11.4
+     }
+    },
+    {
+     "expected": "quieter, slower or lower",
+     "met": false,
+     "strength": 1.83,
+     "cutoff": 2.4,
+     "plain_takes": 4,
+     "tries": 1,
+     "deltas": {
+      "loudness_db": -1.06,
+      "voiced_ratio": -0.014,
+      "speech_time_pct": 17.2,
+      "pitch_pct": -4.8,
+      "pitch_spread_pct": -28.4
+     }
+    }
+   ],
+   "no_tag": [
+    {
+     "expected": "quieter, slower or lower",
+     "met": false,
+     "strength": 0.21,
+     "cutoff": 2.4,
+     "plain_takes": 3,
+     "tries": 1,
+     "deltas": {
+      "loudness_db": -0.13,
+      "voiced_ratio": 0.005,
+      "speech_time_pct": -1.9,
+      "pitch_pct": 0.7,
+      "pitch_spread_pct": -11.3
+     }
+    },
+    {
+     "expected": "quieter, slower or lower",
+     "met": false,
+     "strength": 1.76,
+     "cutoff": 2.4,
+     "plain_takes": 3,
+     "tries": 1,
+     "deltas": {
+      "loudness_db": -1.05,
+      "voiced_ratio": 0.033,
+      "speech_time_pct": -7.3,
+      "pitch_pct": -11.4,
+      "pitch_spread_pct": 18.0
+     }
+    },
+    {
+     "expected": "quieter, slower or lower",
+     "met": false,
+     "strength": 1.17,
+     "cutoff": 2.4,
+     "plain_takes": 3,
+     "tries": 1,
+     "deltas": {
+      "loudness_db": 1.15,
+      "voiced_ratio": -0.023,
+      "speech_time_pct": 12.0,
+      "pitch_pct": 23.4,
+      "pitch_spread_pct": -19.9
+     }
+    },
+    {
+     "expected": "quieter, slower or lower",
+     "met": false,
+     "strength": 1.25,
+     "cutoff": 2.4,
+     "plain_takes": 3,
+     "tries": 1,
+     "deltas": {
+      "loudness_db": 0.02,
+      "voiced_ratio": -0.014,
+      "speech_time_pct": -1.9,
+      "pitch_pct": -9.2,
+      "pitch_spread_pct": 19.3
+     }
+    }
+   ],
+   "no_tag_old_check": [
+    false,
+    true,
+    false,
+    true,
+    true,
+    false,
+    true,
+    true,
+    true,
+    true,
+    false,
+    true
+   ]
+  },
+  {
+   "emotion": "sad",
+   "lang": "hi-IN",
+   "voice": "roopa_hi_companion",
+   "text": "उसके बिना घर खाली लगता है।",
+   "tagged": [
+    {
+     "expected": "quieter, slower or lower",
+     "met": false,
+     "strength": 0.8,
+     "cutoff": 2.4,
+     "plain_takes": 4,
+     "tries": 1,
+     "deltas": {
+      "loudness_db": -0.46,
+      "voiced_ratio": -0.04,
+      "speech_time_pct": 3.3,
+      "pitch_pct": -3.5,
+      "pitch_spread_pct": -30.1
+     }
+    },
+    {
+     "expected": "quieter, slower or lower",
+     "met": false,
+     "strength": 0.56,
+     "cutoff": 2.4,
+     "plain_takes": 4,
+     "tries": 1,
+     "deltas": {
+      "loudness_db": 0.56,
+      "voiced_ratio": -0.002,
+      "speech_time_pct": 5.4,
+      "pitch_pct": -0.9,
+      "pitch_spread_pct": -21.0
+     }
+    },
+    {
+     "expected": "quieter, slower or lower",
+     "met": false,
+     "strength": 0.49,
+     "cutoff": 2.4,
+     "plain_takes": 4,
+     "tries": 1,
+     "deltas": {
+      "loudness_db": -0.03,
+      "voiced_ratio": -0.057,
+      "speech_time_pct": 4.7,
+      "pitch_pct": 1.8,
+      "pitch_spread_pct": -44.9
+     }
+    },
+    {
+     "expected": "quieter, slower or lower",
+     "met": false,
+     "strength": 0.27,
+     "cutoff": 2.4,
+     "plain_takes": 4,
+     "tries": 1,
+     "deltas": {
+      "loudness_db": -0.16,
+      "voiced_ratio": -0.015,
+      "speech_time_pct": -5.1,
+      "pitch_pct": -1.8,
+      "pitch_spread_pct": -58.3
+     }
+    }
+   ],
+   "no_tag": [
+    {
+     "expected": "quieter, slower or lower",
+     "met": false,
+     "strength": 0.78,
+     "cutoff": 2.4,
+     "plain_takes": 3,
+     "tries": 1,
+     "deltas": {
+      "loudness_db": -0.46,
+      "voiced_ratio": -0.025,
+      "speech_time_pct": -9.5,
+      "pitch_pct": -0.1,
+      "pitch_spread_pct": 12.7
+     }
+    },
+    {
+     "expected": "quieter, slower or lower",
+     "met": false,
+     "strength": 0.62,
+     "cutoff": 2.4,
+     "plain_takes": 3,
+     "tries": 1,
+     "deltas": {
+      "loudness_db": 0.48,
+      "voiced_ratio": -0.004,
+      "speech_time_pct": -4.0,
+      "pitch_pct": -4.7,
+      "pitch_spread_pct": 2.4
+     }
+    },
+    {
+     "expected": "quieter, slower or lower",
+     "met": false,
+     "strength": 1.78,
+     "cutoff": 2.4,
+     "plain_takes": 3,
+     "tries": 1,
+     "deltas": {
+      "loudness_db": -0.26,
+      "voiced_ratio": -0.026,
+      "speech_time_pct": 18.8,
+      "pitch_pct": 2.4,
+      "pitch_spread_pct": -15.6
+     }
+    },
+    {
+     "expected": "quieter, slower or lower",
+     "met": false,
+     "strength": -0.31,
+     "cutoff": 2.4,
+     "plain_takes": 3,
+     "tries": 1,
+     "deltas": {
+      "loudness_db": 0.24,
+      "voiced_ratio": 0.055,
+      "speech_time_pct": -3.1,
+      "pitch_pct": 2.4,
+      "pitch_spread_pct": 2.7
+     }
+    }
+   ],
+   "no_tag_old_check": [
+    false,
+    false,
+    false,
+    false,
+    true,
+    true,
+    true,
+    true,
+    true,
+    false,
+    false,
+    false
+   ]
+  },
+  {
+   "emotion": "shout",
+   "lang": "en-IN",
+   "voice": "roopa_hi_narration",
+   "text": "Close the gate before the dog gets out!",
+   "tagged": [
+    {
+     "expected": "louder or higher",
+     "met": true,
+     "strength": 3.93,
+     "cutoff": 2.06,
+     "plain_takes": 4,
+     "tries": 1,
+     "deltas": {
+      "loudness_db": 0.84,
+      "voiced_ratio": 0.034,
+      "speech_time_pct": -1.3,
+      "pitch_pct": 34.1,
+      "pitch_spread_pct": 6.2
+     }
+    },
+    {
+     "expected": "louder or higher",
+     "met": true,
+     "strength": 4.32,
+     "cutoff": 2.06,
+     "plain_takes": 4,
+     "tries": 1,
+     "deltas": {
+      "loudness_db": 1.65,
+      "voiced_ratio": 0.048,
+      "speech_time_pct": -3.0,
+      "pitch_pct": 38.0,
+      "pitch_spread_pct": -10.7
+     }
+    },
+    {
+     "expected": "louder or higher",
+     "met": true,
+     "strength": 3.56,
+     "cutoff": 2.06,
+     "plain_takes": 4,
+     "tries": 1,
+     "deltas": {
+      "loudness_db": 1.19,
+      "voiced_ratio": 0.036,
+      "speech_time_pct": 10.9,
+      "pitch_pct": 30.5,
+      "pitch_spread_pct": -22.0
+     }
+    },
+    {
+     "expected": "louder or higher",
+     "met": true,
+     "strength": 4.91,
+     "cutoff": 2.06,
+     "plain_takes": 4,
+     "tries": 1,
+     "deltas": {
+      "loudness_db": 1.39,
+      "voiced_ratio": 0.009,
+      "speech_time_pct": 18.4,
+      "pitch_pct": 44.3,
+      "pitch_spread_pct": 0.6
+     }
+    }
+   ],
+   "no_tag": [
+    {
+     "expected": "louder or higher",
+     "met": false,
+     "strength": -0.27,
+     "cutoff": 2.06,
+     "plain_takes": 3,
+     "tries": 1,
+     "deltas": {
+      "loudness_db": -0.16,
+      "voiced_ratio": 0.023,
+      "speech_time_pct": 10.4,
+      "pitch_pct": -2.4,
+      "pitch_spread_pct": -15.1
+     }
+    },
+    {
+     "expected": "louder or higher",
+     "met": false,
+     "strength": 0.6,
+     "cutoff": 2.06,
+     "plain_takes": 3,
+     "tries": 1,
+     "deltas": {
+      "loudness_db": -0.32,
+      "voiced_ratio": 0.011,
+      "speech_time_pct": -1.1,
+      "pitch_pct": 4.7,
+      "pitch_spread_pct": -25.9
+     }
+    },
+    {
+     "expected": "louder or higher",
+     "met": false,
+     "strength": 0.58,
+     "cutoff": 2.06,
+     "plain_takes": 3,
+     "tries": 1,
+     "deltas": {
+      "loudness_db": 0.35,
+      "voiced_ratio": 0.007,
+      "speech_time_pct": -6.7,
+      "pitch_pct": 0.3,
+      "pitch_spread_pct": 10.6
+     }
+    },
+    {
+     "expected": "louder or higher",
+     "met": false,
+     "strength": 0.22,
+     "cutoff": 2.06,
+     "plain_takes": 3,
+     "tries": 1,
+     "deltas": {
+      "loudness_db": 0.13,
+      "voiced_ratio": -0.041,
+      "speech_time_pct": -1.8,
+      "pitch_pct": -2.4,
+      "pitch_spread_pct": 43.7
+     }
+    }
+   ],
+   "no_tag_old_check": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ]
+  },
+  {
+   "emotion": "shout",
+   "lang": "en-IN",
+   "voice": "aparna_en_companion",
+   "text": "Close the gate before the dog gets out!",
+   "tagged": [
+    {
+     "expected": "louder or higher",
+     "met": true,
+     "strength": 4.97,
+     "cutoff": 2.06,
+     "plain_takes": 4,
+     "tries": 1,
+     "deltas": {
+      "loudness_db": 0.98,
+      "voiced_ratio": 0.014,
+      "speech_time_pct": 8.8,
+      "pitch_pct": 44.9,
+      "pitch_spread_pct": 94.6
+     }
+    },
+    {
+     "expected": "louder or higher",
+     "met": true,
+     "strength": 6.81,
+     "cutoff": 2.06,
+     "plain_takes": 4,
+     "tries": 1,
+     "deltas": {
+      "loudness_db": 0.49,
+      "voiced_ratio": 0.051,
+      "speech_time_pct": -13.1,
+      "pitch_pct": 66.3,
+      "pitch_spread_pct": 70.4
+     }
+    },
+    {
+     "expected": "louder or higher",
+     "met": true,
+     "strength": 6.04,
+     "cutoff": 2.06,
+     "plain_takes": 4,
+     "tries": 1,
+     "deltas": {
+      "loudness_db": 0.27,
+      "voiced_ratio": 0.02,
+      "speech_time_pct": 3.9,
+      "pitch_pct": 57.0,
+      "pitch_spread_pct": 53.5
+     }
+    },
+    {
+     "expected": "louder or higher",
+     "met": true,
+     "strength": 4.3,
+     "cutoff": 2.06,
+     "plain_takes": 4,
+     "tries": 1,
+     "deltas": {
+      "loudness_db": 0.71,
+      "voiced_ratio": 0.039,
+      "speech_time_pct": 2.8,
+      "pitch_pct": 37.9,
+      "pitch_spread_pct": 138.0
+     }
+    }
+   ],
+   "no_tag": [
+    {
+     "expected": "louder or higher",
+     "met": false,
+     "strength": 1.11,
+     "cutoff": 2.06,
+     "plain_takes": 3,
+     "tries": 1,
+     "deltas": {
+      "loudness_db": 0.07,
+      "voiced_ratio": 0.082,
+      "speech_time_pct": 4.5,
+      "pitch_pct": 8.9,
+      "pitch_spread_pct": -23.5
+     }
+    },
+    {
+     "expected": "louder or higher",
+     "met": false,
+     "strength": 0.91,
+     "cutoff": 2.06,
+     "plain_takes": 3,
+     "tries": 1,
+     "deltas": {
+      "loudness_db": 0.54,
+      "voiced_ratio": 0.052,
+      "speech_time_pct": -0.7,
+      "pitch_pct": 6.3,
+      "pitch_spread_pct": 33.7
+     }
+    },
+    {
+     "expected": "louder or higher",
+     "met": false,
+     "strength": -0.59,
+     "cutoff": 2.06,
+     "plain_takes": 3,
+     "tries": 1,
+     "deltas": {
+      "loudness_db": -0.35,
+      "voiced_ratio": -0.12,
+      "speech_time_pct": -6.5,
+      "pitch_pct": -10.6,
+      "pitch_spread_pct": 2.5
+     }
+    },
+    {
+     "expected": "louder or higher",
+     "met": false,
+     "strength": -0.44,
+     "cutoff": 2.06,
+     "plain_takes": 3,
+     "tries": 1,
+     "deltas": {
+      "loudness_db": -0.26,
+      "voiced_ratio": -0.014,
+      "speech_time_pct": 3.0,
+      "pitch_pct": -3.4,
+      "pitch_spread_pct": -4.6
+     }
+    }
+   ],
+   "no_tag_old_check": [
+    false,
+    true,
+    false,
+    false,
+    true,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ]
+  },
+  {
+   "emotion": "shout",
+   "lang": "hi-IN",
+   "voice": "roopa_hi_narration",
+   "text": "कुत्ता भाग जाएगा, गेट बंद करो!",
+   "tagged": [
+    {
+     "expected": "louder or higher",
+     "met": true,
+     "strength": 5.22,
+     "cutoff": 2.06,
+     "plain_takes": 4,
+     "tries": 1,
+     "deltas": {
+      "loudness_db": 1.97,
+      "voiced_ratio": -0.105,
+      "speech_time_pct": 16.9,
+      "pitch_pct": 47.7,
+      "pitch_spread_pct": 39.8
+     }
+    },
+    {
+     "expected": "louder or higher",
+     "met": true,
+     "strength": 4.63,
+     "cutoff": 2.06,
+     "plain_takes": 4,
+     "tries": 1,
+     "deltas": {
+      "loudness_db": 1.69,
+      "voiced_ratio": 0.0,
+      "speech_time_pct": 26.3,
+      "pitch_pct": 41.3,
+      "pitch_spread_pct": 45.4
+     }
+    },
+    {
+     "expected": "louder or higher",
+     "met": true,
+     "strength": 5.43,
+     "cutoff": 2.06,
+     "plain_takes": 4,
+     "tries": 1,
+     "deltas": {
+      "loudness_db": 2.25,
+      "voiced_ratio": -0.057,
+      "speech_time_pct": 10.9,
+      "pitch_pct": 50.0,
+      "pitch_spread_pct": 38.9
+     }
+    },
+    {
+     "expected": "louder or higher",
+     "met": true,
+     "strength": 6.28,
+     "cutoff": 2.06,
+     "plain_takes": 4,
+     "tries": 1,
+     "deltas": {
+      "loudness_db": 1.92,
+      "voiced_ratio": -0.008,
+      "speech_time_pct": 10.9,
+      "pitch_pct": 59.8,
+      "pitch_spread_pct": 31.0
+     }
+    }
+   ],
+   "no_tag": [
+    {
+     "expected": "louder or higher",
+     "met": false,
+     "strength": 0.22,
+     "cutoff": 2.06,
+     "plain_takes": 3,
+     "tries": 1,
+     "deltas": {
+      "loudness_db": 0.13,
+      "voiced_ratio": 0.078,
+      "speech_time_pct": -3.1,
+      "pitch_pct": -2.1,
+      "pitch_spread_pct": -52.2
+     }
+    },
+    {
+     "expected": "louder or higher",
+     "met": false,
+     "strength": 0.49,
+     "cutoff": 2.06,
+     "plain_takes": 3,
+     "tries": 1,
+     "deltas": {
+      "loudness_db": 0.29,
+      "voiced_ratio": -0.09,
+      "speech_time_pct": -7.5,
+      "pitch_pct": 3.5,
+      "pitch_spread_pct": 68.4
+     }
+    },
+    {
+     "expected": "louder or higher",
+     "met": false,
+     "strength": -0.44,
+     "cutoff": 2.06,
+     "plain_takes": 3,
+     "tries": 1,
+     "deltas": {
+      "loudness_db": -0.73,
+      "voiced_ratio": 0.005,
+      "speech_time_pct": 11.0,
+      "pitch_pct": -3.3,
+      "pitch_spread_pct": -12.9
+     }
+    },
+    {
+     "expected": "louder or higher",
+     "met": false,
+     "strength": 0.52,
+     "cutoff": 2.06,
+     "plain_takes": 3,
+     "tries": 1,
+     "deltas": {
+      "loudness_db": 0.31,
+      "voiced_ratio": 0.007,
+      "speech_time_pct": 0.5,
+      "pitch_pct": 2.1,
+      "pitch_spread_pct": 42.6
+     }
+    }
+   ],
+   "no_tag_old_check": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ]
+  },
+  {
+   "emotion": "shout",
+   "lang": "hi-IN",
+   "voice": "roopa_hi_companion",
+   "text": "कुत्ता भाग जाएगा, गेट बंद करो!",
+   "tagged": [
+    {
+     "expected": "louder or higher",
+     "met": true,
+     "strength": 6.03,
+     "cutoff": 2.06,
+     "plain_takes": 4,
+     "tries": 1,
+     "deltas": {
+      "loudness_db": 1.3,
+      "voiced_ratio": -0.084,
+      "speech_time_pct": -5.5,
+      "pitch_pct": 56.9,
+      "pitch_spread_pct": 117.0
+     }
+    },
+    {
+     "expected": "louder or higher",
+     "met": true,
+     "strength": 4.34,
+     "cutoff": 2.06,
+     "plain_takes": 4,
+     "tries": 1,
+     "deltas": {
+      "loudness_db": 1.09,
+      "voiced_ratio": -0.06,
+      "speech_time_pct": 14.1,
+      "pitch_pct": 38.3,
+      "pitch_spread_pct": 114.4
+     }
+    },
+    {
+     "expected": "louder or higher",
+     "met": true,
+     "strength": 5.44,
+     "cutoff": 2.06,
+     "plain_takes": 4,
+     "tries": 1,
+     "deltas": {
+      "loudness_db": 0.9,
+      "voiced_ratio": -0.011,
+      "speech_time_pct": 1.4,
+      "pitch_pct": 50.2,
+      "pitch_spread_pct": 137.7
+     }
+    },
+    {
+     "expected": "louder or higher",
+     "met": true,
+     "strength": 5.26,
+     "cutoff": 2.06,
+     "plain_takes": 4,
+     "tries": 1,
+     "deltas": {
+      "loudness_db": 1.22,
+      "voiced_ratio": 0.006,
+      "speech_time_pct": 5.1,
+      "pitch_pct": 48.1,
+      "pitch_spread_pct": 110.6
+     }
+    }
+   ],
+   "no_tag": [
+    {
+     "expected": "louder or higher",
+     "met": false,
+     "strength": 0.02,
+     "cutoff": 2.06,
+     "plain_takes": 3,
+     "tries": 1,
+     "deltas": {
+      "loudness_db": -0.8,
+      "voiced_ratio": -0.027,
+      "speech_time_pct": 4.0,
+      "pitch_pct": 0.2,
+      "pitch_spread_pct": 50.6
+     }
+    },
+    {
+     "expected": "louder or higher",
+     "met": false,
+     "strength": 0.29,
+     "cutoff": 2.06,
+     "plain_takes": 3,
+     "tries": 1,
+     "deltas": {
+      "loudness_db": 0.17,
+      "voiced_ratio": 0.009,
+      "speech_time_pct": 6.9,
+      "pitch_pct": -9.2,
+      "pitch_spread_pct": -30.4
+     }
+    },
+    {
+     "expected": "louder or higher",
+     "met": false,
+     "strength": 0.02,
+     "cutoff": 2.06,
+     "plain_takes": 3,
+     "tries": 1,
+     "deltas": {
+      "loudness_db": -0.12,
+      "voiced_ratio": 0.01,
+      "speech_time_pct": -3.8,
+      "pitch_pct": 0.2,
+      "pitch_spread_pct": -17.1
+     }
+    },
+    {
+     "expected": "louder or higher",
+     "met": false,
+     "strength": 1.27,
+     "cutoff": 2.06,
+     "plain_takes": 3,
+     "tries": 1,
+     "deltas": {
+      "loudness_db": 0.76,
+      "voiced_ratio": 0.009,
+      "speech_time_pct": -6.6,
+      "pitch_pct": 9.8,
+      "pitch_spread_pct": 15.1
+     }
+    }
+   ],
+   "no_tag_old_check": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    true,
+    false
+   ]
+  }
+ ]
+}

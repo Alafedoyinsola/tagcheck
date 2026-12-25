@@ -1,9 +1,11 @@
-"""Thin REST client for the four Sarvam APIs the harness uses.
+"""Thin REST client for the six Sarvam APIs the harness uses.
 
 - Bulbul text to speech   POST /text-to-speech
 - Saaras speech to text   POST /speech-to-text
 - Sarvam Prism decisions  POST /v2/systemone
 - Sarvam Translate        POST /translate
+- Sarvam 105B chat        POST /v2/chat/completions
+- Document AI Parse       POST /doc-ai/v1/job/parse, then poll
 
 The key comes from SARVAM_API_KEY. The TTS model id comes from TTS_MODEL, so
 the beta model's name never appears in this public repo.
@@ -36,7 +38,7 @@ class Sarvam:
         self.s = requests.Session()
         self.s.headers["api-subscription-key"] = self.key
 
-    def _post(self, path, retries=3, **kw):
+    def _post(self, path, retries=3, ok=(200,), **kw):
         for attempt in range(retries + 1):
             t0 = time.time()
             r = self.s.post(BASE + path, timeout=120, **kw)
@@ -44,7 +46,7 @@ class Sarvam:
             if r.status_code in (429, 503, 504) and attempt < retries:
                 time.sleep(float(r.headers.get("Retry-After", 2 * (attempt + 1))))
                 continue
-            if r.status_code != 200:
+            if r.status_code not in ok:
                 raise SarvamError(r.status_code, r.text)
             return r, dt
 
@@ -87,6 +89,45 @@ class Sarvam:
             "model": "sarvam-translate:v1",
         })
         return r.json()["translated_text"]
+
+    def chat(self, messages, schema, temperature=0):
+        """Sarvam 105B, answering as JSON that follows schema. Returns the raw text."""
+        r, _ = self._post("/v2/chat/completions", json={
+            "model": "sarvam-105b", "messages": messages, "temperature": temperature,
+            "reasoning_effort": "low", "max_tokens": 4096,  # reasoning counts toward the limit
+            # Seen in testing: after the last array the JSON can run on as blank lines until max_tokens.
+            "stop": ["\n\n", "\n  \n"],
+            "response_format": {"type": "json_schema", "json_schema": {
+                "name": "labels", "schema": schema, "strict": True}},
+        })
+        body = r.json()
+        self.last_usage = body.get("usage") or {}
+        return body["choices"][0]["message"].get("content") or ""
+
+    def parse_document(self, name, data, mime, lang, kind="printed", wait=180):
+        """Document AI Parse: submit, poll, return the JSON results."""
+        r, _ = self._post("/doc-ai/v1/job/parse", files={"file": (name, data, mime)},
+                          data={"language": lang, "content_type": kind, "output_format": "json"}, ok=(200, 201, 202))
+        job, t0 = r.json()["job_id"], time.time()
+        while True:
+            st = self._get(f"/doc-ai/v1/job/{job}/status")
+            if st["status"] in ("completed", "partially_completed"):
+                return self._get(f"/doc-ai/v1/job/{job}/results")
+            if st["status"] in ("failed", "rejected"):
+                raise SarvamError(200, f"Document AI job {st['status']}: {json.dumps(st)}")
+            if time.time() - t0 > wait:
+                raise SarvamError(200, f"Document AI job {job} still {st['status']} after {wait}s")
+            time.sleep(2)
+
+    def _get(self, path, retries=3):
+        for attempt in range(retries + 1):
+            r = self.s.get(BASE + path, timeout=60)
+            if r.status_code in (429, 502, 503, 504) and attempt < retries:
+                time.sleep(float(r.headers.get("Retry-After", 2 * (attempt + 1))))
+                continue
+            if r.status_code != 200:
+                raise SarvamError(r.status_code, r.text)
+            return r.json()
 
 
 def save_json(path, obj):

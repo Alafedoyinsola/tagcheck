@@ -11,7 +11,7 @@ What it does, each step backed by a TagCheck result (see lint.py):
 - writes slash dates in words, as day/month (Indian and British order):
   3/11 -> 3 November, or 3 नवंबर in Devanagari text
 - splits the script into requests: one sentence per request after an emotion
-  tag (the docs' fix for fading; 35 of 42 one-sentence whispers passed), the
+  tag (the docs' fix for fading; 41 of 42 one-sentence whispers passed), the
   tag repeated on each, and no request over 500 characters
 
 The same code runs in the browser (harness/web/lint.js); tests keep them equal.
@@ -199,7 +199,7 @@ def split_requests(text):
 
 WHISPER_ADVICE = ("Whispers need a soft voice. In TagCheck's voice sweep, roopa_hi_narration whispered in 6 of 6 takes "
                   "(English and Hindi); of the English-only voices, chandrika_en_stories was strongest. "
-                  "Default companion voices mostly just get quieter.")
+                  "Default companion voices are less consistent.")
 
 
 def fix(text):

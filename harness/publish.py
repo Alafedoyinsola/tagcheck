@@ -8,6 +8,7 @@ Only the report, the scores and the clips are published: no key, and no model id
 import copy
 import io
 import json
+import shutil
 import sys
 from pathlib import Path
 
@@ -15,6 +16,8 @@ import soundfile as sf
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
+import direct  # noqa: E402
+import findings  # noqa: E402
 import report  # noqa: E402
 
 ROOT = HERE.parent
@@ -28,12 +31,65 @@ DEMOS = [("try-demo-before", "1. As written", "Sent in one request, exactly as t
           "(best whisperer in the voice sweep).")]
 
 
+SCENE = [("try-demo-scene-rules", "Rules only", "The directions stay in the text, so the model says them."),
+         ("try-demo-scene-direct", "Directed by Sarvam 105B", "Same script, same voice, try_script.py --direct.")]
+
+
 def _mp3(src, dst):
     if not dst.exists():
         data, sr = sf.read(src, dtype="float32")
         buf = io.BytesIO()
         sf.write(buf, data, sr, format="MP3")
         dst.write_bytes(buf.getvalue())
+
+
+def scene_html(cards):
+    """The script with free-form directions: rules only, then directed by Sarvam 105B."""
+    E, runs = report.E, []
+    for name, title, intro in SCENE:
+        run = ROOT / "runs" / name
+        if not (run / "results.json").exists():
+            return ""
+        runs.append((name, title, intro, run, json.loads((run / "results.json").read_text(encoding="utf-8"))))
+    script, directed = runs[0][4]["script"], runs[1][4]["directed"]
+    steps, blocks = cards(runs)
+    became = "".join(f"<li><s>{E(' '.join(cues))}</s> &rarr; <ins>{E(tag)}</ins></li>" for cues, tag in direct.pairs(directed))
+    ev = ROOT / "docs/direct_eval.json"
+    proof = ""
+    if ev.exists():
+        h = json.loads(ev.read_text(encoding="utf-8"))["summary"]["held_out"]
+        proof = (f"<p class=notice>Tested on {h['scripts']} scripts written after the prompt was fixed, in 5 languages, {h['runs']} runs: "
+                 f"it got {h['cues_hit']} of {h['cues']} cues right ({100 * h['cues_hit'] / h['cues']:.0f}%). "
+                 f"The rule fixer alone got {h['rules_hit']} of {h['rules_cues']}. "
+                 f"It still misses some hushed directions, so read the result before you use it. <a href='direct_eval.json'>Every answer</a>.</p>")
+    return f"""<section class=block id=director><div class=kicker>Sarvam 105B</div><h2>It reads the stage directions, too.</h2>
+<p class=intro>Rules can fix (whispering). They cannot read "leaning in, voice dropping". Sarvam 105B can. It only labels numbered lines with an
+emotion and a sound; code puts the script together from the author's own words, so the model cannot change or drop a line.</p>
+<div class=scriptbox style='white-space:pre-line'>{E(script)}</div><ul class=changes>{became}</ul>
+<div class=steps>{''.join(steps)}</div>{proof}{''.join(blocks)}</section>"""
+
+
+def photo_html(cards, out):
+    """A photographed page, read by Document AI, directed, spoken and checked."""
+    run = ROOT / "runs" / "try-demo-note"
+    if not (run / "results.json").exists():
+        return ""
+    E, res = report.E, json.loads((run / "results.json").read_text(encoding="utf-8"))
+    shutil.copy(ROOT / "tests/pages/note.jpg", out / "note.jpg")
+    steps, blocks = cards([("try-demo-note", "From page to performance", "Read by Document AI, tags by Sarvam 105B.", run, res)])
+    became = "".join(f"<li><s>{E(' '.join(cues))}</s> &rarr; <ins>{E(tag)}</ins></li>" for cues, tag in direct.pairs(res["directed"]))
+    pages = json.loads((ROOT / "docs/read_eval.json").read_text(encoding="utf-8"))
+    exact = sum(p["same_lines"] for p in pages)
+    return f"""<section class=block id=photo><div class=kicker>Document AI</div><h2>Start from a photo or a PDF.</h2>
+<p class=intro>Document AI reads the page. TagCheck then drops page numbers and running headers, and turns name lines and tables into speakers.
+Sarvam 105B picks the tags, the TTS model speaks, and Saaras and Prism check.</p>
+<img src=note.jpg alt="A tilted note in a handwriting-style font: a voicemail script with the directions hushed, excited and sighs" width=1240 height=1000
+style="width:100%;max-width:620px;height:auto;border-radius:16px;display:block"><div class=scriptbox style='white-space:pre-line;margin-top:16px'>{E(res['script'])}</div>
+<ul class=changes>{became}</ul><div class=steps>{''.join(steps)}</div>
+<p class=notice>We drew this page with a handwriting-style font; it is not real handwriting. On our {len(pages)} test files (a screenplay PDF, a table, this
+note, and Hindi, Tamil and Bengali pages) {exact} of {len(pages)} came back exactly as written. All are clean, made-up pages, so check a real photo before you
+spend credits. The title line is spoken too, because nothing on the page marks it as a title. <a href='read_eval.json'>Every page's result</a>.</p>
+{''.join(blocks)}</section>"""
 
 
 def publish_demo(out):
@@ -57,32 +113,37 @@ def publish_demo(out):
         _mp3(run / f, dst)
         return f"<div><small>{label}</small><audio controls preload=none src='audio/demo/{E(dst.name)}'></audio></div>"
 
-    steps, blocks = [], []
-    for name, title, intro, run, res in runs:
-        reqs = res["requests"]
-        passed = sum(r["verdict"] == "pass" for r in reqs)
-        spoken = sum(report.leaked(r["take"]) for r in reqs if r["take"])
-        steps.append(f"<div class='card step'><b>{passed}<small style='font-size:22px;color:var(--muted)'> / {len(reqs)}</small></b>"
-                     f"<span>{E(title)}</span><div class=meterbar><i style='width:{100 * passed / max(len(reqs), 1):.0f}%'></i></div>"
-                     f"<em>{'tags read aloud' if spoken else 'no tag read aloud'} &middot; {E(intro)}</em></div>")
-        trs = "".join(
-            f"<tr><td><code>{E(r['request'])}</code><div class=heard>heard: {E(r['take']['stt']['transcript'])}</div></td>"
-            f"<td>{report.badge(r['verdict'])}<br><small class=heard>{E(r['why'])}</small></td>"
-            f"<td style='min-width:240px'>{clip(name, run, r['take'], 'tagged')}{clip(name, run, r['untagged'], 'untagged twin')}</td></tr>"
-            for r in reqs)
-        blocks.append(f"<details class='data card' open><summary>{E(title)} <small>{passed} of {len(reqs)} pass</small></summary>"
-                      f"<div class=tablewrap><table><tr><th>Sent / heard</th><th>Verdict</th><th>Listen</th></tr>{trs}</table></div></details>")
-    links = [("Report", "./"), ("Studio", "./#studio"), ("Voices", "./#voices")]
+    def cards(runs):
+        steps, blocks = [], []
+        for name, title, intro, run, res in runs:
+            reqs = res["requests"]
+            passed = sum(r["verdict"] == "pass" for r in reqs)
+            spoken = sum(report.leaked(r["take"]) or "read aloud" in r["why"] for r in reqs if r["take"])
+            steps.append(f"<div class='card step'><b>{passed}<small style='font-size:22px;color:var(--muted)'> / {len(reqs)}</small></b>"
+                         f"<span>{E(title)}</span><div class=meterbar><i style='width:{100 * passed / max(len(reqs), 1):.0f}%'></i></div>"
+                         f"<em>{'tags or directions read aloud' if spoken else 'nothing read aloud that should not be'} &middot; {E(intro)}</em></div>")
+            trs = "".join(
+                f"<tr><td><code>{E(r['request'])}</code><div class=heard>heard: {E(r['take']['stt']['transcript'])}</div></td>"
+                f"<td>{report.badge(r['verdict'])}<br><small class=heard>{E(r['why'])}</small></td>"
+                f"<td style='min-width:240px'>{clip(name, run, r['take'], 'tagged' if r['untagged'] else 'clip')}{clip(name, run, r['untagged'], 'untagged twin')}</td></tr>"
+                for r in reqs)
+            blocks.append(f"<details class='data card' open><summary>{E(title)} <small>{passed} of {len(reqs)} pass</small></summary>"
+                          f"<div class=tablewrap><table><tr><th>Sent / heard</th><th>Verdict</th><th>Listen</th></tr>{trs}</table></div></details>")
+        return steps, blocks
+
+    steps, blocks = cards(runs)
+    scene = scene_html(cards) + photo_html(cards, out)
+    links = [("Report", "./"), ("Studio", "./#studio"), ("Voices", "./#voices"), ("Findings", "findings.html")]
     doc = f"""{report.head_html("TagCheck: one script, fixed and re-tested")}{report.nav_html(links)}<main class=wrap>
 <section class=hero><div class=eyebrow>Live demo &middot; harness/try_script.py</div><h1>One messy script, fixed and re-tested.</h1>
 <p class=lede>The same script three ways. Each request is spoken by Sarvam's latest TTS model, heard back by Saaras, checked by Sarvam Prism
-for tags read aloud, and compared with the same words untagged.</p><div class=scriptbox>{E(script)}</div>
+for tags read aloud, and compared with untagged takes of the same words.</p><div class=scriptbox>{E(script)}</div>
 <div class=steps>{''.join(steps)}</div>
 <p class=notice>One take per request. Requests count as "pass" when the words came back (numbers may come back as words), no tag was read aloud,
-and the emotion tag changed the delivery against the untagged twin. These are heuristics, so listen to the clips.</p></section>
+and the emotion tag changed the delivery by more than the voice varies between four untagged takes. These are heuristics, so listen to the clips.</p></section>
 <section class=block><div class=kicker>Every request</div><h2>Listen to each step</h2>
 <p class=intro>The fixed versions use the requests the Studio produces. The third run only changes the voice, to the best whisperer in the voice sweep.</p>
-{''.join(blocks)}</section>
+{''.join(blocks)}</section>{scene}
 <section class=block><div class=cta><a class='btn primary' href='./#studio'>Fix your own script</a><a class=btn href='./'>Full report</a>
 <a class=btn href='{report.GITHUB}'>Code on GitHub</a></div></section></main>
 <footer><div class=wrap><p>All voices on this page are AI-generated by Sarvam's latest TTS model. Built for the Sarvam AI Year-End Hackathon
@@ -116,6 +177,9 @@ def main(name):
     report.write(pub, out, "index.html", demo=True)
     (out / ".nojekyll").write_text("")
     publish_demo(out)
+    findings.write_html(pub, out)
+    findings.write_md(pub, ROOT / "FINDINGS.md")
+    print("Published findings.html and FINDINGS.md")
     print(f"Published {n} clips to {out}")
 
 

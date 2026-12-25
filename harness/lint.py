@@ -32,7 +32,7 @@ EVIDENCE = {
     "ssml": "TagCheck: '<speak>...</speak>' was read out as \"less than, speak, greater than...\".",
     "stage_direction": "TagCheck: '(whispering)' was read aloud as a word.",
     "slash_date": "TagCheck: '3/11' was heard as \"three by eleven\" in English and in Hindi. Write '3 November'.",
-    "whisper_fade": "TagCheck: <whisper> passed in 35 of 42 one-sentence takes but only 1 of 6 three-sentence takes.",
+    "whisper_fade": "TagCheck: a long whisper request faded after its first sentence in both languages tested; one-sentence whispers passed 41 of 42 takes.",
     "emotion_fade": "TagCheck: in one long request, the last sentence drifted back toward the normal voice.",
     "too_long": "The docs cap one request at 500 characters.",
     "sound_case": "TagCheck only tested sound tags in capitals, as the docs write them.",

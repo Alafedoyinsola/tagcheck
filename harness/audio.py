@@ -35,17 +35,20 @@ def pitch_track(x, sr, fmin=70, fmax=450):
     gate = max(energy.max() * 0.1, 1e-4)
     lo, hi = int(sr / fmax), int(sr / fmin)
     f0 = np.zeros(len(frames))
-    for i, fr in enumerate(frames):
-        if energy[i] < gate:
-            continue
-        fr = fr - fr.mean()
-        ac = np.correlate(fr, fr, mode="full")[len(fr) - 1:]
-        if ac[0] <= 0 or hi >= len(ac):
-            continue
-        seg = ac[lo:hi]
-        k = int(np.argmax(seg)) + lo
-        if ac[k] / ac[0] > 0.35:  # voiced enough
-            f0[i] = sr / k
+    n = frames.shape[1]
+    live = np.flatnonzero(energy >= gate)
+    if hi >= n or not len(live):
+        return f0, energy
+    size = 2 ** int(np.ceil(np.log2(n + hi)))  # long enough that lags up to hi are exact
+    for at in range(0, len(live), 64):  # small blocks stay in the CPU cache
+        idx = live[at:at + 64]
+        fr = frames[idx].astype("float64")
+        fr -= fr.mean(axis=1, keepdims=True)
+        spec = np.fft.rfft(fr, size, axis=1)
+        ac = np.fft.irfft(spec.real ** 2 + spec.imag ** 2, size, axis=1)
+        k = ac[:, lo:hi].argmax(axis=1) + lo
+        voiced = ac[np.arange(len(k)), k] > 0.35 * np.maximum(ac[:, 0], 1e-12)  # voiced enough
+        f0[idx[voiced]] = sr / k[voiced]
     return f0, energy
 
 

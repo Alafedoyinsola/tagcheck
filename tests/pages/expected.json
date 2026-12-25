@@ -1,0 +1,32 @@
+{
+ "screenplay.pdf": {
+  "lang": "en",
+  "kind": "printed",
+  "script": "MAYA: (leaning in, voice dropping) Don't look now, but the judge is standing right behind you. Smile and keep walking.\nRAVI: (giggles nervously) She heard everything!\nMAYA: (slams the table) I told you to keep quiet!\nRAVI: (eyes wet) I really thought we had a chance on 3/11."
+ },
+ "hindi.png": {
+  "lang": "hi",
+  "kind": "printed",
+  "script": "मीरा: (धीमी आवाज़ में) कोई हमारी बात सुन रहा है।\nअर्जुन: (गुस्से से) तुमने दरवाज़ा खुला क्यों छोड़ा?\nमीरा: (रोते हुए) मुझे माफ़ कर दो, मैं भूल गई थी।"
+ },
+ "tamil.png": {
+  "lang": "ta",
+  "kind": "printed",
+  "script": "(மகிழ்ச்சியுடன்) நாம் வெற்றி பெற்றோம்!\n(சோகமாக) ஆனால் அப்பா இங்கே இல்லை."
+ },
+ "bengali.png": {
+  "lang": "bn",
+  "kind": "printed",
+  "script": "(ফিসফিস করে) শব্দ কোরো না।\n(চিৎকার করে) সবাই পালাও!"
+ },
+ "table.png": {
+  "lang": "en",
+  "kind": "printed",
+  "script": "Nurse: (almost inaudible) He is finally asleep.\nAnil: (sobbing) Will he be all right?"
+ },
+ "note.jpg": {
+  "lang": "en",
+  "kind": "handwritten",
+  "script": "Voicemail, take 2\n(hushed) Hi Amma, it's me. I can't talk for long.\n(excited) I got the job! I start on 5/1!\n*sighs* I just wish you were here to see it."
+ }
+}

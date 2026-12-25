@@ -34,3 +34,17 @@
   - "Hear the difference" puts the strongest tagged vs untagged pairs side by side.
   - Voice ranking bars, plus every clip table folded into a collapsible section.
   - The demo page shows the before/after steps (0/1 → 1/3 → 2/3), and the script reports use the same design.
+- Findings report for Sarvam's TTS team (`findings.html`, `FINDINGS.md`): 7 issues by severity, each with the request, what was heard, the clip and a suggested fix.
+- Sarvam 105B as director (`harness/direct.py`): it reads free-form stage directions in any language and picks the emotion and sound tags.
+  - First version wrote the script back and sometimes dropped a sentence. Now it only labels numbered lines, so it can't change a word.
+  - 171 of 210 cues right (81%, 10 takes each) on 10 scripts it was not tuned on; the rule fixer gets 1 of 21. After seeing the first unseen-script scores (47 of 63) we fixed our own code (speaker names mid-line, a second look that could undo good labels) and one typo in our answer key; the prompt stayed the same.
+  - In audio on one scene: rules only, every direction read aloud (0 of 1). Directed, none read aloud (2 of 4).
+- Fixed a blind spot this exposed: `try_script.py` had passed a clip that read "(leaning in, voice dropping)" aloud, because it only knew one-word directions.
+- Document AI reader (`harness/read_doc.py`): takes a script from a PDF, a photo or a Word file, and drops page numbers and headers. 6 of 6 made-up test files came back exactly. A photographed note went from page to checked audio with 6 of 6 lines passing.
+- Two fixes that came out of it: Indian-language speaker names (`मीरा:`) are no longer spoken, and a direction like (hushed) now holds for the rest of its line.
+- Rescoring the director gave 46 to 53 of 63 across 3-take runs, so one run was not enough. The unseen scripts now get 10 takes each, and that is the number we publish.
+- **Found that our own emotion check was weak, and replaced it.** While planning automatic retakes, we ran untagged lines through the check as a control. For happy, angry and sad they passed 42% of the time (60 of 144 on new lines), because one tagged take was compared with one untagged take and the voice varies a lot between takes.
+  - New check (`harness/noise.py`): several untagged takes per line, changes measured in units of normal variation, cutoffs set for about 5% false alarms. 205 more untagged clips recorded for the main run.
+  - A first set of cutoffs let 5 of 40 untagged takes through on short lines, so short lines were added to the calibration. Then we scored it on ten new lines: 3 of 80 untagged takes pass; whisper and shout pass 32 of 32; angry 7, happy 4 and sad 1 of 16.
+  - Corrected numbers: one-sentence whispers 41 of 42 (was 35), emotion takes 16 of 48 (was 31), demo steps 0/1, 0/3, 2/3 (was 0/1, 1/3, 2/3), directed scene 1 of 4 (was 2), photographed note 4 of 6 (was 6). The day 1 and day 2 entries above keep the old numbers.
+  - Retakes (`--retakes`) work but did not raise any demo score, so they are off by default.

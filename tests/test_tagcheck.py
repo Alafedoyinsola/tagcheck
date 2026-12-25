@@ -3,6 +3,7 @@
     python tests/test_tagcheck.py        (or: python -m pytest tests)
 """
 import json
+import math
 import shutil
 import subprocess
 import sys
@@ -12,8 +13,11 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "harness"))
 
 import cases  # noqa: E402
+import direct as D  # noqa: E402
+import findings  # noqa: E402
 import fix as F  # noqa: E402
 import lint  # noqa: E402
+import read_doc as RD  # noqa: E402
 import textscore as T  # noqa: E402
 
 
@@ -41,6 +45,39 @@ def test_tag_leak_found_and_not_found():
     assert T.leaked_tags("<happy> We won!", "We won!", "happy we won") == ["happy"]
     assert T.leaked_tags("<happy> I am happy!", "I am happy!", "i am happy") == []
     assert T.leaked_tags("<whisper> Shh.", "Shh.", "व्हिस्पर श") == ["whisper"]
+
+
+def _voice(loud=-20.0, voiced=0.7, secs=2.0, pitch=200.0, move=30.0):
+    return dict(loudness_db=loud, voiced_ratio=voiced, speech_s=secs, pitch_hz=pitch, pitch_spread_hz=move)
+
+
+def test_emotion_check_ignores_normal_variation():
+    import noise as N
+    plain = [_voice(-20.3), _voice(-19.7, pitch=205), _voice(-20.1, pitch=196), _voice(-19.9, secs=2.1)]
+    for emo in ("whisper", "shout", "angry", "happy", "sad", "fear"):
+        assert not N.check(emo, _voice(), plain)["met"], emo
+    assert N.check("whisper", _voice(-28, 0.3), plain)["met"]
+    assert N.check("shout", _voice(-15, pitch=260), plain)["met"]
+    assert not N.check("shout", _voice(-28, 0.3), plain)["met"]  # a big change the wrong way
+    assert N.check("whisper", _voice(-28), plain[:1]) is None  # one untagged take says nothing about variation
+
+
+def test_more_tries_need_a_stronger_take():
+    import noise as N
+    for emo, cuts in N.load()["cutoffs"].items():
+        assert cuts == sorted(cuts) and len(cuts) == N.MAX_TRIES and cuts[-1] > cuts[0], emo
+
+
+def test_noise_cutoffs_rarely_pass_untagged_takes():
+    import noise as N
+    import random
+    rng = random.Random(3)
+    groups = [[_voice(-20 + rng.gauss(0, .5), .7 + rng.gauss(0, .03), 2 * math.exp(rng.gauss(0, .08)), 200 * math.exp(rng.gauss(0, .06)),
+                      30 * math.exp(rng.gauss(0, .25))) for _ in range(5)] for _ in range(60)]
+    out = N.measure(groups)
+    for emo in out["cutoffs"]:
+        s = N.plain_strengths(emo, groups, out["sd"])
+        assert sum(x > out["cutoffs"][emo][0] for x in s) / len(s) <= 0.05, emo
 
 
 def test_strip_tags():
@@ -138,9 +175,117 @@ def test_fixer_mappings():
 
 
 def test_every_split_whisper_matches_the_sweep_format():
-    # The fixer's output for a whisper paragraph is what passed 35 of 42 times: one sentence, one tag.
+    # The fixer's output for a whisper paragraph is what passed 41 of 42 times: one sentence, one tag.
     for r in F.fix("<whisper> " + cases.EMOTION_LINES["en"]["whisper"])["requests"]:
         assert r.startswith("<whisper> ") and lint.sentences(r) == 1
+
+
+# --- findings report (uses the published results in docs/) -----------------
+
+def test_findings_are_built_from_results():
+    res = json.loads((ROOT / "docs/results.json").read_text(encoding="utf-8"))
+    iss, works = findings.issues(res)
+    assert iss and iss[0]["sev"] == "High"
+    for i in iss:
+        for e in i["evidence"]:
+            assert e and e["sent"] and e["heard"] is not None, i["title"]
+            assert e["clip"].startswith("audio/") and (ROOT / "docs" / e["clip"]).exists(), e["clip"]
+    assert works
+
+
+def test_findings_markdown_stays_clean(tmp=ROOT / "runs" / "_test_findings.md"):
+    res = json.loads((ROOT / "docs/results.json").read_text(encoding="utf-8"))
+    tmp.parent.mkdir(exist_ok=True)
+    findings.write_md(res, tmp)
+    text = tmp.read_text(encoding="utf-8")
+    tmp.unlink()
+    assert "Sarvam's latest TTS model" in text
+    env = ROOT / ".env"
+    model = next((ln.split("=", 1)[1].strip() for ln in env.read_text(encoding="utf-8").splitlines()
+                  if ln.startswith("TTS_MODEL=")), "") if env.exists() else ""
+    for banned in filter(None, (model.lower(), "@gmail")):
+        assert banned not in text.lower(), "private name in FINDINGS.md"
+
+
+# --- Sarvam 105B as director (scripted answers, no API) --------------------
+
+SCENE = "MAYA: (leaning in) Don't look now. RAVI: *giggles* She heard us on 3/11!"
+
+
+class Scripted:
+    """Stands in for the API: gives back prepared answers in order."""
+    def __init__(self, *answers):
+        self.answers = list(answers)
+
+    def chat(self, messages, schema, temperature=0):
+        a = self.answers.pop(0)
+        return a if isinstance(a, str) else json.dumps(
+            {"lines": [dict(n=i, cue="c", emotion=e, sound=s) for i, (e, s) in enumerate(a, 1)]})
+
+
+def test_director_uses_labels_and_keeps_every_word():
+    out = D.direct(Scripted([("whisper", "none"), ("happy", "LAUGH")]), SCENE)
+    assert out["source"] == "sarvam-105b" and not out["rejected"]
+    assert out["requests"] == ["<whisper> Don't look now.", "<happy> [LAUGH] She heard us on 3 November!"]
+    assert out["removed"] == ["MAYA:", "(leaning in)", "RAVI:", "*giggles*"]
+
+
+def test_director_never_loses_a_word():
+    for c in json.loads((ROOT / "tests/direct_scripts.json").read_text(encoding="utf-8")):
+        units, trailing = D.cut(c["script"])
+        whole = " ".join(" ".join(u["cues"] + [u["text"]]) for u in units) + " " + " ".join(trailing)
+        assert T.normalize(whole) == T.normalize(c["script"]), c["id"]
+
+
+def test_director_rejects_bad_answers_and_falls_back():
+    skipped = [("whisper", "none")]
+    out = D.direct(Scripted(skipped, "not json", [("excited", "none"), ("happy", "none")]), SCENE)
+    assert out["source"] == "rules" and len(out["rejected"]) == 3
+    assert out["requests"] == F.fix(SCENE)["requests"]
+
+
+def test_director_second_look_only_fills_gaps():
+    out = D.direct(Scripted([("whisper", "none"), ("none", "none")], [("none", "none"), ("happy", "LAUGH")]), SCENE)
+    assert [r.split()[0] for r in out["requests"]] == ["<whisper>", "<happy>"]
+
+
+def test_director_keeps_author_tags_and_asides():
+    out = D.direct(Scripted([("happy", "none"), ("none", "none")]), "<sad> Meet me (by the lake) at noon. [SIGH] Goodbye.")
+    assert out["requests"] == ["<sad> Meet me (by the lake) at noon.", "<sad> [SIGH] Goodbye."]
+    assert out["removed"] == []
+
+
+def test_direction_holds_for_its_line():
+    out = D.direct(Scripted([("whisper", "none"), ("none", "none"), ("none", "none")]),
+                   "(hushed) It's me. I can't talk.\nThe shop is open.")
+    assert out["requests"] == ["<whisper> It's me.", "<whisper> I can't talk.", "The shop is open."]
+
+
+# --- reading a page (saved Document AI answers, no API) --------------------
+
+def test_pages_read_back_exactly():
+    want = json.loads((ROOT / "tests/pages/expected.json").read_text(encoding="utf-8"))
+    for row in json.loads((ROOT / "docs/read_eval.json").read_text(encoding="utf-8")):
+        script, _ = RD.to_script(row["blocks"])
+        assert script == want[row["page"]]["script"], row["page"]
+
+
+def test_page_furniture_is_left_out_and_listed():
+    script, left = RD.to_script([
+        {"layout_tag": "header", "text": "DRAFT 2"}, {"layout_tag": "paragraph", "text": "- 4 -"},
+        {"layout_tag": "paragraph", "text": "**MAYA:** \\*sighs\\* I waited\nall day."},
+        {"layout_tag": "table", "text": "<table><tr><th>Speaker</th><th>Line</th></tr><tr><td>Ravi</td><td>Sorry.</td></tr></table>"}])
+    assert script == "MAYA: *sighs* I waited all day.\nRavi: Sorry." and left == ["DRAFT 2", "- 4 -"]
+
+
+def test_indian_speaker_names_are_not_spoken():
+    out = D.direct(Scripted([("sad", "none")]), "मीरा: (रोते हुए) मुझे माफ़ कर दो।")
+    assert out["requests"] == ["<sad> मुझे माफ़ कर दो।"] and out["removed"][0] == "मीरा:"
+
+
+def test_directions_heard_as_words_are_caught():
+    assert D.spoken_directions(SCENE, "Maya, leaning in, don't look now.") == ["MAYA:", "(leaning in)"]
+    assert D.spoken_directions("<whisper> Don't look now.", "Don't look now.") == []
 
 
 # --- the browser copy must say the same thing -----------------------------

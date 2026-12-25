@@ -21,6 +21,33 @@ def pct(a, b):
     return f"{round(100 * a / b)}%" if b else "n/a"
 
 
+def control():
+    """Results on lines the emotion check was not tuned on (noise_eval.py), or None."""
+    f = Path(__file__).resolve().parent.parent / "docs" / "noise_eval.json"
+    return json.loads(f.read_text(encoding="utf-8"))["summary"] if f.exists() else None
+
+
+def control_html():
+    c = control()
+    if not c:
+        return ""
+    def share(a, n):
+        return f"<b>{a}/{n}</b> <small>({pct(a, n)})</small>"
+    rows = "".join(f"<tr><td><code>&lt;{E(k)}&gt;</code></td><td>{share(a['tagged_pass'], a['tagged'])}</td><td>{share(a['no_tag_pass'], a['no_tag'])}</td>"
+                   f"<td>{share(a['old_no_tag_pass'], a['old_no_tag'])}</td></tr>"
+                   for k, a in sorted(c.items(), key=lambda kv: -kv[1]["tagged_pass"]) if k != "all")
+    a = c["all"]
+    weak = [c[k] for k in ("happy", "angry", "sad")]
+    old = pct(sum(x["old_no_tag_pass"] for x in weak), sum(x["old_no_tag"] for x in weak))
+    return f"""<section class=block id=control><div class=kicker>Checking the checker</div><h2>Would a line with no tag pass, too?</h2>
+<p class=intro>The voice never says a line the same way twice. Our first emotion check compared a tagged take with one untagged take, and for happy, angry and sad,
+untagged lines passed it {old} of the time. So we replaced it. A tagged take now has to stand out from several untagged takes by more than the voice varies
+on its own. On ten new lines in English and Hindi, untagged takes pass {a['no_tag_pass']} of {a['no_tag']} times.</p>
+<div class=card><div class=tablewrap><table><tr><th>Tag</th><th>Tagged takes that pass</th><th>Untagged takes that pass</th><th>Untagged, our old check</th></tr>{rows}</table></div></div>
+<p class=notice>&lt;whisper&gt; and &lt;shout&gt; are unmistakable. The others often sound no different to our measures, which see loudness, pitch, pace and breathiness, not
+acting. A person may still hear the emotion, so listen too. <a href='noise_eval.json'>Every score</a>.</p></section>"""
+
+
 def verdicts(res):
     R = res["results"]
     takes = lambda grp: [t for r in R.values() if r["case"]["group"] in grp for t in r["takes"] if _ok(t)]
@@ -34,8 +61,9 @@ def verdicts(res):
 
     emo = [t for t in takes(("emotion",)) if t.get("emotion_check")]
     met = sum(t["emotion_check"]["met"] for t in emo)
-    v["emotion_works"] = ("Holds" if met / max(len(emo), 1) >= 0.8 else "Mixed" if met / max(len(emo), 1) >= 0.5 else "Fails",
-                          f"{met} of {len(emo)} emotion takes moved the delivery the expected way vs the untagged twin ({pct(met, len(emo))}).")
+    v["emotion_works"] = ("Holds" if met / max(len(emo), 1) >= 0.8 else "Mixed" if met else "Fails",
+                          f"{met} of {len(emo)} emotion takes moved the delivery the expected way by more than the voice varies on its own ({pct(met, len(emo))}). "
+                          "Shout and whisper stand out clearly; the others often do not, at least to our measures.")
 
     per_tag = {}
     for r in R.values():
@@ -47,10 +75,13 @@ def verdicts(res):
                     a[1] += 1
     ranked = sorted(per_tag.items(), key=lambda kv: -kv[1][0] / max(kv[1][1], 1))
     top3 = {k for k, _ in ranked[:3]}
-    v["reliable"] = ("Inconclusive",
-                     ("Pass rate per tag over our takes: " + ", ".join(f"{k} {a}/{n}" for k, (a, n) in ranked)
-                      + ". Each tag has its own rule (fear, confused and lust only need 'some change'), so rates are not"
-                      " strictly comparable. Listen to the clips.") if ranked else "No takes.")
+    ctl = control()
+    v["reliable"] = ("Mixed" if ctl else "Inconclusive",
+                     ("Takes with a clear change, per tag: " + ", ".join(f"{k} {a}/{n}" for k, (a, n) in ranked) + "."
+                      + (" On new, shorter lines: " + ", ".join(f"{k} {a['tagged_pass']}/{a['tagged']}" for k, a in
+                         sorted(ctl.items(), key=lambda kv: -kv[1]["tagged_pass"]) if k != "all")
+                         + ". Shout is reliable; happy and angry are not." if ctl else "")
+                      + " Our measures can miss an emotion a person would hear.") if ranked else "No takes.")
 
     snd = [t for t in takes(("sound",)) if t.get("sound_check")]
     heard = sum(t["sound_check"]["heard_something"] for t in snd)
@@ -92,8 +123,8 @@ def verdicts(res):
         clear = [v for v in ranking if v["met"] / max(v["n"], 1) >= 0.5]
         met = sum(a["met"] for a in ranking)
         n = sum(a["n"] for a in ranking)
-        v["voices_whisper"] = ("Holds" if clear and len(clear) < len(ranking) else "Mixed" if passed else "Fails",
-                               f"{len(clear)} of {len(ranking)} soft voices whispered clearly in at least half their takes "
+        v["voices_whisper"] = ("Holds" if clear else "Mixed" if passed else "Fails",
+                               f"{len(clear)} of {len(ranking)} soft voices whispered in at least half their takes "
                                f"({met} of {n} takes overall), but strength varied: voiced share fell by "
                                f"{-ranking[0]['voiced']:.2f} for {ranking[0]['voice']} and by {-ranking[-1]['voiced']:.2f} "
                                f"for {ranking[-1]['voice']}.")
@@ -103,7 +134,7 @@ def verdicts(res):
         m, n = v.pop("_whisper_short")
         ml = sum(t["emotion_check"]["met"] for t in whisper_long)
         v["fade"] = (v["fade"][0], v["fade"][1] + f" Whisper passed in {m} of {n} one-sentence takes (voice sweep) "
-                     f"but only {ml} of {len(whisper_long)} three-sentence takes.")
+                     f"and {ml} of {len(whisper_long)} three-sentence takes, judged on their opening words.")
     v.pop("_whisper_short", None)
 
     langs = [r for r in R.values() if r["case"]["group"] == "language"]
@@ -133,7 +164,7 @@ def voice_ranking(res):
         a["loud"] = round(sum(a["loud"]) / len(a["loud"]), 2)
         a["voiced"] = round(sum(a["voiced"]) / len(a["voiced"]), 3)
         out.append(a)
-    return sorted(out, key=lambda a: (-a["met"] / max(a["n"], 1), a["voiced"], a["loud"]))
+    return sorted(out, key=lambda a: (a["voiced"], a["loud"]))  # strongest whisper first
 
 
 
@@ -284,14 +315,12 @@ def headline(res):
               or r["case"]["id"].startswith("lang_") and r["case"].get("emotion") for t in r["takes"] if _ok(t)]
     snd = [t for r in R.values() if r["case"]["group"] == "sound" for t in r["takes"] if _ok(t) and t.get("sound_check")]
     sweep = [t for r in R.values() if r["case"]["group"] == "voice_sweep" for t in r["takes"] if _ok(t) and t.get("emotion_check")]
-    long_w = [t for r in R.values() if r["case"]["group"] == "emotion" and r["case"].get("emotion") == "whisper"
-              for t in r["takes"] if _ok(t) and t.get("emotion_check")]
     langs = {r["case"]["lang"] for r in R.values() if r["case"]["group"] == "language" and _ok(r["takes"][0])}
     out = [(sum(leaked(t) for t in tagged), len(tagged), "tags read aloud", "across every tagged clip, by word match and Sarvam Prism"),
            (sum(t["sound_check"]["heard_something"] for t in snd), len(snd), "sound tags on cue", "a new, audible gap right where the tag sits")]
     if sweep:
         out.append((sum(t["emotion_check"]["met"] for t in sweep), len(sweep), "one-sentence whispers landed",
-                    f"vs {sum(t['emotion_check']['met'] for t in long_w)} of {len(long_w)} in three-sentence lines"))
+                    "clearly beyond how much the same voice varies with no tag"))
     out.append((len(langs), None, "languages round-tripped", "text by Sarvam Translate, heard back by Saaras"))
     return out
 
@@ -366,7 +395,8 @@ def write(res, run_dir, out_name="report.html", note="", demo=False):
             return ""
         d = ec["deltas"]
         return (f"<b>{'met' if ec['met'] else 'not met'}</b><br><small>{E(ec['expected'])}<br>"
-                f"loud {d['loudness_db']:+} dB, pitch {d['pitch_pct']:+}%, pace {d['speech_time_pct']:+}%, voiced {d['voiced_ratio']:+}</small>")
+                f"strength {ec['strength']} (needs {ec['cutoff']})<br>"
+                f"loud {d['loudness_db']:+} dB, pitch {d['pitch_pct'] or 0:+}%, time {d['speech_time_pct'] or 0:+}%, voiced {d['voiced_ratio']:+}</small>")
 
     def snd_fmt(c, t):
         s = t.get("sound_check") or {}
@@ -404,26 +434,27 @@ def write(res, run_dir, out_name="report.html", note="", demo=False):
             f"<span class=num><b>{a['met']}/{a['n']}</b> &middot; {a['loud']:+} dB</span></div>" for i, a in enumerate(rk))
         bars = (f"<section class=block id=voices><div class=kicker>Voices</div><h2>Which voices actually whisper?</h2>"
                 f"<p class=intro>The docs' seven soft and whisper-like voices, each saying one sentence with and without &lt;whisper&gt;, "
-                f"in English and Hindi, three takes each. A take passes if it is 3 dB quieter or clearly less voiced than the same voice "
-                f"untagged. The bar shows how far the voiced share fell, so a longer bar means more breath and less voice.</p>"
+                f"in English and Hindi, three takes each. A take passes if it is quieter or breathier than six untagged takes by more "
+                f"than that voice varies on its own. The bar shows how far the voiced share fell, so a longer bar means more breath and less voice.</p>"
                 f"<div class='card bars'>{bars}</div></section>")
 
     hl = headline(res)
     whisper_rate = f"{hl[2][0]} of {hl[2][1]}" if rk and len(hl) == 4 else "most"
     pairs = featured_pairs(res)
     links = [("Findings", "#findings"), ("Studio", "#studio"), ("Hear it", "#hear"), ("Voices", "#voices"),
-             ("Listen", "#listen"), ("Every clip", "#clips")]
+             ("Control", "#control"), ("Listen", "#listen"), ("Every clip", "#clips")]
     if demo:
-        links.append(("Demo", "demo.html"))
+        links += [("Demo", "demo.html"), ("For Sarvam", "findings.html")]
     dry = ("<div class=dry>DRY RUN: synthetic tones and fake transcripts, not real model output. "
            "For testing the pipeline only.</div>") if res["dry_run"] else ""
-    demo_btn = "<a class=btn href='demo.html'>See a script fixed &rarr;</a>" if demo else ""
+    demo_btn = ("<a class=btn href='demo.html'>See a script fixed &rarr;</a>"
+                "<a class=btn href='findings.html'>Findings for Sarvam's team</a>") if demo else ""
 
     doc = f"""{head_html("TagCheck: Sarvam's latest TTS model, tested")}{nav_html(links)}<main class=wrap>{dry}
 <section class=hero><div class=eyebrow>Beta test &middot; Sarvam's latest TTS model</div>
 <h1>We tested every promise in the docs.</h1>
 <p class=lede>TagCheck sends each tag claim through a round trip: the model speaks, Saaras listens back, Sarvam Prism judges,
-and every clip is compared with the same words untagged. Then it turns what it learned into a checker and fixer you can use before you spend credits.</p>
+and each emotion is compared with the same words untagged. Then it turns what it learned into a checker and fixer you can use before you spend credits.</p>
 <div class=cta><a class='btn primary' href='#studio'>Check a script</a>{demo_btn}<a class=btn href='{GITHUB}'>Code on GitHub</a></div>
 <div class=stats>{stats}</div>
 <p class=notice>{n_clips} clips, {chars:,} characters sent, {len(v)} claims. All voices are AI-generated. {note}</p></section>
@@ -448,6 +479,7 @@ supported tags, writes dates in words and splits it into one-sentence requests, 
 <p class=intro>Same voice, same words, with and without the tag. These are the strongest pairs in the run; the full tables below have every take.</p>
 <div class=ab>{pairs}</div></section>''' if pairs else ''}
 {bars}
+{control_html()}
 
 <section class=block id=listen><div class=kicker>Your ears</div><h2>Listen and judge</h2>
 <p class=intro>Measurements are not ears. Under every clip in the tables below you can answer <i>Does it do what the text asks?</i> Your answers

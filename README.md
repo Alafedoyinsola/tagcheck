@@ -4,9 +4,13 @@
 
 Built for the Sarvam AI Year-End Hackathon, Beta Testers track.
 
-**Live report with every clip: https://alafedoyinsola.github.io/tagcheck/** (204 clips, verdict per claim, all voices AI-generated)
+**Live report with every clip: https://alafedoyinsola.github.io/tagcheck/** (409 clips, verdict per claim, all voices AI-generated)
 
 Sarvam's latest TTS model performs a script: you add emotion tags such as `<whisper>` or `<happy>` and sound tags such as `[LAUGH]`. Its docs make specific claims, for example "tags are not spoken", "whisper fades in long requests" and "happy, angry and shout are the most reliable". TagCheck turns each claim into test cases, runs them through a round trip and writes one report with a verdict per claim, the numbers behind it, and every clip so you can listen.
+
+## For Sarvam's TTS team
+
+[**Beta findings**](https://alafedoyinsola.github.io/tagcheck/findings.html) ([Markdown](FINDINGS.md)): 8 issues, ranked by severity, each with the exact request, what Saaras heard, the API's `warnings`, a clip and a suggested fix. The top one: SSML, closing sound tags and unknown sound tags are spoken aloud with an empty `warnings` list. The newest: happy, angry and sad often sound no different from an untagged line.
 
 ## How it works
 
@@ -16,7 +20,7 @@ text with tags ──► Sarvam TTS (Bulbul) ──► audio
           Saaras speech to text (verbatim, word timestamps) ◄┘
                                           │
      words: CER / WER vs what we sent     │   audio: loudness, pitch, pace, voicing
-     Sarvam Prism: same meaning? tag read aloud? how wrong?   vs an untagged twin
+     Sarvam Prism: same meaning? tag read aloud? how wrong?   vs several untagged takes
                                           ▼
                      report.html: verdict per claim + clips
 ```
@@ -26,14 +30,34 @@ text with tags ──► Sarvam TTS (Bulbul) ──► audio
 | Bulbul (latest TTS model) | Makes every clip |
 | Saaras | Hears every clip back, with word timings |
 | Sarvam Prism | Judges each transcript: same meaning (probability), how far off (score), tag read aloud (probability) |
+| Sarvam 105B | Reads free-form stage directions in a script and picks the emotion and sound tags |
+| Document AI | Reads the script from a PDF, a photo or a Word file |
 | Sarvam Translate | Writes the test lines for the 9 languages we can't write ourselves |
+
+**Indian languages (11):** English (en-IN), Hindi (hi-IN), Bengali (bn-IN), Gujarati (gu-IN), Kannada (kn-IN), Malayalam (ml-IN), Marathi (mr-IN), Odia (od-IN), Punjabi (pa-IN), Tamil (ta-IN) and Telugu (te-IN). Each one is spoken by the TTS model, neutral and with `<happy>`, and heard back by Saaras. The emotion, fade and date tests run in English and Hindi, and the fixer writes dates in English or Hindi month names.
+
+## Would a line with no tag pass, too?
+
+The voice never says a line the same way twice. Our first emotion check compared a tagged take with **one** untagged take. When we ran untagged lines through it as a control, they passed 42% of the time for happy, angry and sad. So we threw that check out.
+
+Now a tagged take has to stand out from several untagged takes by more than the voice varies on its own (`harness/noise.py`), with cutoffs set so that about 5% of untagged takes would pass. Scored on ten new lines, two voices each, four takes per voice:
+
+| Tag | Tagged takes that pass | Untagged takes that pass | Untagged, old check |
+| --- | --- | --- | --- |
+| `<whisper>` | 16 of 16 | 2 of 16 | 0 of 48 |
+| `<shout>` | 16 of 16 | 0 of 16 | 3 of 48 |
+| `<angry>` | 7 of 16 | 1 of 16 | 14 of 48 |
+| `<happy>` | 4 of 16 | 0 of 16 | 22 of 48 |
+| `<sad>` | 1 of 16 | 0 of 16 | 24 of 48 |
+
+Whisper and shout are unmistakable. The others often sound no different to our measures (loudness, pitch, pace, breathiness), though a person may still hear the emotion. This lowered several of our own demo scores, and we published the lower ones. [Every score](docs/noise_eval.json); reproduce it with `python harness/noise_eval.py`.
 
 ## What it tests
 
 | Claim from the docs | How TagCheck tests it |
 | --- | --- |
 | Tags are not spoken | Looks for tag words in the transcript (word match + Prism, any script) |
-| An emotion tag sets the performance | Tagged line vs the same words untagged: loudness, pitch, pace, voiced share |
+| An emotion tag sets the performance | Tagged line vs six untagged takes: loudness, pitch, pace, voiced share |
 | Happy, angry and shout are the most reliable | 3 takes per tag, success rate per tag |
 | A sound tag is heard where it is placed | Word timestamps: is there a new, audible gap at the tag? |
 | Unsupported tags are read as words | `[YAWN]`, `[/LAUGH]`, SSML, `(whispering)`, `<excited>` |
@@ -55,9 +79,9 @@ python harness/lint.py -f script.txt --json   # exit code 1 on errors, for CI
 
 ### Fix it, then prove the fix
 
-`fix.py` rewrites the script so the checker has nothing left to flag. It maps stage directions and unknown tags to the nearest supported tag (`(whispering)` → `<whisper>`, `<excited>` → `<happy>`, `[CHUCKLE]` → `[LAUGH]`), removes SSML and closing tags, writes dates in words, and splits the result into requests: one sentence per request after an emotion tag, the format that passed 35 of 42 whisper takes. When a whisper is involved, it also says which voice to use, based on the voice sweep.
+`fix.py` rewrites the script so the checker has nothing left to flag. It maps stage directions and unknown tags to the nearest supported tag (`(whispering)` → `<whisper>`, `<excited>` → `<happy>`, `[CHUCKLE]` → `[LAUGH]`), removes SSML and closing tags, writes dates in words, and splits the result into requests: one sentence per request after an emotion tag, the format that passed 41 of 42 whisper takes. When a whisper is involved, it also says which voice to use, based on the voice sweep.
 
-`try_script.py` then round-trips **your** script. It speaks every request, has Saaras listen back, checks with Prism that no tag was read aloud, and compares each emotion request with the same words untagged:
+`try_script.py` then round-trips **your** script. It speaks every request, has Saaras listen back, checks with Prism that no tag was read aloud, and compares each emotion request with four untagged takes of the same words. `--retakes 3` records a failed line again, up to three more times, with a stricter bar so that extra tries can't win by luck. It did not raise the score of any of our demo scripts, so it is off by default:
 
 ```bash
 python harness/fix.py "<excited>We won! (whispering) Don't tell anyone. Party on 3/11 [chuckle][/LAUGH]."
@@ -69,10 +93,34 @@ python harness/try_script.py "<excited>We won! ..." --voice roopa_hi_narration
 | | Requests passing | Heard |
 | --- | --- | --- |
 | As written | 0 of 1 | "...the final, **whispering**, do not tell anyone yet. The party is on **three by eleven**. **Chuckle by**." |
-| Fixed by TagCheck | 1 of 3 | No tag read aloud; the whispers came out weak with the default voice |
+| Fixed by TagCheck | 0 of 3 | No tag read aloud, but no emotion stood out with the default voice |
 | Fixed, soft voice | 2 of 3 | Both whispers landed; the happy line came out flat with the narration voice |
 
-The same checker and fixer run in the browser at the top of the [live report](https://alafedoyinsola.github.io/tagcheck/#check). The report also has a **listen and judge** mode: answer "does it do what the text asks?" under any clip, and see how often your ear agrees with TagCheck's automatic checks.
+### Let Sarvam 105B read the stage directions
+
+Rules can turn `(whispering)` into `<whisper>`. They can't read `(leaning in, voice dropping)`, `*slams the table*` or a direction in Tamil, so the model says those words aloud. `direct.py` gives the script to Sarvam 105B:
+
+```bash
+python harness/direct.py -f script.txt                     # see the tags it picks
+python harness/try_script.py -f script.txt --direct        # pick, speak, listen back, check
+python harness/direct_eval.py                              # score it on 20 scripts
+```
+
+- **It can't change your words.** Code cuts the script into numbered lines and the model only labels them (emotion, sound). Our first version let the model write the script back, and it sometimes dropped a sentence.
+- **Every label is checked.** Unknown tags or a missing line are rejected and asked for again; if nothing passes, you get the rule fixer's version and are told so.
+- **Scored on scripts it was not tuned on:** 171 of 210 cues right (81%) over 10 scripts in 5 languages, 10 takes each. The rule fixer alone gets 1 of 21. It is weakest on hushed directions in Marathi and Hinglish (3 of 20). Answers vary between runs, so read the tags before you spend credits. [Every answer](docs/direct_eval.json).
+- **Heard in the audio:** on [one scene](https://alafedoyinsola.github.io/tagcheck/demo.html#director), rules only had every direction read aloud (0 of 1 passed). Directed, none were, and 1 of 4 lines passed: the whisper landed, the other emotions did not stand out with that voice.
+
+### Start from a PDF or a photo
+
+```bash
+python harness/read_doc.py page.jpg --lang hi --kind handwritten      # just read it
+python harness/try_script.py -f scene.pdf --direct                    # read, pick tags, speak, check
+```
+
+Document AI reads the page. `read_doc.py` then leaves out page numbers and running headers (and lists them), turns screenplay name lines and two-column tables into `NAME: line`, and joins lines the page width broke. All 6 test files came back exactly as written: a screenplay PDF, a table, a tilted note in a handwriting-style font, and Hindi, Tamil and Bengali pages. They are clean, made-up pages and none is real handwriting, so check a real photo before you spend credits. In audio, [the note](https://alafedoyinsola.github.io/tagcheck/demo.html#photo) passed 4 of 6 lines; one happy and one sad line did not stand out.
+
+The same checker and fixer run in the browser at the top of the [live report](https://alafedoyinsola.github.io/tagcheck/#studio). The report also has a **listen and judge** mode: answer "does it do what the text asks?" under any clip, and see how often your ear agrees with TagCheck's automatic checks.
 
 ## Run it
 
@@ -95,12 +143,17 @@ Open `runs/day1/report.html`. Clips and API answers are cached in `runs/<name>/c
 ## Files
 
 - `harness/cases.py`: every test case, each linked to the claim it tests
-- `harness/sarvam.py`: REST client for TTS, STT, Prism and Translate
+- `harness/sarvam.py`: REST client for TTS, STT, Prism, Translate, Sarvam 105B and Document AI
 - `harness/audio.py`, `harness/textscore.py`: measurements
+- `harness/noise.py`: is a change bigger than normal variation? `harness/noise_eval.py` sets the cutoffs and scores them on new lines
 - `harness/run.py`: the round trip; `harness/report.py`: the HTML report
 - `harness/publish.py`: copies a run to `docs/` (report + MP3 clips) for GitHub Pages
 - `harness/lint.py`, `harness/fix.py`, `harness/web/lint.js`: the script checker and fixer, in Python and in the browser
 - `harness/try_script.py`: round-trip test for your own script
+- `harness/read_doc.py`: script from a PDF, photo or Word file; `harness/read_eval.py` and `tests/pages/` check it
+- `harness/direct.py`: Sarvam 105B picks the tags; `harness/direct_eval.py` and `tests/direct_scripts.json` score it
+- `VIDEO.md`: shot list for the demo video
+- `harness/findings.py`: the beta findings page and `FINDINGS.md`, generated from the results
 - `tests/test_tagcheck.py`: offline tests for scoring and the checker
 - `PROGRESS.md`: daily build log
 

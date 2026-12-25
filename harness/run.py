@@ -16,6 +16,7 @@ import json
 import os
 import re
 import sys
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -23,6 +24,7 @@ sys.path.insert(0, str(HERE))
 
 import audio  # noqa: E402
 import cases as C  # noqa: E402
+import noise as N  # noqa: E402
 import textscore as T  # noqa: E402
 from sarvam import SarvamError, save_json  # noqa: E402
 
@@ -119,35 +121,6 @@ def run_case(client, case, cache, dry, take=0):
     return rec, wav
 
 
-# Heuristic: did the tag move the delivery in the direction you'd expect?
-def emotion_check(emo, f, b):
-    if not f or not b:
-        return None
-    d_loud = f["loudness_db"] - b["loudness_db"]
-    d_voiced = f["voiced_ratio"] - b["voiced_ratio"]
-    d_dur = (f["speech_s"] - b["speech_s"]) / max(b["speech_s"], 0.01)
-    p, bp = f.get("pitch_hz"), b.get("pitch_hz")
-    d_pitch = (p - bp) / bp if p and bp else 0.0
-    s, bs = f.get("pitch_spread_hz"), b.get("pitch_spread_hz")
-    d_spread = (s - bs) / bs if s and bs else 0.0
-    deltas = {"loudness_db": round(d_loud, 2), "voiced_ratio": round(d_voiced, 3),
-              "speech_time_pct": round(100 * d_dur, 1), "pitch_pct": round(100 * d_pitch, 1),
-              "pitch_spread_pct": round(100 * d_spread, 1)}
-    rules = {
-        "whisper": (d_loud <= -3 or d_voiced <= -0.15, "quieter by 3 dB or less voiced"),
-        "shout": (d_loud >= 2 or d_pitch >= 0.10, "louder by 2 dB or pitch up 10%"),
-        "angry": (d_loud >= 1.5 or d_spread >= 0.15, "louder by 1.5 dB or more pitch movement"),
-        "happy": (d_pitch >= 0.05 or d_spread >= 0.15, "pitch up 5% or more pitch movement"),
-        "sad": (d_dur >= 0.08 or d_pitch <= -0.05, "slower by 8% or pitch down 5%"),
-    }
-    if emo in rules:
-        ok, why = rules[emo]
-    else:
-        ok = abs(d_loud) >= 2 or abs(d_pitch) >= 0.08 or abs(d_dur) >= 0.10 or abs(d_spread) >= 0.20
-        why = "delivery changed: 2 dB, 8% pitch, 10% pace or 20% pitch movement"
-    return {"expected": why, "met": bool(ok), "deltas": deltas}
-
-
 SENT_RE = re.compile(r"(?<=[.!?\u0964])\s+")
 
 
@@ -209,12 +182,14 @@ def main():
     ap.add_argument("--dry-run", action="store_true")
     ap.add_argument("--only", default="", help="run only cases whose id starts with this")
     ap.add_argument("--takes", type=int, default=3, help="takes per emotion/sound case (docs: make 2-3 takes)")
+    ap.add_argument("--twins", type=int, default=6, help="untagged takes per emotion line, to measure normal variation")
     args = ap.parse_args()
 
     if args.dry_run:
         from fake import FakeSarvam
         client = FakeSarvam()
         args.name = "dry-run"
+        args.takes, args.twins = min(args.takes, 2), min(args.twins, 3)  # enough to test the pipeline, and quick
     else:
         from dotenv import load_dotenv
         from sarvam import Sarvam
@@ -232,9 +207,22 @@ def main():
         wanted |= {c["id"] for c in all_cases if c.get("part_of") in wanted}
         all_cases = [c for c in all_cases if c["id"] in wanted]
 
+    # One untagged take is not enough: the voice varies from take to take (see noise.py).
+    twins = {c["baseline"] for c in all_cases if c.get("emotion") and c.get("baseline")}
+
+    def takes_for(case):
+        if case["id"] in twins:
+            return args.twins
+        return args.takes if case["group"] in ("emotion", "sound", "voice_sweep") else 1
+
+    if not args.dry_run:  # fetch in parallel; the loop below then reads the cache
+        jobs = [(c, t) for c in all_cases for t in range(takes_for(c))]
+        with ThreadPoolExecutor(8) as pool:
+            list(pool.map(lambda j: run_case(client, j[0], cache, False, j[1]), jobs))
+
     results, wavs = {}, {}
     for i, case in enumerate(all_cases, 1):
-        takes = args.takes if case["group"] in ("emotion", "sound", "voice_sweep") else 1
+        takes = takes_for(case)
         recs = []
         for t in range(takes):
             rec, wav = run_case(client, case, cache, args.dry_run, t)
@@ -253,19 +241,24 @@ def main():
             ref, heard = T.strip_tags(case["spoken"]), rec["stt"]["transcript"]
             rec["cer"], rec["wer"] = T.cer(ref, heard), T.wer(ref, heard)
             rec["leaked_tags_wordmatch"] = T.leaked_tags(case["text"], case["spoken"], heard)
-            rec["first_sentence_audio"] = first_sentence_features(case, rec, wavs.get((cid, t)))
+
+    todo = [(r["case"], rec, wavs.get((cid, t))) for cid, r in results.items() for t, rec in enumerate(r["takes"])
+            if "error" not in rec and r["case"]["group"] in ("emotion", "voice_sweep", "language", "baseline", "fade")]
+    with ThreadPoolExecutor(4) as pool:
+        for (_, rec, _), f in zip(todo, pool.map(lambda j: first_sentence_features(*j), todo)):
+            rec["first_sentence_audio"] = f
 
     for cid, r in results.items():
         case = r["case"]
-        base = results.get(case.get("baseline", ""), {}).get("takes", [{}])[0]
+        plain = results.get(case.get("baseline", ""), {}).get("takes", [{}])
+        base = plain[0]
         for t, rec in enumerate(r["takes"]):
             if "error" in rec:
                 continue
             if case.get("emotion") and case["group"] != "fade_split":
                 # Docs: an emotion is strongest in its own sentence, so judge the first sentence.
-                rec["emotion_check"] = emotion_check(case["emotion"], rec.get("first_sentence_audio"),
-                                                     base.get("first_sentence_audio"))
-                rec["emotion_check_whole_clip"] = emotion_check(case["emotion"], rec.get("audio"), base.get("audio"))
+                rec["emotion_check"] = N.check(case["emotion"], rec.get("first_sentence_audio"),
+                                               [p.get("first_sentence_audio") for p in plain])
             if case["group"] == "sound":
                 rec["sound_check"] = sound_check(case, rec, wavs.get((cid, t)), base)
             if case["group"] == "fade":

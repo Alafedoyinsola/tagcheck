@@ -1,0 +1,167 @@
+[
+ {
+  "page": "screenplay.pdf",
+  "lang": "en",
+  "cer": 0.0,
+  "same_lines": true,
+  "script": "MAYA: (leaning in, voice dropping) Don't look now, but the judge is standing right behind you. Smile and keep walking.\nRAVI: (giggles nervously) She heard everything!\nMAYA: (slams the table) I told you to keep quiet!\nRAVI: (eyes wet) I really thought we had a chance on 3/11.",
+  "left_out": [
+   "THE JUDGE - DRAFT 2",
+   "1.",
+   "THE JUDGE - DRAFT 2",
+   "2."
+  ],
+  "blocks": [
+   {
+    "text": "THE JUDGE - DRAFT 2",
+    "layout_tag": "header",
+    "reading_order": 1
+   },
+   {
+    "text": "1.",
+    "layout_tag": "page-number",
+    "reading_order": 2
+   },
+   {
+    "text": "MAYA",
+    "layout_tag": "section-title",
+    "reading_order": 3
+   },
+   {
+    "text": "(leaning in, voice dropping)\nDon't look now, but the judge is\nstanding right behind you. Smile and\nkeep walking.",
+    "layout_tag": "paragraph",
+    "reading_order": 4
+   },
+   {
+    "text": "RAVI",
+    "layout_tag": "section-title",
+    "reading_order": 5
+   },
+   {
+    "text": "RAVI\n(giggles nervously)\nShe heard everything!",
+    "layout_tag": "paragraph",
+    "reading_order": 6
+   },
+   {
+    "text": "THE JUDGE - DRAFT 2",
+    "layout_tag": "header",
+    "reading_order": 1
+   },
+   {
+    "text": "2.",
+    "layout_tag": "page-number",
+    "reading_order": 2
+   },
+   {
+    "text": "MAYA",
+    "layout_tag": "section-title",
+    "reading_order": 3
+   },
+   {
+    "text": "(slams the table)\nI told you to keep quiet!",
+    "layout_tag": "paragraph",
+    "reading_order": 4
+   },
+   {
+    "text": "RAVI",
+    "layout_tag": "section-title",
+    "reading_order": 5
+   },
+   {
+    "text": "RAVI\n(eyes wet)\nI really thought we had a chance on\n3/11.",
+    "layout_tag": "paragraph",
+    "reading_order": 6
+   }
+  ]
+ },
+ {
+  "page": "hindi.png",
+  "lang": "hi",
+  "cer": 0.0,
+  "same_lines": true,
+  "script": "मीरा: (धीमी आवाज़ में) कोई हमारी बात सुन रहा है।\nअर्जुन: (गुस्से से) तुमने दरवाज़ा खुला क्यों छोड़ा?\nमीरा: (रोते हुए) मुझे माफ़ कर दो, मैं भूल गई थी।",
+  "left_out": [],
+  "blocks": [
+   {
+    "text": "मीरा: (धीमी आवाज़ में) कोई हमारी बात सुन रहा है।",
+    "layout_tag": "paragraph",
+    "reading_order": 1
+   },
+   {
+    "text": "अर्जुन: (गुस्से से) तुमने दरवाज़ा खुला क्यों छोड़ा?",
+    "layout_tag": "paragraph",
+    "reading_order": 2
+   },
+   {
+    "text": "मीरा: (रोते हुए) मुझे माफ़ कर दो, मैं भूल गई थी।",
+    "layout_tag": "paragraph",
+    "reading_order": 3
+   }
+  ]
+ },
+ {
+  "page": "tamil.png",
+  "lang": "ta",
+  "cer": 0.0,
+  "same_lines": true,
+  "script": "(மகிழ்ச்சியுடன்) நாம் வெற்றி பெற்றோம்!\n(சோகமாக) ஆனால் அப்பா இங்கே இல்லை.",
+  "left_out": [],
+  "blocks": [
+   {
+    "text": "(மகிழ்ச்சியுடன்) நாம் வெற்றி பெற்றோம்!\n\n(சோகமாக) ஆனால் அப்பா இங்கே இல்லை.",
+    "layout_tag": "paragraph",
+    "reading_order": 1
+   }
+  ]
+ },
+ {
+  "page": "bengali.png",
+  "lang": "bn",
+  "cer": 0.0,
+  "same_lines": true,
+  "script": "(ফিসফিস করে) শব্দ কোরো না।\n(চিৎকার করে) সবাই পালাও!",
+  "left_out": [],
+  "blocks": [
+   {
+    "text": "(ফিসফিস করে) শব্দ কোরো না।",
+    "layout_tag": "paragraph",
+    "reading_order": 1
+   },
+   {
+    "text": "(চিৎকার করে) সবাই পালাও!",
+    "layout_tag": "paragraph",
+    "reading_order": 2
+   }
+  ]
+ },
+ {
+  "page": "table.png",
+  "lang": "en",
+  "cer": 0.0,
+  "same_lines": true,
+  "script": "Nurse: (almost inaudible) He is finally asleep.\nAnil: (sobbing) Will he be all right?",
+  "left_out": [],
+  "blocks": [
+   {
+    "text": "<table><tr><td>Speaker</td><td>Line</td></tr><tr><td>Nurse</td><td>(almost inaudible) He is finally asleep.</td></tr><tr><td>Anil</td><td>(sobbing) Will he be all right?</td></tr></table>",
+    "layout_tag": "table",
+    "reading_order": 1
+   }
+  ]
+ },
+ {
+  "page": "note.jpg",
+  "lang": "en",
+  "cer": 0.0,
+  "same_lines": true,
+  "script": "Voicemail, take 2\n(hushed) Hi Amma, it's me. I can't talk for long.\n(excited) I got the job! I start on 5/1!\n*sighs* I just wish you were here to see it.",
+  "left_out": [],
+  "blocks": [
+   {
+    "text": "Voicemail, take 2\n\n(hushed) Hi Amma, it's me. I can't talk for long.\n(excited) I got the job! I start on 5/1!\n*sighs* I just wish you were here to see it.",
+    "layout_tag": "paragraph",
+    "reading_order": 1
+   }
+  ]
+ }
+]
