@@ -166,10 +166,10 @@ On 12 lines and 40 dubbed takes (English to Hindi and Tamil, Hindi to English, t
 | --- | --- |
 | Shouts still louder or higher than the untagged line | 20 of 20 |
 | Whispers still quieter | 20 of 20 |
-| Whispers still breathy | **8 of 20** |
+| Whispers that still measure as breathy | **8 of 20** |
 | Untagged lines that passed by chance | 2 of 60 |
 
-So the dub copies how loud a line is, but most whispers measure as quiet normal speech. We added the breathiness check after the first results looked too good; a second measure of voicing agreed with it. Prism was unsure about the words of 5 takes, and some of those may be Saaras mishearing the dub. This is a small test, so listen before you trust it. [Every take](docs/dub_eval.json); [listen](https://alafedoyinsola.github.io/tagcheck/demo.html#dub).
+So the dub copies how loud a line is, but by our measure most whispers lose their breathiness. One person then played the dubbed whispers on the demo page and still heard whispers, so that measure looks too strict for dubs: trust your ears over it. We added the breathiness check after the first results looked too good; a second measure of voicing agreed with it. Prism was unsure about the words of 5 takes, and some of those may be Saaras mishearing the dub. This is a small test, so listen before you trust it. [Every take](docs/dub_eval.json); [listen](https://alafedoyinsola.github.io/tagcheck/demo.html#dub).
 
 ### Start from a PDF or a photo
 

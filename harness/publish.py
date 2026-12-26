@@ -144,12 +144,13 @@ def dub_html(out):
 Sarvam's Dubbing API, and runs the same delivery check on the dub.</p>
 <div class=steps><div class='card step'><b>{s['emotion']['shout']['kept']}<small style='font-size:22px;color:var(--muted)'> / {s['emotion']['shout']['takes']}</small></b><span>Shouts that still stand out</span><em>louder or higher than the untagged line in the same dub</em></div>
 <div class='card step'><b>{s['emotion']['whisper']['kept']}<small style='font-size:22px;color:var(--muted)'> / {s['emotion']['whisper']['takes']}</small></b><span>Whispers that stay quieter</span><em>the dub copies the loudness closely</em></div>
-<div class='card step'><b>{b['after']}<small style='font-size:22px;color:var(--muted)'> / {b['before']}</small></b><span>Whispers that stay breathy</span><em>the others measure as quiet normal speech</em></div></div>
+<div class='card step'><b>{b['after']}<small style='font-size:22px;color:var(--muted)'> / {b['before']}</small></b><span>Whispers that measure as breathy</span><em>our listener still heard whispers, so trust your ears over this number</em></div></div>
 <div class='data card' style='margin-top:24px'><div class='tablewrap stack'><table><tr><th>Line</th><th>Verdict</th><th>Listen</th></tr>{''.join(trs[:2])}</table></div></div>
 <details class='data card' style='margin-top:12px'><summary>A shout, and a dub that changed the words <small>2 more lines</small></summary><div class='tablewrap stack'><table><tr><th>Line</th><th>Verdict</th><th>Listen</th></tr>{''.join(trs[2:])}</table></div></details>
 <p class=notice>{s['lines']} lines, {a['takes']} dubbed takes: English to Hindi and Tamil, Hindi to English, two AI voices. The untagged lines in the dubs passed the
 check {u['passed']} of {u['takes']} times, so it works on dubbed audio. We added the breathiness check after the first results looked too good, and a second measure of voicing
-agreed with it. Prism was unsure about the words of {a['check_words']} takes; some of those may be Saaras mishearing the dub. A small test, measured by code: listen for yourself.
+agreed with it. Prism was unsure about the words of {a['check_words']} takes; some of those may be Saaras mishearing the dub. One person then played the dubbed whispers on this page and still heard whispers, so our breathiness measure looks
+too strict for dubs. A small test: listen for yourself.
 <a href='dub_eval.json'>Every take</a>.</p></section>"""
 
 

@@ -62,3 +62,4 @@
 - Fixed our own fixer: a sound tag alone at the end of an emotion (`<happy> We won! [chuckle]`) became a request with no words in it. The sound now stays with the sentence before it, in Python and in the browser.
 - The live page now opens with the problem: one script as written and after TagCheck, one press each, with the words that should not have been spoken marked. Below it, a card for each of the 9 Sarvam products with its result, taken from the result files. The demo video, a menu on phones and a preview image for shared links were missing before.
 - The demo page starts with a menu of 7 demos. Each has one player for the whole script, and the line-by-line tables open on a click, so the page is a third shorter with every clip still there. Tables stack on phones.
+- A person listened to the dubbed whispers on the demo page and still heard whispers, although our breathiness measure passed only 8 of 20. The page and README now say so.

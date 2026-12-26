@@ -90,7 +90,7 @@ def products(n_clips, leaked, tagged):
     d, s = direct["summary"]["held_out"], said["summary"]["held_out"]
     made = [r for r in read if r["page"] != "handwritten.jpg"]
     exact = sum(r["cer"] == 0 and r["same_lines"] for r in made)
-    whispers, breathy = dub["summary"]["emotion"]["whisper"]["takes"], dub["summary"]["breathy"]["after"]
+    whispers, quieter = dub["summary"]["emotion"]["whisper"]["takes"], dub["summary"]["emotion"]["whisper"]["kept"]
     return [
         ("Latest TTS model", "Speaks every line, with and without its tag", f"{n_clips} clips to play", "#clips"),
         ("Saaras", "Listens back and times every word", "hears each clip we test", "#findings"),
@@ -99,7 +99,7 @@ def products(n_clips, leaked, tagged):
         ("Token Factory", "Two more models vote on the tags", "lists every line they disagree on", "demo.html#panel"),
         ("Dictate", "Writes down a script you say out loud", f"{s['right']} of {s['lines']} lines right on new scripts", "demo.html#spoken"),
         ("Document AI", "Reads a script from a photo or PDF", f"{exact} of {len(made)} test pages exact", "demo.html#handwriting"),
-        ("Content Studio", "Dubs a line, so we can test the delivery", f"{breathy} of {whispers} whispers stayed breathy", "demo.html#dub"),
+        ("Content Studio", "Dubs a line, so we can test the delivery", f"{quieter} of {whispers} whispers stayed quieter", "demo.html#dub"),
         ("Sarvam Translate", "Writes our test lines", "9 of the 11 languages", "#clips"),
     ]
 
