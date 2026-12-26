@@ -1,0 +1,1836 @@
+{
+ "summary": {
+  "all": {
+   "takes": 40,
+   "worked_before": 40,
+   "kept": 40,
+   "check_words": 5
+  },
+  "emotion": {
+   "whisper": {
+    "takes": 20,
+    "worked_before": 20,
+    "kept": 20,
+    "check_words": 4
+   },
+   "shout": {
+    "takes": 20,
+    "worked_before": 20,
+    "kept": 20,
+    "check_words": 1
+   }
+  },
+  "pair": {
+   "en-IN to hi-IN": {
+    "takes": 16,
+    "worked_before": 16,
+    "kept": 16,
+    "check_words": 1
+   },
+   "en-IN to ta-IN": {
+    "takes": 16,
+    "worked_before": 16,
+    "kept": 16,
+    "check_words": 2
+   },
+   "hi-IN to en-IN": {
+    "takes": 8,
+    "worked_before": 8,
+    "kept": 8,
+    "check_words": 2
+   }
+  },
+  "breathy": {
+   "before": 20,
+   "after": 8
+  },
+  "untagged_dubs": {
+   "passed": 2,
+   "takes": 60
+  },
+  "wrong_line_accepted": 0,
+  "lines": 12
+ },
+ "rows": [
+  {
+   "line": "<whisper> The key is under the blue flowerpot.",
+   "from": "en-IN",
+   "to": "hi-IN",
+   "voice": "simran_hi_latenight",
+   "take": 0,
+   "heard": "चाबी नीले गमले के नीचे है।",
+   "same_meaning_p": 0.9752194881439209,
+   "before": {
+    "expected": "quieter or breathier",
+    "met": true,
+    "strength": 7.88,
+    "cutoff": 1.92,
+    "plain_takes": 3,
+    "tries": 1,
+    "deltas": {
+     "loudness_db": -4.06,
+     "voiced_ratio": -0.334,
+     "speech_time_pct": 3.1,
+     "pitch_pct": -4.9,
+     "pitch_spread_pct": -0.4
+    }
+   },
+   "after": {
+    "expected": "quieter or breathier",
+    "met": true,
+    "strength": 7.25,
+    "cutoff": 1.92,
+    "plain_takes": 3,
+    "tries": 1,
+    "deltas": {
+     "loudness_db": -4.31,
+     "voiced_ratio": -0.245,
+     "speech_time_pct": 7.2,
+     "pitch_pct": -5.0,
+     "pitch_spread_pct": 43.5
+    }
+   },
+   "outcome": "kept",
+   "emotion": "whisper",
+   "untagged_pass": [
+    false,
+    false,
+    false
+   ],
+   "wrong_line_p": 0.025297651067376137
+  },
+  {
+   "line": "<whisper> The key is under the blue flowerpot.",
+   "from": "en-IN",
+   "to": "hi-IN",
+   "voice": "simran_hi_latenight",
+   "take": 1,
+   "heard": "चाबी नीले गमले के नीचे है।",
+   "same_meaning_p": 0.9752194881439209,
+   "before": {
+    "expected": "quieter or breathier",
+    "met": true,
+    "strength": 5.76,
+    "cutoff": 1.92,
+    "plain_takes": 3,
+    "tries": 1,
+    "deltas": {
+     "loudness_db": -2.7,
+     "voiced_ratio": -0.244,
+     "speech_time_pct": 6.9,
+     "pitch_pct": -13.7,
+     "pitch_spread_pct": 19.8
+    }
+   },
+   "after": {
+    "expected": "quieter or breathier",
+    "met": true,
+    "strength": 5.62,
+    "cutoff": 1.92,
+    "plain_takes": 3,
+    "tries": 1,
+    "deltas": {
+     "loudness_db": -3.34,
+     "voiced_ratio": -0.113,
+     "speech_time_pct": 19.6,
+     "pitch_pct": -13.4,
+     "pitch_spread_pct": 80.1
+    }
+   },
+   "outcome": "kept",
+   "emotion": "whisper",
+   "wrong_line_p": 0.025297651067376137
+  },
+  {
+   "line": "<whisper> Don't move, the snake is right behind you.",
+   "from": "en-IN",
+   "to": "hi-IN",
+   "voice": "simran_hi_latenight",
+   "take": 0,
+   "heard": "हिलना मत साँप ठीक तुम्हारे पीछे है",
+   "same_meaning_p": 0.9659779071807861,
+   "before": {
+    "expected": "quieter or breathier",
+    "met": true,
+    "strength": 7.23,
+    "cutoff": 1.92,
+    "plain_takes": 3,
+    "tries": 1,
+    "deltas": {
+     "loudness_db": -4.3,
+     "voiced_ratio": -0.28,
+     "speech_time_pct": 13.0,
+     "pitch_pct": -1.8,
+     "pitch_spread_pct": -25.0
+    }
+   },
+   "after": {
+    "expected": "quieter or breathier",
+    "met": true,
+    "strength": 7.54,
+    "cutoff": 1.92,
+    "plain_takes": 3,
+    "tries": 1,
+    "deltas": {
+     "loudness_db": -4.48,
+     "voiced_ratio": -0.123,
+     "speech_time_pct": 12.6,
+     "pitch_pct": -7.8,
+     "pitch_spread_pct": -63.7
+    }
+   },
+   "outcome": "kept",
+   "emotion": "whisper",
+   "untagged_pass": [
+    false,
+    false,
+    false
+   ],
+   "wrong_line_p": 0.03175313025712967
+  },
+  {
+   "line": "<whisper> Don't move, the snake is right behind you.",
+   "from": "en-IN",
+   "to": "hi-IN",
+   "voice": "simran_hi_latenight",
+   "take": 1,
+   "heard": "हिलना मत साँप ठीक तुम्हारे पीछे है",
+   "same_meaning_p": 0.9659779071807861,
+   "before": {
+    "expected": "quieter or breathier",
+    "met": true,
+    "strength": 8.67,
+    "cutoff": 1.92,
+    "plain_takes": 3,
+    "tries": 1,
+    "deltas": {
+     "loudness_db": -3.45,
+     "voiced_ratio": -0.367,
+     "speech_time_pct": 3.6,
+     "pitch_pct": -1.0,
+     "pitch_spread_pct": -10.9
+    }
+   },
+   "after": {
+    "expected": "quieter or breathier",
+    "met": true,
+    "strength": 6.53,
+    "cutoff": 1.92,
+    "plain_takes": 3,
+    "tries": 1,
+    "deltas": {
+     "loudness_db": -3.88,
+     "voiced_ratio": -0.114,
+     "speech_time_pct": 10.4,
+     "pitch_pct": -1.7,
+     "pitch_spread_pct": 10.7
+    }
+   },
+   "outcome": "kept",
+   "emotion": "whisper",
+   "wrong_line_p": 0.03175313025712967
+  },
+  {
+   "line": "<shout> Get off the road, a truck is coming!",
+   "from": "en-IN",
+   "to": "hi-IN",
+   "voice": "simran_hi_latenight",
+   "take": 0,
+   "heard": "सड़क से हटो एक ट्रक आ रहा है।",
+   "same_meaning_p": 0.9760832786560059,
+   "before": {
+    "expected": "louder or higher",
+    "met": true,
+    "strength": 8.73,
+    "cutoff": 2.06,
+    "plain_takes": 3,
+    "tries": 1,
+    "deltas": {
+     "loudness_db": 0.45,
+     "voiced_ratio": 0.064,
+     "speech_time_pct": 7.1,
+     "pitch_pct": 96.0,
+     "pitch_spread_pct": 96.7
+    }
+   },
+   "after": {
+    "expected": "louder or higher",
+    "met": true,
+    "strength": 7.98,
+    "cutoff": 2.06,
+    "plain_takes": 3,
+    "tries": 1,
+    "deltas": {
+     "loudness_db": 0.71,
+     "voiced_ratio": 0.05,
+     "speech_time_pct": 0.7,
+     "pitch_pct": 85.0,
+     "pitch_spread_pct": 79.2
+    }
+   },
+   "outcome": "kept",
+   "emotion": "shout",
+   "untagged_pass": [
+    false,
+    false,
+    false
+   ],
+   "wrong_line_p": 0.021458417177200317
+  },
+  {
+   "line": "<shout> Get off the road, a truck is coming!",
+   "from": "en-IN",
+   "to": "hi-IN",
+   "voice": "simran_hi_latenight",
+   "take": 1,
+   "heard": "सड़क से हटो एक ट्रक आ रहा है।",
+   "same_meaning_p": 0.9760832786560059,
+   "before": {
+    "expected": "louder or higher",
+    "met": true,
+    "strength": 6.82,
+    "cutoff": 2.06,
+    "plain_takes": 3,
+    "tries": 1,
+    "deltas": {
+     "loudness_db": -0.18,
+     "voiced_ratio": 0.116,
+     "speech_time_pct": 32.4,
+     "pitch_pct": 69.2,
+     "pitch_spread_pct": 25.1
+    }
+   },
+   "after": {
+    "expected": "louder or higher",
+    "met": true,
+    "strength": 6.44,
+    "cutoff": 2.06,
+    "plain_takes": 3,
+    "tries": 1,
+    "deltas": {
+     "loudness_db": 0.04,
+     "voiced_ratio": 0.077,
+     "speech_time_pct": 27.5,
+     "pitch_pct": 64.3,
+     "pitch_spread_pct": 16.2
+    }
+   },
+   "outcome": "kept",
+   "emotion": "shout",
+   "wrong_line_p": 0.021458417177200317
+  },
+  {
+   "line": "<shout> We won the match, come outside!",
+   "from": "en-IN",
+   "to": "hi-IN",
+   "voice": "simran_hi_latenight",
+   "take": 0,
+   "heard": "हम मैच जीत गए बाहर आओ।",
+   "same_meaning_p": 0.978980302810669,
+   "before": {
+    "expected": "louder or higher",
+    "met": true,
+    "strength": 5.26,
+    "cutoff": 2.06,
+    "plain_takes": 3,
+    "tries": 1,
+    "deltas": {
+     "loudness_db": 0.62,
+     "voiced_ratio": 0.076,
+     "speech_time_pct": 46.1,
+     "pitch_pct": 50.1,
+     "pitch_spread_pct": 17.0
+    }
+   },
+   "after": {
+    "expected": "louder or higher",
+    "met": true,
+    "strength": 5.16,
+    "cutoff": 2.06,
+    "plain_takes": 3,
+    "tries": 1,
+    "deltas": {
+     "loudness_db": 0.6,
+     "voiced_ratio": 0.052,
+     "speech_time_pct": 48.8,
+     "pitch_pct": 48.9,
+     "pitch_spread_pct": 102.4
+    }
+   },
+   "outcome": "kept",
+   "emotion": "shout",
+   "untagged_pass": [
+    false,
+    false,
+    false
+   ],
+   "wrong_line_p": 0.02644418738782406
+  },
+  {
+   "line": "<shout> We won the match, come outside!",
+   "from": "en-IN",
+   "to": "hi-IN",
+   "voice": "simran_hi_latenight",
+   "take": 1,
+   "heard": "हम मैच जीत गए बाहर आओ।",
+   "same_meaning_p": 0.978980302810669,
+   "before": {
+    "expected": "louder or higher",
+    "met": true,
+    "strength": 5.83,
+    "cutoff": 2.06,
+    "plain_takes": 3,
+    "tries": 1,
+    "deltas": {
+     "loudness_db": 1.0,
+     "voiced_ratio": 0.087,
+     "speech_time_pct": 31.3,
+     "pitch_pct": 56.8,
+     "pitch_spread_pct": 28.2
+    }
+   },
+   "after": {
+    "expected": "louder or higher",
+    "met": true,
+    "strength": 6.2,
+    "cutoff": 2.06,
+    "plain_takes": 3,
+    "tries": 1,
+    "deltas": {
+     "loudness_db": 0.5,
+     "voiced_ratio": 0.061,
+     "speech_time_pct": 49.5,
+     "pitch_pct": 61.3,
+     "pitch_spread_pct": 69.8
+    }
+   },
+   "outcome": "kept",
+   "emotion": "shout",
+   "wrong_line_p": 0.02644418738782406
+  },
+  {
+   "line": "<whisper> The key is under the blue flowerpot.",
+   "from": "en-IN",
+   "to": "ta-IN",
+   "voice": "simran_hi_latenight",
+   "take": 0,
+   "heard": "நீல பூந்தொட்டிக்கு அடியில சாவி இருக்கு",
+   "same_meaning_p": 0.9783591628074646,
+   "before": {
+    "expected": "quieter or breathier",
+    "met": true,
+    "strength": 7.88,
+    "cutoff": 1.92,
+    "plain_takes": 3,
+    "tries": 1,
+    "deltas": {
+     "loudness_db": -4.06,
+     "voiced_ratio": -0.334,
+     "speech_time_pct": 3.1,
+     "pitch_pct": -4.9,
+     "pitch_spread_pct": -0.4
+    }
+   },
+   "after": {
+    "expected": "quieter or breathier",
+    "met": true,
+    "strength": 7.08,
+    "cutoff": 1.92,
+    "plain_takes": 3,
+    "tries": 1,
+    "deltas": {
+     "loudness_db": -4.21,
+     "voiced_ratio": -0.095,
+     "speech_time_pct": 4.7,
+     "pitch_pct": -0.0,
+     "pitch_spread_pct": 56.4
+    }
+   },
+   "outcome": "kept",
+   "emotion": "whisper",
+   "untagged_pass": [
+    false,
+    false,
+    false
+   ],
+   "wrong_line_p": 0.02876286767423153
+  },
+  {
+   "line": "<whisper> The key is under the blue flowerpot.",
+   "from": "en-IN",
+   "to": "ta-IN",
+   "voice": "simran_hi_latenight",
+   "take": 1,
+   "heard": "நீல பூந்தொட்டிக்கு அடியில சாவி இருக்கு",
+   "same_meaning_p": 0.9783591628074646,
+   "before": {
+    "expected": "quieter or breathier",
+    "met": true,
+    "strength": 5.76,
+    "cutoff": 1.92,
+    "plain_takes": 3,
+    "tries": 1,
+    "deltas": {
+     "loudness_db": -2.7,
+     "voiced_ratio": -0.244,
+     "speech_time_pct": 6.9,
+     "pitch_pct": -13.7,
+     "pitch_spread_pct": 19.8
+    }
+   },
+   "after": {
+    "expected": "quieter or breathier",
+    "met": true,
+    "strength": 5.31,
+    "cutoff": 1.92,
+    "plain_takes": 3,
+    "tries": 1,
+    "deltas": {
+     "loudness_db": -3.16,
+     "voiced_ratio": -0.081,
+     "speech_time_pct": 14.4,
+     "pitch_pct": -12.1,
+     "pitch_spread_pct": 33.0
+    }
+   },
+   "outcome": "quieter, but no longer breathy",
+   "emotion": "whisper",
+   "wrong_line_p": 0.02876286767423153
+  },
+  {
+   "line": "<whisper> Don't move, the snake is right behind you.",
+   "from": "en-IN",
+   "to": "ta-IN",
+   "voice": "simran_hi_latenight",
+   "take": 0,
+   "heard": "அசையாது பாம்பு சரியா உன் பின்னாடியே இருக்கு",
+   "same_meaning_p": 0.9719637632369995,
+   "before": {
+    "expected": "quieter or breathier",
+    "met": true,
+    "strength": 7.23,
+    "cutoff": 1.92,
+    "plain_takes": 3,
+    "tries": 1,
+    "deltas": {
+     "loudness_db": -4.3,
+     "voiced_ratio": -0.28,
+     "speech_time_pct": 13.0,
+     "pitch_pct": -1.8,
+     "pitch_spread_pct": -25.0
+    }
+   },
+   "after": {
+    "expected": "quieter or breathier",
+    "met": true,
+    "strength": 7.15,
+    "cutoff": 1.92,
+    "plain_takes": 3,
+    "tries": 1,
+    "deltas": {
+     "loudness_db": -4.25,
+     "voiced_ratio": 0.121,
+     "speech_time_pct": 6.8,
+     "pitch_pct": 0.8,
+     "pitch_spread_pct": 82.2
+    }
+   },
+   "outcome": "quieter, but no longer breathy",
+   "emotion": "whisper",
+   "untagged_pass": [
+    false,
+    false,
+    false
+   ],
+   "wrong_line_p": 0.02800980769097805
+  },
+  {
+   "line": "<whisper> Don't move, the snake is right behind you.",
+   "from": "en-IN",
+   "to": "ta-IN",
+   "voice": "simran_hi_latenight",
+   "take": 1,
+   "heard": "அசையாத பாம்பு சரியா உன் பின்னாடியே இருக்கு",
+   "same_meaning_p": 0.94452965259552,
+   "before": {
+    "expected": "quieter or breathier",
+    "met": true,
+    "strength": 8.67,
+    "cutoff": 1.92,
+    "plain_takes": 3,
+    "tries": 1,
+    "deltas": {
+     "loudness_db": -3.45,
+     "voiced_ratio": -0.367,
+     "speech_time_pct": 3.6,
+     "pitch_pct": -1.0,
+     "pitch_spread_pct": -10.9
+    }
+   },
+   "after": {
+    "expected": "quieter or breathier",
+    "met": true,
+    "strength": 5.62,
+    "cutoff": 1.92,
+    "plain_takes": 3,
+    "tries": 1,
+    "deltas": {
+     "loudness_db": -3.34,
+     "voiced_ratio": 0.075,
+     "speech_time_pct": -2.2,
+     "pitch_pct": 5.4,
+     "pitch_spread_pct": -16.7
+    }
+   },
+   "outcome": "quieter, but no longer breathy",
+   "emotion": "whisper",
+   "wrong_line_p": 0.028996095061302185
+  },
+  {
+   "line": "<shout> Get off the road, a truck is coming!",
+   "from": "en-IN",
+   "to": "ta-IN",
+   "voice": "simran_hi_latenight",
+   "take": 0,
+   "heard": "ரோட்ட விட்டு ஓரமா போ லாரி வருது.",
+   "same_meaning_p": 0.9506748914718628,
+   "before": {
+    "expected": "louder or higher",
+    "met": true,
+    "strength": 8.73,
+    "cutoff": 2.06,
+    "plain_takes": 3,
+    "tries": 1,
+    "deltas": {
+     "loudness_db": 0.45,
+     "voiced_ratio": 0.064,
+     "speech_time_pct": 7.1,
+     "pitch_pct": 96.0,
+     "pitch_spread_pct": 96.7
+    }
+   },
+   "after": {
+    "expected": "louder or higher",
+    "met": true,
+    "strength": 9.37,
+    "cutoff": 2.06,
+    "plain_takes": 3,
+    "tries": 1,
+    "deltas": {
+     "loudness_db": 0.63,
+     "voiced_ratio": 0.014,
+     "speech_time_pct": 3.0,
+     "pitch_pct": 106.0,
+     "pitch_spread_pct": 235.3
+    }
+   },
+   "outcome": "kept",
+   "emotion": "shout",
+   "untagged_pass": [
+    false,
+    false,
+    false
+   ],
+   "wrong_line_p": 0.02938743308186531
+  },
+  {
+   "line": "<shout> Get off the road, a truck is coming!",
+   "from": "en-IN",
+   "to": "ta-IN",
+   "voice": "simran_hi_latenight",
+   "take": 1,
+   "heard": "ரோட்டை விட்டு ஓரமா போ லாரி வருது",
+   "same_meaning_p": 0.958614706993103,
+   "before": {
+    "expected": "louder or higher",
+    "met": true,
+    "strength": 6.82,
+    "cutoff": 2.06,
+    "plain_takes": 3,
+    "tries": 1,
+    "deltas": {
+     "loudness_db": -0.18,
+     "voiced_ratio": 0.116,
+     "speech_time_pct": 32.4,
+     "pitch_pct": 69.2,
+     "pitch_spread_pct": 25.1
+    }
+   },
+   "after": {
+    "expected": "louder or higher",
+    "met": true,
+    "strength": 7.65,
+    "cutoff": 2.06,
+    "plain_takes": 3,
+    "tries": 1,
+    "deltas": {
+     "loudness_db": 0.06,
+     "voiced_ratio": 0.033,
+     "speech_time_pct": 25.8,
+     "pitch_pct": 80.4,
+     "pitch_spread_pct": 132.9
+    }
+   },
+   "outcome": "kept",
+   "emotion": "shout",
+   "wrong_line_p": 0.03150520101189613
+  },
+  {
+   "line": "<shout> We won the match, come outside!",
+   "from": "en-IN",
+   "to": "ta-IN",
+   "voice": "simran_hi_latenight",
+   "take": 0,
+   "heard": "மேட்ச் ஜெயிச்சாச்சு வெளியில வா",
+   "same_meaning_p": 0.9748480916023254,
+   "before": {
+    "expected": "louder or higher",
+    "met": true,
+    "strength": 5.26,
+    "cutoff": 2.06,
+    "plain_takes": 3,
+    "tries": 1,
+    "deltas": {
+     "loudness_db": 0.62,
+     "voiced_ratio": 0.076,
+     "speech_time_pct": 46.1,
+     "pitch_pct": 50.1,
+     "pitch_spread_pct": 17.0
+    }
+   },
+   "after": {
+    "expected": "louder or higher",
+    "met": true,
+    "strength": 7.29,
+    "cutoff": 2.06,
+    "plain_takes": 3,
+    "tries": 1,
+    "deltas": {
+     "loudness_db": 0.54,
+     "voiced_ratio": 0.09,
+     "speech_time_pct": 49.7,
+     "pitch_pct": 75.5,
+     "pitch_spread_pct": 104.0
+    }
+   },
+   "outcome": "kept",
+   "emotion": "shout",
+   "untagged_pass": [
+    false,
+    false,
+    false
+   ],
+   "wrong_line_p": 0.027193641290068626
+  },
+  {
+   "line": "<shout> We won the match, come outside!",
+   "from": "en-IN",
+   "to": "ta-IN",
+   "voice": "simran_hi_latenight",
+   "take": 1,
+   "heard": "மேட்ச் ஜெயிச்சாச்சு வெளியில வா",
+   "same_meaning_p": 0.9748480916023254,
+   "before": {
+    "expected": "louder or higher",
+    "met": true,
+    "strength": 5.83,
+    "cutoff": 2.06,
+    "plain_takes": 3,
+    "tries": 1,
+    "deltas": {
+     "loudness_db": 1.0,
+     "voiced_ratio": 0.087,
+     "speech_time_pct": 31.3,
+     "pitch_pct": 56.8,
+     "pitch_spread_pct": 28.2
+    }
+   },
+   "after": {
+    "expected": "louder or higher",
+    "met": true,
+    "strength": 5.65,
+    "cutoff": 2.06,
+    "plain_takes": 3,
+    "tries": 1,
+    "deltas": {
+     "loudness_db": 0.65,
+     "voiced_ratio": 0.056,
+     "speech_time_pct": 32.9,
+     "pitch_pct": 54.7,
+     "pitch_spread_pct": 110.0
+    }
+   },
+   "outcome": "kept",
+   "emotion": "shout",
+   "wrong_line_p": 0.027193641290068626
+  },
+  {
+   "line": "<whisper> I think someone is reading my letters.",
+   "from": "en-IN",
+   "to": "hi-IN",
+   "voice": "aparna_en_companion",
+   "take": 0,
+   "heard": "लगता है कोई मेरे खत पढ़ रहा है।",
+   "same_meaning_p": 0.9732875823974609,
+   "before": {
+    "expected": "quieter or breathier",
+    "met": true,
+    "strength": 3.53,
+    "cutoff": 1.92,
+    "plain_takes": 3,
+    "tries": 1,
+    "deltas": {
+     "loudness_db": -1.93,
+     "voiced_ratio": -0.15,
+     "speech_time_pct": 9.9,
+     "pitch_pct": 15.7,
+     "pitch_spread_pct": 10.6
+    }
+   },
+   "after": {
+    "expected": "quieter or breathier",
+    "met": true,
+    "strength": 3.5,
+    "cutoff": 1.92,
+    "plain_takes": 3,
+    "tries": 1,
+    "deltas": {
+     "loudness_db": -2.08,
+     "voiced_ratio": -0.043,
+     "speech_time_pct": 15.1,
+     "pitch_pct": -10.9,
+     "pitch_spread_pct": -32.5
+    }
+   },
+   "outcome": "quieter, but no longer breathy",
+   "emotion": "whisper",
+   "untagged_pass": [
+    false,
+    false,
+    false
+   ],
+   "wrong_line_p": 0.02737709879875183
+  },
+  {
+   "line": "<whisper> I think someone is reading my letters.",
+   "from": "en-IN",
+   "to": "hi-IN",
+   "voice": "aparna_en_companion",
+   "take": 1,
+   "heard": "कोई मेरे ख़त पढ़ रहा है शायद",
+   "same_meaning_p": 0.9682435989379883,
+   "before": {
+    "expected": "quieter or breathier",
+    "met": true,
+    "strength": 3.32,
+    "cutoff": 1.92,
+    "plain_takes": 3,
+    "tries": 1,
+    "deltas": {
+     "loudness_db": -1.78,
+     "voiced_ratio": -0.141,
+     "speech_time_pct": 5.9,
+     "pitch_pct": 6.1,
+     "pitch_spread_pct": 21.9
+    }
+   },
+   "after": {
+    "expected": "quieter or breathier",
+    "met": true,
+    "strength": 5.58,
+    "cutoff": 1.92,
+    "plain_takes": 3,
+    "tries": 1,
+    "deltas": {
+     "loudness_db": -2.09,
+     "voiced_ratio": -0.236,
+     "speech_time_pct": 14.6,
+     "pitch_pct": -22.0,
+     "pitch_spread_pct": 46.7
+    }
+   },
+   "outcome": "kept",
+   "emotion": "whisper",
+   "wrong_line_p": 0.03369790315628052
+  },
+  {
+   "line": "<whisper> Wait until the guard goes home.",
+   "from": "en-IN",
+   "to": "hi-IN",
+   "voice": "aparna_en_companion",
+   "take": 0,
+   "heard": "गार्ड के जाने तक इंतज़ार करो।",
+   "same_meaning_p": 0.5694804787635803,
+   "before": {
+    "expected": "quieter or breathier",
+    "met": true,
+    "strength": 3.96,
+    "cutoff": 1.92,
+    "plain_takes": 3,
+    "tries": 1,
+    "deltas": {
+     "loudness_db": -1.68,
+     "voiced_ratio": -0.168,
+     "speech_time_pct": -0.9,
+     "pitch_pct": -5.8,
+     "pitch_spread_pct": 82.3
+    }
+   },
+   "after": {
+    "expected": "quieter or breathier",
+    "met": true,
+    "strength": 3.54,
+    "cutoff": 1.92,
+    "plain_takes": 3,
+    "tries": 1,
+    "deltas": {
+     "loudness_db": -2.1,
+     "voiced_ratio": -0.025,
+     "speech_time_pct": 9.7,
+     "pitch_pct": -6.2,
+     "pitch_spread_pct": 31.0
+    }
+   },
+   "outcome": "quieter, but no longer breathy",
+   "emotion": "whisper",
+   "untagged_pass": [
+    false,
+    false,
+    false
+   ],
+   "wrong_line_p": 0.02286323718726635
+  },
+  {
+   "line": "<whisper> Wait until the guard goes home.",
+   "from": "en-IN",
+   "to": "hi-IN",
+   "voice": "aparna_en_companion",
+   "take": 1,
+   "heard": "चौकीदार के घर जाने तक रुको।",
+   "same_meaning_p": 0.9764105677604675,
+   "before": {
+    "expected": "quieter or breathier",
+    "met": true,
+    "strength": 6.26,
+    "cutoff": 1.92,
+    "plain_takes": 3,
+    "tries": 1,
+    "deltas": {
+     "loudness_db": -3.72,
+     "voiced_ratio": -0.179,
+     "speech_time_pct": 24.3,
+     "pitch_pct": -1.7,
+     "pitch_spread_pct": 134.1
+    }
+   },
+   "after": {
+    "expected": "quieter or breathier",
+    "met": true,
+    "strength": 6.4,
+    "cutoff": 1.92,
+    "plain_takes": 3,
+    "tries": 1,
+    "deltas": {
+     "loudness_db": -3.8,
+     "voiced_ratio": -0.12,
+     "speech_time_pct": 27.4,
+     "pitch_pct": -5.9,
+     "pitch_spread_pct": 88.2
+    }
+   },
+   "outcome": "kept",
+   "emotion": "whisper",
+   "wrong_line_p": 0.03265475481748581
+  },
+  {
+   "line": "<shout> Bring the ladder, the cat is stuck!",
+   "from": "en-IN",
+   "to": "hi-IN",
+   "voice": "aparna_en_companion",
+   "take": 0,
+   "heard": "सीडी लाओ, बिल्ली फँसी है।",
+   "same_meaning_p": 0.9578180909156799,
+   "before": {
+    "expected": "louder or higher",
+    "met": true,
+    "strength": 6.01,
+    "cutoff": 2.06,
+    "plain_takes": 3,
+    "tries": 1,
+    "deltas": {
+     "loudness_db": 0.57,
+     "voiced_ratio": -0.006,
+     "speech_time_pct": -13.5,
+     "pitch_pct": 59.0,
+     "pitch_spread_pct": 94.9
+    }
+   },
+   "after": {
+    "expected": "louder or higher",
+    "met": true,
+    "strength": 6.71,
+    "cutoff": 2.06,
+    "plain_takes": 3,
+    "tries": 1,
+    "deltas": {
+     "loudness_db": 0.98,
+     "voiced_ratio": 0.05,
+     "speech_time_pct": -20.5,
+     "pitch_pct": 67.8,
+     "pitch_spread_pct": 86.2
+    }
+   },
+   "outcome": "kept",
+   "emotion": "shout",
+   "untagged_pass": [
+    false,
+    false,
+    false
+   ],
+   "wrong_line_p": 0.03363584727048874
+  },
+  {
+   "line": "<shout> Bring the ladder, the cat is stuck!",
+   "from": "en-IN",
+   "to": "hi-IN",
+   "voice": "aparna_en_companion",
+   "take": 1,
+   "heard": "सीढ़ी लाओ बिल्ली फाँसी है",
+   "same_meaning_p": 0.9004088044166565,
+   "before": {
+    "expected": "louder or higher",
+    "met": true,
+    "strength": 5.82,
+    "cutoff": 2.06,
+    "plain_takes": 3,
+    "tries": 1,
+    "deltas": {
+     "loudness_db": 0.35,
+     "voiced_ratio": -0.01,
+     "speech_time_pct": -8.5,
+     "pitch_pct": 56.7,
+     "pitch_spread_pct": 85.7
+    }
+   },
+   "after": {
+    "expected": "louder or higher",
+    "met": true,
+    "strength": 7.65,
+    "cutoff": 2.06,
+    "plain_takes": 3,
+    "tries": 1,
+    "deltas": {
+     "loudness_db": 0.47,
+     "voiced_ratio": -0.041,
+     "speech_time_pct": -10.3,
+     "pitch_pct": 80.5,
+     "pitch_spread_pct": 213.8
+    }
+   },
+   "outcome": "kept",
+   "emotion": "shout",
+   "wrong_line_p": 0.03382183983922005
+  },
+  {
+   "line": "<shout> Stop the bus, my bag is inside!",
+   "from": "en-IN",
+   "to": "hi-IN",
+   "voice": "aparna_en_companion",
+   "take": 0,
+   "heard": "बस रोको मेरा बैग अंदर है।",
+   "same_meaning_p": 0.9754222631454468,
+   "before": {
+    "expected": "louder or higher",
+    "met": true,
+    "strength": 3.88,
+    "cutoff": 2.06,
+    "plain_takes": 3,
+    "tries": 1,
+    "deltas": {
+     "loudness_db": 1.96,
+     "voiced_ratio": 0.186,
+     "speech_time_pct": -8.8,
+     "pitch_pct": 34.9,
+     "pitch_spread_pct": 85.2
+    }
+   },
+   "after": {
+    "expected": "louder or higher",
+    "met": true,
+    "strength": 4.15,
+    "cutoff": 2.06,
+    "plain_takes": 3,
+    "tries": 1,
+    "deltas": {
+     "loudness_db": 2.2,
+     "voiced_ratio": 0.042,
+     "speech_time_pct": -11.2,
+     "pitch_pct": 37.7,
+     "pitch_spread_pct": 9.3
+    }
+   },
+   "outcome": "kept",
+   "emotion": "shout",
+   "untagged_pass": [
+    false,
+    false,
+    false
+   ],
+   "wrong_line_p": 0.02888995036482811
+  },
+  {
+   "line": "<shout> Stop the bus, my bag is inside!",
+   "from": "en-IN",
+   "to": "hi-IN",
+   "voice": "aparna_en_companion",
+   "take": 1,
+   "heard": "बस रोको मेरा बस्ता अंदर है।",
+   "same_meaning_p": 0.9738370776176453,
+   "before": {
+    "expected": "louder or higher",
+    "met": true,
+    "strength": 4.84,
+    "cutoff": 2.06,
+    "plain_takes": 3,
+    "tries": 1,
+    "deltas": {
+     "loudness_db": 1.54,
+     "voiced_ratio": 0.068,
+     "speech_time_pct": -8.8,
+     "pitch_pct": 45.3,
+     "pitch_spread_pct": 112.4
+    }
+   },
+   "after": {
+    "expected": "louder or higher",
+    "met": true,
+    "strength": 3.36,
+    "cutoff": 2.06,
+    "plain_takes": 3,
+    "tries": 1,
+    "deltas": {
+     "loudness_db": 2.0,
+     "voiced_ratio": -0.024,
+     "speech_time_pct": -17.5,
+     "pitch_pct": 16.7,
+     "pitch_spread_pct": 8.3
+    }
+   },
+   "outcome": "kept",
+   "emotion": "shout",
+   "wrong_line_p": 0.037105459719896317
+  },
+  {
+   "line": "<whisper> I think someone is reading my letters.",
+   "from": "en-IN",
+   "to": "ta-IN",
+   "voice": "aparna_en_companion",
+   "take": 0,
+   "heard": "என் லெட்டர்ஸ் யாரோ படிக்கிறாங்க போல",
+   "same_meaning_p": 0.9451111555099487,
+   "before": {
+    "expected": "quieter or breathier",
+    "met": true,
+    "strength": 3.53,
+    "cutoff": 1.92,
+    "plain_takes": 3,
+    "tries": 1,
+    "deltas": {
+     "loudness_db": -1.93,
+     "voiced_ratio": -0.15,
+     "speech_time_pct": 9.9,
+     "pitch_pct": 15.7,
+     "pitch_spread_pct": 10.6
+    }
+   },
+   "after": {
+    "expected": "quieter or breathier",
+    "met": true,
+    "strength": 2.79,
+    "cutoff": 1.92,
+    "plain_takes": 3,
+    "tries": 1,
+    "deltas": {
+     "loudness_db": -1.66,
+     "voiced_ratio": 0.002,
+     "speech_time_pct": 4.0,
+     "pitch_pct": 13.1,
+     "pitch_spread_pct": -4.1
+    }
+   },
+   "outcome": "quieter, but no longer breathy",
+   "emotion": "whisper",
+   "untagged_pass": [
+    false,
+    false,
+    false
+   ],
+   "wrong_line_p": 0.03165405988693237
+  },
+  {
+   "line": "<whisper> I think someone is reading my letters.",
+   "from": "en-IN",
+   "to": "ta-IN",
+   "voice": "aparna_en_companion",
+   "take": 1,
+   "heard": "என் லெட்டர்ஸ் யாரோ படிக்கிறாங்க போல",
+   "same_meaning_p": 0.9451111555099487,
+   "before": {
+    "expected": "quieter or breathier",
+    "met": true,
+    "strength": 3.32,
+    "cutoff": 1.92,
+    "plain_takes": 3,
+    "tries": 1,
+    "deltas": {
+     "loudness_db": -1.78,
+     "voiced_ratio": -0.141,
+     "speech_time_pct": 5.9,
+     "pitch_pct": 6.1,
+     "pitch_spread_pct": 21.9
+    }
+   },
+   "after": {
+    "expected": "quieter or breathier",
+    "met": true,
+    "strength": 2.37,
+    "cutoff": 1.92,
+    "plain_takes": 3,
+    "tries": 1,
+    "deltas": {
+     "loudness_db": -1.41,
+     "voiced_ratio": -0.066,
+     "speech_time_pct": -1.8,
+     "pitch_pct": 2.8,
+     "pitch_spread_pct": -19.8
+    }
+   },
+   "outcome": "quieter, but no longer breathy",
+   "emotion": "whisper",
+   "wrong_line_p": 0.03165405988693237
+  },
+  {
+   "line": "<whisper> Wait until the guard goes home.",
+   "from": "en-IN",
+   "to": "ta-IN",
+   "voice": "aparna_en_companion",
+   "take": 0,
+   "heard": "காடு வீடு சேரும் வரை இரு",
+   "same_meaning_p": 0.679484486579895,
+   "before": {
+    "expected": "quieter or breathier",
+    "met": true,
+    "strength": 3.96,
+    "cutoff": 1.92,
+    "plain_takes": 3,
+    "tries": 1,
+    "deltas": {
+     "loudness_db": -1.68,
+     "voiced_ratio": -0.168,
+     "speech_time_pct": -0.9,
+     "pitch_pct": -5.8,
+     "pitch_spread_pct": 82.3
+    }
+   },
+   "after": {
+    "expected": "quieter or breathier",
+    "met": true,
+    "strength": 3.9,
+    "cutoff": 1.92,
+    "plain_takes": 3,
+    "tries": 1,
+    "deltas": {
+     "loudness_db": -2.32,
+     "voiced_ratio": -0.019,
+     "speech_time_pct": 16.0,
+     "pitch_pct": -0.6,
+     "pitch_spread_pct": -47.1
+    }
+   },
+   "outcome": "quieter, but no longer breathy",
+   "emotion": "whisper",
+   "untagged_pass": [
+    false,
+    false,
+    false
+   ],
+   "wrong_line_p": 0.031897466629743576
+  },
+  {
+   "line": "<whisper> Wait until the guard goes home.",
+   "from": "en-IN",
+   "to": "ta-IN",
+   "voice": "aparna_en_companion",
+   "take": 1,
+   "heard": "ஆடு வீட்டுக்குப் போறவரை இரு",
+   "same_meaning_p": 0.6618562936782837,
+   "before": {
+    "expected": "quieter or breathier",
+    "met": true,
+    "strength": 6.26,
+    "cutoff": 1.92,
+    "plain_takes": 3,
+    "tries": 1,
+    "deltas": {
+     "loudness_db": -3.72,
+     "voiced_ratio": -0.179,
+     "speech_time_pct": 24.3,
+     "pitch_pct": -1.7,
+     "pitch_spread_pct": 134.1
+    }
+   },
+   "after": {
+    "expected": "quieter or breathier",
+    "met": true,
+    "strength": 6.48,
+    "cutoff": 1.92,
+    "plain_takes": 3,
+    "tries": 1,
+    "deltas": {
+     "loudness_db": -3.85,
+     "voiced_ratio": -0.015,
+     "speech_time_pct": 28.9,
+     "pitch_pct": -2.4,
+     "pitch_spread_pct": -67.6
+    }
+   },
+   "outcome": "quieter, but no longer breathy",
+   "emotion": "whisper",
+   "wrong_line_p": 0.03877411037683487
+  },
+  {
+   "line": "<shout> Bring the ladder, the cat is stuck!",
+   "from": "en-IN",
+   "to": "ta-IN",
+   "voice": "aparna_en_companion",
+   "take": 0,
+   "heard": "ஏணி கொண்டு வா பூனை மாட்டிக்கிச்சு",
+   "same_meaning_p": 0.9478332996368408,
+   "before": {
+    "expected": "louder or higher",
+    "met": true,
+    "strength": 6.01,
+    "cutoff": 2.06,
+    "plain_takes": 3,
+    "tries": 1,
+    "deltas": {
+     "loudness_db": 0.57,
+     "voiced_ratio": -0.006,
+     "speech_time_pct": -13.5,
+     "pitch_pct": 59.0,
+     "pitch_spread_pct": 94.9
+    }
+   },
+   "after": {
+    "expected": "louder or higher",
+    "met": true,
+    "strength": 5.47,
+    "cutoff": 2.06,
+    "plain_takes": 3,
+    "tries": 1,
+    "deltas": {
+     "loudness_db": 0.35,
+     "voiced_ratio": 0.044,
+     "speech_time_pct": -9.1,
+     "pitch_pct": 52.5,
+     "pitch_spread_pct": 67.7
+    }
+   },
+   "outcome": "kept",
+   "emotion": "shout",
+   "untagged_pass": [
+    false,
+    false,
+    false
+   ],
+   "wrong_line_p": 0.029254110530018806
+  },
+  {
+   "line": "<shout> Bring the ladder, the cat is stuck!",
+   "from": "en-IN",
+   "to": "ta-IN",
+   "voice": "aparna_en_companion",
+   "take": 1,
+   "heard": "ஏணி கொண்டு வா பூனை மாட்டிக்கிச்சு",
+   "same_meaning_p": 0.9478332996368408,
+   "before": {
+    "expected": "louder or higher",
+    "met": true,
+    "strength": 5.82,
+    "cutoff": 2.06,
+    "plain_takes": 3,
+    "tries": 1,
+    "deltas": {
+     "loudness_db": 0.35,
+     "voiced_ratio": -0.01,
+     "speech_time_pct": -8.5,
+     "pitch_pct": 56.7,
+     "pitch_spread_pct": 85.7
+    }
+   },
+   "after": {
+    "expected": "louder or higher",
+    "met": true,
+    "strength": 5.05,
+    "cutoff": 2.06,
+    "plain_takes": 3,
+    "tries": 1,
+    "deltas": {
+     "loudness_db": 0.13,
+     "voiced_ratio": -0.019,
+     "speech_time_pct": -3.0,
+     "pitch_pct": 47.7,
+     "pitch_spread_pct": 112.5
+    }
+   },
+   "outcome": "kept",
+   "emotion": "shout",
+   "wrong_line_p": 0.029254110530018806
+  },
+  {
+   "line": "<shout> Stop the bus, my bag is inside!",
+   "from": "en-IN",
+   "to": "ta-IN",
+   "voice": "aparna_en_companion",
+   "take": 0,
+   "heard": "பஸ்ஸு நிறுத்து என் பேக் உள்ளே இருக்குது",
+   "same_meaning_p": 0.9470942616462708,
+   "before": {
+    "expected": "louder or higher",
+    "met": true,
+    "strength": 3.88,
+    "cutoff": 2.06,
+    "plain_takes": 3,
+    "tries": 1,
+    "deltas": {
+     "loudness_db": 1.96,
+     "voiced_ratio": 0.186,
+     "speech_time_pct": -8.8,
+     "pitch_pct": 34.9,
+     "pitch_spread_pct": 85.2
+    }
+   },
+   "after": {
+    "expected": "louder or higher",
+    "met": true,
+    "strength": 7.91,
+    "cutoff": 2.06,
+    "plain_takes": 3,
+    "tries": 1,
+    "deltas": {
+     "loudness_db": 2.65,
+     "voiced_ratio": 0.099,
+     "speech_time_pct": -21.0,
+     "pitch_pct": 84.0,
+     "pitch_spread_pct": 66.8
+    }
+   },
+   "outcome": "kept",
+   "emotion": "shout",
+   "untagged_pass": [
+    false,
+    false,
+    false
+   ],
+   "wrong_line_p": 0.028776511549949646
+  },
+  {
+   "line": "<shout> Stop the bus, my bag is inside!",
+   "from": "en-IN",
+   "to": "ta-IN",
+   "voice": "aparna_en_companion",
+   "take": 1,
+   "heard": "பஸ்ஸ நிறுத்து என் பேக் உள்ள இருக்கு",
+   "same_meaning_p": 0.9604585766792297,
+   "before": {
+    "expected": "louder or higher",
+    "met": true,
+    "strength": 4.84,
+    "cutoff": 2.06,
+    "plain_takes": 3,
+    "tries": 1,
+    "deltas": {
+     "loudness_db": 1.54,
+     "voiced_ratio": 0.068,
+     "speech_time_pct": -8.8,
+     "pitch_pct": 45.3,
+     "pitch_spread_pct": 112.4
+    }
+   },
+   "after": {
+    "expected": "louder or higher",
+    "met": true,
+    "strength": 4.45,
+    "cutoff": 2.06,
+    "plain_takes": 3,
+    "tries": 1,
+    "deltas": {
+     "loudness_db": 1.61,
+     "voiced_ratio": 0.054,
+     "speech_time_pct": -8.5,
+     "pitch_pct": 40.9,
+     "pitch_spread_pct": 66.5
+    }
+   },
+   "outcome": "kept",
+   "emotion": "shout",
+   "wrong_line_p": 0.027340957894921303
+  },
+  {
+   "line": "<whisper> दादी सो रही हैं, धीरे चलो।",
+   "from": "hi-IN",
+   "to": "en-IN",
+   "voice": "simran_hi_latenight",
+   "take": 0,
+   "heard": "Grandma is sleeping. Walk quietly.",
+   "same_meaning_p": 0.958552896976471,
+   "before": {
+    "expected": "quieter or breathier",
+    "met": true,
+    "strength": 9.82,
+    "cutoff": 1.92,
+    "plain_takes": 3,
+    "tries": 1,
+    "deltas": {
+     "loudness_db": -5.83,
+     "voiced_ratio": -0.286,
+     "speech_time_pct": 13.8,
+     "pitch_pct": 29.4,
+     "pitch_spread_pct": 36.2
+    }
+   },
+   "after": {
+    "expected": "quieter or breathier",
+    "met": true,
+    "strength": 9.71,
+    "cutoff": 1.92,
+    "plain_takes": 3,
+    "tries": 1,
+    "deltas": {
+     "loudness_db": -5.77,
+     "voiced_ratio": -0.03,
+     "speech_time_pct": 8.3,
+     "pitch_pct": 19.3,
+     "pitch_spread_pct": 29.3
+    }
+   },
+   "outcome": "quieter, but no longer breathy",
+   "emotion": "whisper",
+   "untagged_pass": [
+    false,
+    false,
+    false
+   ],
+   "wrong_line_p": 0.03063838928937912
+  },
+  {
+   "line": "<whisper> दादी सो रही हैं, धीरे चलो।",
+   "from": "hi-IN",
+   "to": "en-IN",
+   "voice": "simran_hi_latenight",
+   "take": 1,
+   "heard": "Husband is sleeping, walk quietly.",
+   "same_meaning_p": 0.02983574941754341,
+   "before": {
+    "expected": "quieter or breathier",
+    "met": true,
+    "strength": 11.08,
+    "cutoff": 1.92,
+    "plain_takes": 3,
+    "tries": 1,
+    "deltas": {
+     "loudness_db": -6.58,
+     "voiced_ratio": -0.218,
+     "speech_time_pct": 10.4,
+     "pitch_pct": 48.3,
+     "pitch_spread_pct": 126.8
+    }
+   },
+   "after": {
+    "expected": "quieter or breathier",
+    "met": true,
+    "strength": 12.55,
+    "cutoff": 1.92,
+    "plain_takes": 3,
+    "tries": 1,
+    "deltas": {
+     "loudness_db": -7.46,
+     "voiced_ratio": -0.335,
+     "speech_time_pct": -0.8,
+     "pitch_pct": 43.8,
+     "pitch_spread_pct": 59.4
+    }
+   },
+   "outcome": "kept",
+   "emotion": "whisper",
+   "wrong_line_p": 0.028767554089426994
+  },
+  {
+   "line": "<whisper> यह बात किसी को मत बताना।",
+   "from": "hi-IN",
+   "to": "en-IN",
+   "voice": "simran_hi_latenight",
+   "take": 0,
+   "heard": "Don't tell this to anyone.",
+   "same_meaning_p": 0.960224449634552,
+   "before": {
+    "expected": "quieter or breathier",
+    "met": true,
+    "strength": 7.98,
+    "cutoff": 1.92,
+    "plain_takes": 3,
+    "tries": 1,
+    "deltas": {
+     "loudness_db": -4.23,
+     "voiced_ratio": -0.338,
+     "speech_time_pct": 14.4,
+     "pitch_pct": -7.3,
+     "pitch_spread_pct": 109.5
+    }
+   },
+   "after": {
+    "expected": "quieter or breathier",
+    "met": true,
+    "strength": 8.2,
+    "cutoff": 1.92,
+    "plain_takes": 3,
+    "tries": 1,
+    "deltas": {
+     "loudness_db": -4.87,
+     "voiced_ratio": -0.001,
+     "speech_time_pct": 30.4,
+     "pitch_pct": -10.3,
+     "pitch_spread_pct": 2.6
+    }
+   },
+   "outcome": "quieter, but no longer breathy",
+   "emotion": "whisper",
+   "untagged_pass": [
+    false,
+    false,
+    false
+   ],
+   "wrong_line_p": 0.020108651369810104
+  },
+  {
+   "line": "<whisper> यह बात किसी को मत बताना।",
+   "from": "hi-IN",
+   "to": "en-IN",
+   "voice": "simran_hi_latenight",
+   "take": 1,
+   "heard": "Don't tell this to anyone.",
+   "same_meaning_p": 0.960224449634552,
+   "before": {
+    "expected": "quieter or breathier",
+    "met": true,
+    "strength": 10.54,
+    "cutoff": 1.92,
+    "plain_takes": 3,
+    "tries": 1,
+    "deltas": {
+     "loudness_db": -6.26,
+     "voiced_ratio": -0.266,
+     "speech_time_pct": 17.9,
+     "pitch_pct": -2.2,
+     "pitch_spread_pct": 146.4
+    }
+   },
+   "after": {
+    "expected": "quieter or breathier",
+    "met": true,
+    "strength": 10.79,
+    "cutoff": 1.92,
+    "plain_takes": 3,
+    "tries": 1,
+    "deltas": {
+     "loudness_db": -6.41,
+     "voiced_ratio": -0.024,
+     "speech_time_pct": 19.5,
+     "pitch_pct": -7.3,
+     "pitch_spread_pct": -9.5
+    }
+   },
+   "outcome": "quieter, but no longer breathy",
+   "emotion": "whisper",
+   "wrong_line_p": 0.020108651369810104
+  },
+  {
+   "line": "<shout> जल्दी करो, ट्रेन छूट रही है!",
+   "from": "hi-IN",
+   "to": "en-IN",
+   "voice": "simran_hi_latenight",
+   "take": 0,
+   "heard": "Hurry up! We're missing the train!",
+   "same_meaning_p": 0.9710575938224792,
+   "before": {
+    "expected": "louder or higher",
+    "met": true,
+    "strength": 5.92,
+    "cutoff": 2.06,
+    "plain_takes": 3,
+    "tries": 1,
+    "deltas": {
+     "loudness_db": 2.64,
+     "voiced_ratio": 0.064,
+     "speech_time_pct": 8.6,
+     "pitch_pct": 57.9,
+     "pitch_spread_pct": 55.4
+    }
+   },
+   "after": {
+    "expected": "louder or higher",
+    "met": true,
+    "strength": 5.81,
+    "cutoff": 2.06,
+    "plain_takes": 3,
+    "tries": 1,
+    "deltas": {
+     "loudness_db": 3.45,
+     "voiced_ratio": -0.092,
+     "speech_time_pct": -12.3,
+     "pitch_pct": 29.2,
+     "pitch_spread_pct": 54.2
+    }
+   },
+   "outcome": "kept",
+   "emotion": "shout",
+   "untagged_pass": [
+    true,
+    false,
+    false
+   ],
+   "wrong_line_p": 0.02081008441746235
+  },
+  {
+   "line": "<shout> जल्दी करो, ट्रेन छूट रही है!",
+   "from": "hi-IN",
+   "to": "en-IN",
+   "voice": "simran_hi_latenight",
+   "take": 1,
+   "heard": "Hurry up! We're missing the train.",
+   "same_meaning_p": 0.9625182151794434,
+   "before": {
+    "expected": "louder or higher",
+    "met": true,
+    "strength": 6.82,
+    "cutoff": 2.06,
+    "plain_takes": 3,
+    "tries": 1,
+    "deltas": {
+     "loudness_db": 2.23,
+     "voiced_ratio": 0.046,
+     "speech_time_pct": 15.9,
+     "pitch_pct": 69.2,
+     "pitch_spread_pct": 117.2
+    }
+   },
+   "after": {
+    "expected": "louder or higher",
+    "met": true,
+    "strength": 5.64,
+    "cutoff": 2.06,
+    "plain_takes": 3,
+    "tries": 1,
+    "deltas": {
+     "loudness_db": 2.69,
+     "voiced_ratio": -0.024,
+     "speech_time_pct": 4.1,
+     "pitch_pct": 54.5,
+     "pitch_spread_pct": 75.1
+    }
+   },
+   "outcome": "kept",
+   "emotion": "shout",
+   "wrong_line_p": 0.023029323667287827
+  },
+  {
+   "line": "<shout> पानी बंद करो, रसोई भर गई है!",
+   "from": "hi-IN",
+   "to": "en-IN",
+   "voice": "simran_hi_latenight",
+   "take": 0,
+   "heard": "Turn off the water. The kitchen is flooded.",
+   "same_meaning_p": 0.9741382002830505,
+   "before": {
+    "expected": "louder or higher",
+    "met": true,
+    "strength": 7.19,
+    "cutoff": 2.06,
+    "plain_takes": 3,
+    "tries": 1,
+    "deltas": {
+     "loudness_db": 0.63,
+     "voiced_ratio": 0.033,
+     "speech_time_pct": 6.1,
+     "pitch_pct": 74.1,
+     "pitch_spread_pct": 62.5
+    }
+   },
+   "after": {
+    "expected": "louder or higher",
+    "met": true,
+    "strength": 8.78,
+    "cutoff": 2.06,
+    "plain_takes": 3,
+    "tries": 1,
+    "deltas": {
+     "loudness_db": 0.65,
+     "voiced_ratio": 0.081,
+     "speech_time_pct": 5.0,
+     "pitch_pct": 96.9,
+     "pitch_spread_pct": 62.7
+    }
+   },
+   "outcome": "kept",
+   "emotion": "shout",
+   "untagged_pass": [
+    false,
+    true,
+    false
+   ],
+   "wrong_line_p": 0.021663304418325424
+  },
+  {
+   "line": "<shout> पानी बंद करो, रसोई भर गई है!",
+   "from": "hi-IN",
+   "to": "en-IN",
+   "voice": "simran_hi_latenight",
+   "take": 1,
+   "heard": "The water! The kitchen is flooded.",
+   "same_meaning_p": 0.5029315948486328,
+   "before": {
+    "expected": "louder or higher",
+    "met": true,
+    "strength": 6.64,
+    "cutoff": 2.06,
+    "plain_takes": 3,
+    "tries": 1,
+    "deltas": {
+     "loudness_db": -0.4,
+     "voiced_ratio": 0.036,
+     "speech_time_pct": 10.5,
+     "pitch_pct": 67.0,
+     "pitch_spread_pct": 92.1
+    }
+   },
+   "after": {
+    "expected": "louder or higher",
+    "met": true,
+    "strength": 7.45,
+    "cutoff": 2.06,
+    "plain_takes": 3,
+    "tries": 1,
+    "deltas": {
+     "loudness_db": 0.01,
+     "voiced_ratio": 0.093,
+     "speech_time_pct": -2.2,
+     "pitch_pct": 77.7,
+     "pitch_spread_pct": 100.6
+    }
+   },
+   "outcome": "kept",
+   "emotion": "shout",
+   "wrong_line_p": 0.021486951038241386
+  }
+ ]
+}

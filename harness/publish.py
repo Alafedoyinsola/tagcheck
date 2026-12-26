@@ -17,6 +17,7 @@ import soundfile as sf
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 import direct  # noqa: E402
+import dub  # noqa: E402
 import findings  # noqa: E402
 import report  # noqa: E402
 
@@ -33,6 +34,9 @@ DEMOS = [("try-demo-before", "1. As written", "Sent in one request, exactly as t
 
 SCENE = [("try-demo-scene-rules", "Rules only", "The directions stay in the text, so the model says them."),
          ("try-demo-scene-direct", "Directed by Sarvam 105B", "Same script, same voice, try_script.py --direct.")]
+
+
+DUB_EXAMPLES = (0, 10, 4, 33)  # rows of docs/dub_eval.json: a whisper kept, one that lost its breath, a shout, changed words
 
 
 def _mp3(src, dst):
@@ -108,6 +112,37 @@ brackets, Sarvam 105B picks the tags, the TTS model performs it, and Saaras and 
 Most misses were a direction left as a spoken sentence, so read the script first. TagCheck compares it with what was heard and drops a direction nobody
 said, which happened in testing. The recordings were clean AI voices; a phone in a noisy room is harder. <a href='dictate_eval.json'>Every recording's result</a>.</p>
 {''.join(blocks)}</section>"""
+
+
+def dub_html(out):
+    """Whispers and shouts before and after Sarvam's Dubbing API."""
+    ev, clips = ROOT / "docs/dub_eval.json", ROOT / "runs/dub/eval"
+    if not ev.exists() or not clips.exists():
+        return ""
+    E, data = report.E, json.loads(ev.read_text(encoding="utf-8"))
+    s, rows, trs = data["summary"], data["rows"], ""
+    for n in DUB_EXAMPLES:
+        r, players = rows[n], ""
+        for k, label in (("original", "before the dub"), ("dub", "dubbed"), ("dub_untagged", "dubbed, no tag")):
+            dst = out / "audio/demo" / f"dub_{n}_{k}.mp3"
+            _mp3(clips / f"{n}_{k}.wav", dst)
+            players += f"<div><small>{label}</small><audio controls preload=none src='audio/demo/{dst.name}'></audio></div>"
+        words = "" if r["same_meaning_p"] >= dub.SURE else "<br><small class=heard>Check the words: Prism is not sure they mean the same.</small>"
+        trs += (f"<tr><td><code>{E(r['line'])}</code><div class=heard>heard in the dub: {E(r['heard'])}</div></td>"
+                f"<td>{report.badge('pass' if r['outcome'] == 'kept' and not words else 'check')}<br><small class=heard>{E(r['outcome'])}</small>{words}</td>"
+                f"<td style='min-width:240px'>{players}</td></tr>")
+    a, b, u = s["all"], s["breathy"], s["untagged_dubs"]
+    return f"""<section class=block id=dub><div class=kicker>Content Studio</div><h2>Does the whisper survive the dub?</h2>
+<p class=intro>Dub a whispered line and you want a whisper back, in the new language. TagCheck speaks each line with and without its tag, sends both through
+Sarvam's Dubbing API, and runs the same delivery check on the dub.</p>
+<div class=steps><div class='card step'><b>{s['emotion']['shout']['kept']}<small style='font-size:22px;color:var(--muted)'> / {s['emotion']['shout']['takes']}</small></b><span>Shouts that still stand out</span><em>louder or higher than the untagged line in the same dub</em></div>
+<div class='card step'><b>{s['emotion']['whisper']['kept']}<small style='font-size:22px;color:var(--muted)'> / {s['emotion']['whisper']['takes']}</small></b><span>Whispers that stay quieter</span><em>the dub copies the loudness closely</em></div>
+<div class='card step'><b>{b['after']}<small style='font-size:22px;color:var(--muted)'> / {b['before']}</small></b><span>Whispers that stay breathy</span><em>the others measure as quiet normal speech</em></div></div>
+<div class='data card' style='margin-top:24px'><div class=tablewrap><table><tr><th>Line</th><th>Verdict</th><th>Listen</th></tr>{trs}</table></div></div>
+<p class=notice>{s['lines']} lines, {a['takes']} dubbed takes: English to Hindi and Tamil, Hindi to English, two AI voices. The untagged lines in the dubs passed the
+check {u['passed']} of {u['takes']} times, so it works on dubbed audio. We added the breathiness check after the first results looked too good, and a second measure of voicing
+agreed with it. Prism was unsure about the words of {a['check_words']} takes; some of those may be Saaras mishearing the dub. A small test, measured by code: listen for yourself.
+<a href='dub_eval.json'>Every take</a>.</p></section>"""
 
 
 def handwritten_html(cards, out):
@@ -194,7 +229,7 @@ def publish_demo(out):
         return steps, blocks
 
     steps, blocks = cards(runs)
-    scene = scene_html(cards) + panel_html() + spoken_html(cards, out) + handwritten_html(cards, out) + photo_html(cards, out)
+    scene = scene_html(cards) + panel_html() + dub_html(out) + spoken_html(cards, out) + handwritten_html(cards, out) + photo_html(cards, out)
     links = [("Report", "./"), ("Studio", "./#studio"), ("Voices", "./#voices"), ("Findings", "findings.html")]
     doc = f"""{report.head_html("TagCheck: one script, fixed and re-tested")}{report.nav_html(links)}<main class=wrap>
 <section class=hero><div class=eyebrow>Live demo &middot; harness/try_script.py</div><h1>One messy script, fixed and re-tested.</h1>

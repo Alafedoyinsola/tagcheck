@@ -125,6 +125,30 @@ def test_panel_takes_the_majority_and_shows_the_split():
     assert [s["line"] for s in out["split"]] == ["Someone is coming."] and any("down" in p[0] for p in out["rejected"])
 
 
+def test_dub_is_cut_where_the_takes_were_and_whispers_need_breath():
+    import dub as DB
+    import numpy as np
+    import soundfile as sf
+    import io
+
+    def tone(hz, secs):
+        b = io.BytesIO()
+        sf.write(b, (0.3 * np.sin(2 * np.pi * hz * np.arange(int(16000 * secs)) / 16000)).astype("float32"), 16000, format="WAV")
+        return b.getvalue()
+    wav, marks = DB.reel([tone(200, 1.0), tone(300, 0.5), tone(400, 0.8)])
+    pieces = DB.cut(wav, marks)
+    assert [round(DB.audio.features(p)["pitch_hz"], -1) for p in pieces] == [200, 300, 400]
+    assert DB.split_tag("<whisper> Hi.") == ("whisper", "Hi.") and DB.dub_code("od-IN") == "or-IN"
+
+    def c(met, voiced):
+        return dict(met=met, cutoff=1.92, plain_takes=3, deltas=dict(voiced_ratio=voiced))
+    assert DB.outcome("whisper", c(True, -0.3), c(True, -0.2)) == "kept"
+    assert DB.outcome("whisper", c(True, -0.3), c(True, -0.02)) == "quieter, but no longer breathy"
+    assert DB.outcome("shout", c(True, 0), c(True, 0)) == "kept"
+    assert DB.outcome("shout", c(True, 0), c(False, 0)) == "lost in the dub"
+    assert DB.outcome("shout", c(False, 0), c(True, 0)) == "no effect before the dub"
+
+
 def test_dictate_reads_a_recording():
     import dictate as DI
 

@@ -1,4 +1,4 @@
-"""Thin REST client for the eight Sarvam APIs the harness uses.
+"""Thin REST client for the nine Sarvam APIs the harness uses.
 
 - Bulbul text to speech   POST /text-to-speech
 - Saaras speech to text   POST /speech-to-text
@@ -8,6 +8,7 @@
 - Token Factory chat      POST /v2/chat/completions, with an open-weight model
 - Document AI Parse       POST /doc-ai/v1/job/parse, then poll
 - Dictate                 POST /v2/dictate
+- Dubbing                 POST /dubbing/jobs, upload, start, then poll
 
 The key comes from SARVAM_API_KEY. The TTS model id comes from TTS_MODEL, so
 the beta model's name never appears in this public repo.
@@ -128,6 +129,53 @@ class Sarvam:
             if time.time() - t0 > wait:
                 raise SarvamError(200, f"Document AI job {job} still {st['status']} after {wait}s")
             time.sleep(2)
+
+    def start_dub(self, name, wav, source, targets):
+        """Content Studio's Dubbing API, cloning the speaker. Returns the job id; keep it, because starting
+        is what costs: per second of audio, once for each target language."""
+        r, _ = self._post("/dubbing/jobs", ok=(200, 201), json={
+            "src_lang": source, "target_langs": targets, "export_options": ["audio"], "voice_cloning": True,
+            "num_speakers": 1, "job_name": name})
+        job = r.json()["data"]
+        # The upload address is a signed storage link: the API key must not be sent there.
+        up = requests.put(job["upload_url"], data=wav, timeout=120,
+                          headers={"Content-Type": "audio/wav", "x-ms-blob-type": "BlockBlob"})
+        if up.status_code not in (200, 201):
+            raise SarvamError(up.status_code, "upload failed")
+        self._post(f"/dubbing/jobs/{job['job_id']}/start", ok=(200, 201, 202))
+        return job["job_id"]
+
+    def finish_dub(self, job, targets, wait=1200):
+        """Wait for a dubbing job and download it. Returns {target language: wav}."""
+        path, t0 = f"/dubbing/jobs/{job}", time.time()
+        while True:
+            st = self._get(path + "/live-status")["data"]
+            if st["status"] in ("failed", "deleted"):
+                raise SarvamError(200, f"dubbing {st['status']}: {st.get('error_message')}")
+            if st["status"] in ("completed", "partial_failure"):
+                files = self._get(path + "/export-status?limit=100")["data"]["exports"]
+                ready = {f["target_language"]: f["download_url"] for f in files
+                         if f["export_type"] == "audio" and f["status"] == "completed" and f.get("download_url")}
+                if set(targets) <= set(ready):
+                    return {t: self._download(ready[t]) for t in targets}
+                if st["status"] == "partial_failure" or any(f["status"] == "failed" for f in files):
+                    raise SarvamError(200, f"dubbing job {job}: no audio for {sorted(set(targets) - set(ready))}")
+            if time.time() - t0 > wait:
+                raise SarvamError(200, f"dubbing job {job} still {st['status']} after {wait}s")
+            time.sleep(8)
+
+    def _download(self, url, retries=4):
+        """A signed link: no API key in the request, and no link in the error."""
+        for attempt in range(retries + 1):
+            try:
+                r = requests.get(url, timeout=120)
+                if r.status_code == 200:
+                    return r.content
+                why = f"HTTP {r.status_code}"
+            except requests.RequestException as e:
+                why = type(e).__name__
+            time.sleep(3 * (attempt + 1))
+        raise SarvamError(200, f"download failed: {why}")
 
     def _get(self, path, retries=3):
         for attempt in range(retries + 1):

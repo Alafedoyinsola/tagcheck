@@ -38,6 +38,7 @@ text with tags ──► Sarvam TTS (Bulbul) ──► audio
 | Document AI | Reads the script from a PDF, a photo or a Word file |
 | Dictate | Writes down a script you say out loud, with the directions in brackets |
 | Token Factory | Two open-weight models (GLM-5.3 Flash, DeepSeek V4.1 Flash) give a second opinion on the directions and vote with Sarvam 105B |
+| Content Studio (Dubbing API) | Dubs whispered and shouted lines into another language, so TagCheck can test whether the delivery survives |
 | Sarvam Translate | Writes the test lines for the 9 languages we can't write ourselves |
 
 **Indian languages (11):** English (en-IN), Hindi (hi-IN), Bengali (bn-IN), Gujarati (gu-IN), Kannada (kn-IN), Malayalam (ml-IN), Marathi (mr-IN), Odia (od-IN), Punjabi (pa-IN), Tamil (ta-IN) and Telugu (te-IN). Each one is spoken by the TTS model, neutral and with `<happy>`, and heard back by Saaras. The emotion, fade and date tests run in English and Hindi, and the fixer writes dates in English or Hindi month names.
@@ -151,6 +152,25 @@ Record up to 30 seconds and say the directions as you go: "Whispering. The cake 
 
 On 8 new scripts in 5 languages, each read by 3 AI voices, 42 of 51 lines came back with exact words and the right direction. Most misses were a direction left as a spoken sentence ("Getting nervous."), so read the script before you spend credits. These were clean recordings; we have not tested a noisy room or, yet, a real person's voice. [Every result](docs/dictate_eval.json); [listen](https://alafedoyinsola.github.io/tagcheck/demo.html#spoken).
 
+### Check that a whisper survives a dub
+
+```bash
+python harness/dub.py "<whisper> The key is under the blue flowerpot." --to hi ta
+```
+
+TagCheck speaks the line with and without its tag, sends all takes through Sarvam's Dubbing API in one recording, cuts the dub at the same times and runs the usual delivery check on it. Saaras and Prism then compare the words. It prints the estimated cost first (Rs 40 per minute of audio for each language) and keeps finished dubs, so a rerun is free.
+
+On 12 lines and 40 dubbed takes (English to Hindi and Tamil, Hindi to English, two AI voices):
+
+| In the dub | Takes |
+| --- | --- |
+| Shouts still louder or higher than the untagged line | 20 of 20 |
+| Whispers still quieter | 20 of 20 |
+| Whispers still breathy | **8 of 20** |
+| Untagged lines that passed by chance | 2 of 60 |
+
+So the dub copies how loud a line is, but most whispers measure as quiet normal speech. We added the breathiness check after the first results looked too good; a second measure of voicing agreed with it. Prism was unsure about the words of 5 takes, and some of those may be Saaras mishearing the dub. This is a small test, so listen before you trust it. [Every take](docs/dub_eval.json); [listen](https://alafedoyinsola.github.io/tagcheck/demo.html#dub).
+
 ### Start from a PDF or a photo
 
 ```bash
@@ -183,7 +203,7 @@ Open `runs/day1/report.html`. Clips and API answers are cached in `runs/<name>/c
 ## Files
 
 - `harness/cases.py`: every test case, each linked to the claim it tests
-- `harness/sarvam.py`: REST client for TTS, STT, Prism, Translate, Sarvam 105B, Token Factory, Document AI and Dictate
+- `harness/sarvam.py`: REST client for TTS, STT, Prism, Translate, Sarvam 105B, Token Factory, Document AI, Dictate and Dubbing
 - `harness/audio.py`, `harness/textscore.py`: measurements
 - `harness/noise.py`: is a change bigger than normal variation? `harness/noise_eval.py` sets the cutoffs and scores them on new lines
 - `harness/run.py`: the round trip; `harness/report.py`: the HTML report
@@ -193,6 +213,7 @@ Open `runs/day1/report.html`. Clips and API answers are cached in `runs/<name>/c
 - `harness/read_doc.py`: script from a PDF, photo or Word file; `harness/read_eval.py` and `tests/pages/` check it
 - `harness/direct.py`: Sarvam 105B picks the tags; `harness/direct_eval.py` and `tests/direct_scripts.json` score it
 - `harness/panel.py`: three models vote on the tags; `harness/director_eval.py` compares six models
+- `harness/dub.py`: does the delivery survive a dub; `harness/dub_eval.py` scores it
 - `harness/dictate.py`: script from a recording; `harness/dictate_eval.py` and `tests/spoken_scripts.json` score it
 - `TRY.md`: a short guided tour
 - `VIDEO.md`: shot list for the demo video
