@@ -5,6 +5,8 @@ import shutil
 import sys
 from pathlib import Path
 
+import home
+
 E = html.escape
 
 
@@ -360,10 +362,10 @@ def featured_pairs(res):
     return "".join(cards)
 
 
-def head_html(title):
+def head_html(title, extra=""):
     return (f"<!DOCTYPE html><html lang=en><head><meta charset=utf-8><meta name=viewport content='width=device-width,initial-scale=1'>"
             f"<title>{E(title)}</title><meta name=description content=\"TagCheck tests the docs' claims about Sarvam's latest TTS model, "
-            f"then checks and fixes your scripts.\"><link rel=stylesheet href='style.css'></head><body>")
+            f"then checks and fixes your scripts.\">{extra}<link rel=stylesheet href='style.css'></head><body>")
 
 
 def nav_html(links):
@@ -441,24 +443,29 @@ def write(res, run_dir, out_name="report.html", note="", demo=False):
     hl = headline(res)
     whisper_rate = f"{hl[2][0]} of {hl[2][1]}" if rk and len(hl) == 4 else "most"
     pairs = featured_pairs(res)
-    links = [("Findings", "#findings"), ("Studio", "#studio"), ("Hear it", "#hear"), ("Voices", "#voices"),
-             ("Control", "#control"), ("Listen", "#listen"), ("Every clip", "#clips")]
+    links = [("Findings", "#findings"), ("Studio", "#studio"), ("Voices", "#voices"), ("Every clip", "#clips")]
     if demo:
-        links += [("Demo", "demo.html"), ("For Sarvam", "findings.html")]
+        links += [("Sarvam products", "#sarvam"), ("Demos", "demo.html"), ("For Sarvam", "findings.html")]
     dry = ("<div class=dry>DRY RUN: synthetic tones and fake transcripts, not real model output. "
            "For testing the pipeline only.</div>") if res["dry_run"] else ""
-    demo_btn = ("<a class=btn href='demo.html'>See a script fixed &rarr;</a>"
-                "<a class=btn href='findings.html'>Findings for Sarvam's team</a>") if demo else ""
+    first = products = extra = ""
+    demo_btn = f"<a class=btn href='{GITHUB}'>Code on GitHub</a>"
+    if demo:
+        first = home.hear_first(Path(run_dir))
+        products = home.products_html(home.products(n_clips, *hl[0][:2]))
+        extra = home.share_tags("TagCheck: hear what your voice script gets wrong")
+        demo_btn = (f"<a class=btn href='{home.VIDEO}'>&#9654; Watch the video (1:50)</a>"
+                    "<a class=btn href='findings.html'>Findings for Sarvam's team</a>")
 
-    doc = f"""{head_html("TagCheck: Sarvam's latest TTS model, tested")}{nav_html(links)}<main class=wrap>{dry}
+    doc = f"""{head_html("TagCheck: Sarvam's latest TTS model, tested", extra)}{nav_html(links)}<main class=wrap>{dry}
 <section class=hero><div class=eyebrow>Beta test &middot; Sarvam's latest TTS model</div>
 <h1>We tested every promise in the docs.</h1>
 <p class=lede>TagCheck sends each tag claim through a round trip: the model speaks, Saaras listens back, Sarvam Prism judges,
 and each emotion is compared with the same words untagged. Then it turns what it learned into a checker and fixer you can use before you spend credits.</p>
-<div class=cta><a class='btn primary' href='#studio'>Check a script</a>{demo_btn}<a class=btn href='{GITHUB}'>Code on GitHub</a></div>
+<div class=cta><a class='btn primary' href='#studio'>Check a script</a>{demo_btn}</div>{first}
 <div class=stats>{stats}</div>
 <p class=notice>{n_clips} clips, {chars:,} characters sent, {len(v)} claims. All voices are AI-generated. {note}</p></section>
-
+{products}
 <section class=block id=findings><div class=kicker>Findings</div><h2>Do the docs' claims hold?</h2>
 <p class=intro>One verdict per claim, with the numbers behind it. The audio checks are simple loudness, pitch and timing measures, not an emotion
 classifier, so each verdict links back to clips you can hear.</p><div class=verdicts>{cards}</div></section>
@@ -501,7 +508,8 @@ match or Sarvam Prism (p &gt; 0.5). Red rows need a listen.</p>
 {table("Untagged twins", "Baselines used for the comparisons above.", rows("baseline"))}
 </section></main>
 <footer><div class=wrap><p><b>TagCheck</b> is a beta-testing harness for Sarvam's latest TTS model, built for the Sarvam AI Year-End Hackathon
-(Beta Testers track). It uses Sarvam's latest TTS model, Saaras ({E(res['stt_model'])}), Sarvam Prism and Sarvam Translate. All voices on these pages are
+(Beta Testers track). The report uses Sarvam's latest TTS model, Saaras ({E(res['stt_model'])}), Sarvam Prism and Sarvam Translate; the demos add
+Sarvam 105B, Token Factory, Dictate, Document AI and the Dubbing API. All voices on these pages are
 AI-generated from test lines we wrote or Sarvam Translate wrote. Code and method: <a href='{GITHUB}'>{GITHUB.replace('https://', '')}</a>.</p></div></footer>
 <script src="lint.js"></script><script>""" + PAGE_JS + """</script>
 </body></html>"""

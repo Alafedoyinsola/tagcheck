@@ -16,6 +16,7 @@ import cases  # noqa: E402
 import direct as D  # noqa: E402
 import findings  # noqa: E402
 import fix as F  # noqa: E402
+import home  # noqa: E402
 import lint  # noqa: E402
 import read_doc as RD  # noqa: E402
 import textscore as T  # noqa: E402
@@ -311,6 +312,19 @@ def test_findings_markdown_stays_clean(tmp=ROOT / "runs" / "_test_findings.md"):
                   if ln.startswith("TTS_MODEL=")), "") if env.exists() else ""
     for banned in filter(None, (model.lower(), "@gmail")):
         assert banned not in text.lower(), "private name in FINDINGS.md"
+
+
+def test_home_page_numbers_match_the_results():
+    rows = home.products(409, 0, 93)
+    assert len(rows) == 9
+    said = {n: r for n, _, r, _ in rows}
+    d = json.loads((ROOT / "docs/direct_eval.json").read_text(encoding="utf-8"))["summary"]["held_out"]
+    assert said["Sarvam 105B"].startswith(f"{d['cues_hit']} of {d['cues']} ")
+    pages = {"": (ROOT / "docs/index.html").read_text(encoding="utf-8"), "demo.html": (ROOT / "docs/demo.html").read_text(encoding="utf-8")}
+    for _, _, _, link in rows:
+        page, anchor = link.split("#")
+        assert f"id={anchor}" in pages[page], link
+    assert home.mark("We won, Whispering, <b>") == "We won, <mark>Whispering</mark>, &lt;b&gt;"
 
 
 # --- Sarvam 105B as director (scripted answers, no API) --------------------

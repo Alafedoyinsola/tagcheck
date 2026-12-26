@@ -57,6 +57,22 @@ h1 { font-size: clamp(34px, 5.2vw, 58px); line-height: 1.04; letter-spacing: -.0
 .stat em { display: block; font-style: normal; color: var(--muted); font-size: 13.5px; margin-top: 2px; }
 .notice { color: var(--muted); font-size: 14px; margin: 18px 0 0; }
 
+/* hear it first, and the products */
+.firsts { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 32px 0 0; }
+.card.first { padding: 18px 20px; display: flex; flex-direction: column; gap: 12px; border-top: 4px solid var(--fails); }
+.card.first.after { border-top-color: var(--holds); }
+.first h3 { margin: 0; font-size: 18px; letter-spacing: -.01em; }
+.first .line { font-family: var(--mono); font-size: 13.5px; background: var(--surface-2); padding: 10px 12px; border-radius: 8px; white-space: pre-line; flex: 1; }
+.first p { margin: 0; font-size: 14.5px; }
+.first .delta { font-weight: 600; }
+.first mark { background: var(--err-bg); color: var(--fails); font-weight: 700; padding: 1px 4px; border-radius: 4px; }
+.firsts + .stats { margin-top: 14px; }
+.products { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+.product { padding: 16px 18px; color: var(--ink); text-decoration: none; display: flex; flex-direction: column; gap: 4px; }
+.product:hover { border-color: var(--accent); }
+.product span { color: var(--muted); font-size: 14.5px; }
+.product em { font-style: normal; font-weight: 600; font-size: 14px; color: var(--accent); margin-top: auto; padding-top: 6px; }
+
 /* sections */
 section.block { padding: 56px 0 8px; }
 h2 { font-size: clamp(24px, 3vw, 32px); letter-spacing: -.025em; line-height: 1.15; margin: 0 0 8px; }
@@ -176,11 +192,15 @@ footer p { max-width: 80ch; }
 
 @media (max-width: 900px) {
   .stats { grid-template-columns: repeat(2, 1fr); }
-  .verdicts, .ab, .steps { grid-template-columns: 1fr; }
+  .verdicts, .ab, .steps, .firsts { grid-template-columns: 1fr; }
+  .products { grid-template-columns: repeat(2, 1fr); }
   .studio { grid-template-columns: 1fr; }
   .studio .pane + .pane { border-left: 0; border-top: 1px solid var(--line); }
   .barrow { grid-template-columns: 22px 1fr 96px; }
   .barrow .track { grid-column: 2 / 4; grid-row: 2; }
-  .nav nav { display: none; }
+  .nav .wrap { flex-wrap: wrap; gap: 4px 16px; height: auto; padding-top: 10px; padding-bottom: 10px; }
+  .nav nav { order: 3; width: 100%; padding: 4px 0; }
+  html { scroll-padding-top: 96px; }
   .hero { padding-top: 40px; }
 }
+@media (max-width: 560px) { .products { grid-template-columns: 1fr; } }
