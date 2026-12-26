@@ -1,0 +1,1214 @@
+{
+ "summary": {
+  "tuning": {
+   "scripts": 8,
+   "recordings": 24,
+   "lines": 51,
+   "right": 50,
+   "languages": 4,
+   "invented_dropped": 0,
+   "words_added": 0
+  },
+  "held_out": {
+   "scripts": 8,
+   "recordings": 24,
+   "lines": 51,
+   "right": 42,
+   "languages": 5,
+   "invented_dropped": 0,
+   "words_added": 0
+  }
+ },
+ "rows": [
+  {
+   "id": "party",
+   "set": "tuning",
+   "voice": "roopa_hi_narration",
+   "said": "Whispering. The cake is in the kitchen. Now, um, shouting. Happy birthday, Meera! Then she giggles. You remembered!",
+   "score": [
+    [
+     "The cake is in the kitchen",
+     true
+    ],
+    [
+     "Happy birthday, Meera",
+     true
+    ],
+    [
+     "You remembered",
+     true
+    ]
+   ],
+   "script": "(Whispering) The cake is in the kitchen.\n(Now shouting) Happy birthday, Meera!\n(Then she giggles) You remembered.",
+   "heard": "Whispering, \"The cake is in the kitchen.\" Now, um, shouting, \"Happy birthday, Mira!\" Then she giggles, \"You remembered.\"",
+   "added": [],
+   "left_out": [
+    "um",
+    "mira"
+   ],
+   "invented": [],
+   "lang": "en",
+   "degraded": null,
+   "seconds": 8.16
+  },
+  {
+   "id": "party",
+   "set": "tuning",
+   "voice": "simran_hi_latenight",
+   "said": "Whispering. The cake is in the kitchen. Now, um, shouting. Happy birthday, Meera! Then she giggles. You remembered!",
+   "score": [
+    [
+     "The cake is in the kitchen",
+     true
+    ],
+    [
+     "Happy birthday, Meera",
+     true
+    ],
+    [
+     "You remembered",
+     true
+    ]
+   ],
+   "script": "(Whispering) The cake is in the kitchen.\n(Now, shouting) Happy birthday, Meera!\n(Then she giggles) You remembered?",
+   "heard": "Whispering, \"The cake is in the kitchen.\" Now, shouting, \"Happy birthday, Meera!\" Then she giggles, \"You remembered?\"",
+   "added": [],
+   "left_out": [],
+   "invented": [],
+   "lang": "en",
+   "degraded": null,
+   "seconds": 7.68
+  },
+  {
+   "id": "party",
+   "set": "tuning",
+   "voice": "aparna_en_companion",
+   "said": "Whispering. The cake is in the kitchen. Now, um, shouting. Happy birthday, Meera! Then she giggles. You remembered!",
+   "score": [
+    [
+     "The cake is in the kitchen",
+     false
+    ],
+    [
+     "Happy birthday, Meera",
+     true
+    ],
+    [
+     "You remembered",
+     true
+    ]
+   ],
+   "script": "(Whispering) The cake is in the kitchen now.\n(Shouting) Happy birthday, Meera!\n(Then she giggles) You remembered.",
+   "heard": "Whispering, \"The cake is in the kitchen now.\" Shouting, \"Happy birthday, Meera!\" Then she giggles, \"You remembered.\"",
+   "added": [],
+   "left_out": [],
+   "invented": [],
+   "lang": "en",
+   "degraded": null,
+   "seconds": 8.32
+  },
+  {
+   "id": "door",
+   "set": "tuning",
+   "voice": "roopa_hi_narration",
+   "said": "In an angry voice. Who left the door open? Then, sadly. The cat is gone.",
+   "score": [
+    [
+     "Who left the door open",
+     true
+    ],
+    [
+     "The cat is gone",
+     true
+    ]
+   ],
+   "script": "(In an angry voice) Who left the door open?\n(Then, sadly) The cat is gone.",
+   "heard": "In an angry voice, \"Who left the door open?\" Then, sadly, \"The cat is gone.\"",
+   "added": [],
+   "left_out": [],
+   "invented": [],
+   "lang": "en",
+   "degraded": null,
+   "seconds": 6.32
+  },
+  {
+   "id": "door",
+   "set": "tuning",
+   "voice": "simran_hi_latenight",
+   "said": "In an angry voice. Who left the door open? Then, sadly. The cat is gone.",
+   "score": [
+    [
+     "Who left the door open",
+     true
+    ],
+    [
+     "The cat is gone",
+     true
+    ]
+   ],
+   "script": "(In an angry voice) Who left the door open?\n(Then, sadly) The cat is gone.",
+   "heard": "In an angry voice, \"Who left the door open?\" Then, sadly, \"The cat is gone.\"",
+   "added": [],
+   "left_out": [],
+   "invented": [],
+   "lang": "en",
+   "degraded": null,
+   "seconds": 5.52
+  },
+  {
+   "id": "door",
+   "set": "tuning",
+   "voice": "aparna_en_companion",
+   "said": "In an angry voice. Who left the door open? Then, sadly. The cat is gone.",
+   "score": [
+    [
+     "Who left the door open",
+     true
+    ],
+    [
+     "The cat is gone",
+     true
+    ]
+   ],
+   "script": "(In an angry voice) Who left the door open?\n(Then, sadly) The cat is gone.",
+   "heard": "In an angry voice, \"Who left the door open?\" Then, sadly, \"The cat is gone.\"",
+   "added": [],
+   "left_out": [],
+   "invented": [],
+   "lang": "en",
+   "degraded": null,
+   "seconds": 6.72
+  },
+  {
+   "id": "correction",
+   "set": "tuning",
+   "voice": "roopa_hi_narration",
+   "said": "Excited. We leave on Monday, no sorry, on Tuesday. Then whispering. Don't tell Dad.",
+   "score": [
+    [
+     "We leave on Tuesday",
+     true
+    ],
+    [
+     "Don't tell Dad",
+     true
+    ]
+   ],
+   "script": "(Excited) We leave on Tuesday.\n(whispering) Do not tell Dad.",
+   "heard": "Excited, we leave on Monday. No, sorry, on Tuesday. Then whispering, \"Do not tell Dad.\"",
+   "added": [],
+   "left_out": [
+    "monday no sorry on",
+    "then"
+   ],
+   "invented": [],
+   "lang": "en",
+   "degraded": null,
+   "seconds": 6.16
+  },
+  {
+   "id": "correction",
+   "set": "tuning",
+   "voice": "simran_hi_latenight",
+   "said": "Excited. We leave on Monday, no sorry, on Tuesday. Then whispering. Don't tell Dad.",
+   "score": [
+    [
+     "We leave on Tuesday",
+     true
+    ],
+    [
+     "Don't tell Dad",
+     true
+    ]
+   ],
+   "script": "(Excited) We leave on Tuesday.\n(whispering) Do not tell Dad.",
+   "heard": "Excited, we leave on Monday. No sorry, on Tuesday. Then, whispering, Do not tell Dad.",
+   "added": [],
+   "left_out": [
+    "monday no sorry on",
+    "then"
+   ],
+   "invented": [],
+   "lang": "en",
+   "degraded": null,
+   "seconds": 6.8
+  },
+  {
+   "id": "correction",
+   "set": "tuning",
+   "voice": "aparna_en_companion",
+   "said": "Excited. We leave on Monday, no sorry, on Tuesday. Then whispering. Don't tell Dad.",
+   "score": [
+    [
+     "We leave on Tuesday",
+     true
+    ],
+    [
+     "Don't tell Dad",
+     true
+    ]
+   ],
+   "script": "(Excited) We leave on Tuesday.\n(whispering) Do not tell Dad.",
+   "heard": "Excited. We leave on Monday. No sorry. On Tuesday. Then whispering, Do not tell Dad.",
+   "added": [],
+   "left_out": [
+    "monday no sorry on",
+    "then"
+   ],
+   "invented": [],
+   "lang": "en",
+   "degraded": null,
+   "seconds": 7.36
+  },
+  {
+   "id": "not_a_direction",
+   "set": "tuning",
+   "voice": "roopa_hi_narration",
+   "said": "Please stop shouting at the dog. He was only whispering to his friends.",
+   "score": [
+    [
+     "Please stop shouting at the dog",
+     true
+    ],
+    [
+     "He was only whispering to his friends",
+     true
+    ]
+   ],
+   "script": "Please stop shouting at the dog. He was only whispering to his friends.",
+   "heard": "Please stop shouting at the dog. He was only whispering to his friends.",
+   "added": [],
+   "left_out": [],
+   "invented": [],
+   "lang": "en",
+   "degraded": null,
+   "seconds": 3.92
+  },
+  {
+   "id": "not_a_direction",
+   "set": "tuning",
+   "voice": "simran_hi_latenight",
+   "said": "Please stop shouting at the dog. He was only whispering to his friends.",
+   "score": [
+    [
+     "Please stop shouting at the dog",
+     true
+    ],
+    [
+     "He was only whispering to his friends",
+     true
+    ]
+   ],
+   "script": "Please stop shouting at the dog. He was only whispering to his friends.",
+   "heard": "Please stop shouting at the dog. He was only whispering to his friends.",
+   "added": [],
+   "left_out": [],
+   "invented": [],
+   "lang": "en",
+   "degraded": null,
+   "seconds": 4.56
+  },
+  {
+   "id": "not_a_direction",
+   "set": "tuning",
+   "voice": "aparna_en_companion",
+   "said": "Please stop shouting at the dog. He was only whispering to his friends.",
+   "score": [
+    [
+     "Please stop shouting at the dog",
+     true
+    ],
+    [
+     "He was only whispering to his friends",
+     true
+    ]
+   ],
+   "script": "Please stop shouting at the dog. He was only whispering to his friends.",
+   "heard": "Please stop shouting at the dog. He was only whispering to his friends.",
+   "added": [],
+   "left_out": [],
+   "invented": [],
+   "lang": "en",
+   "degraded": null,
+   "seconds": 5.76
+  },
+  {
+   "id": "no_directions",
+   "set": "tuning",
+   "voice": "roopa_hi_narration",
+   "said": "The train to Pune leaves from platform four. Please keep your ticket ready.",
+   "score": [
+    [
+     "The train to Pune leaves from platform 4",
+     true
+    ],
+    [
+     "Please keep your ticket ready",
+     true
+    ]
+   ],
+   "script": "The train to Pune leaves from platform 4. Please keep your ticket ready.",
+   "heard": "The train to Pune leaves from platform 4. Please keep your ticket ready.",
+   "added": [],
+   "left_out": [],
+   "invented": [],
+   "lang": "en",
+   "degraded": null,
+   "seconds": 4.4
+  },
+  {
+   "id": "no_directions",
+   "set": "tuning",
+   "voice": "simran_hi_latenight",
+   "said": "The train to Pune leaves from platform four. Please keep your ticket ready.",
+   "score": [
+    [
+     "The train to Pune leaves from platform 4",
+     true
+    ],
+    [
+     "Please keep your ticket ready",
+     true
+    ]
+   ],
+   "script": "The train to Pune leaves from platform 4. Please keep your ticket ready.",
+   "heard": "The train to Pune leaves from platform 4. Please keep your ticket ready.",
+   "added": [],
+   "left_out": [],
+   "invented": [],
+   "lang": "en",
+   "degraded": null,
+   "seconds": 4.96
+  },
+  {
+   "id": "no_directions",
+   "set": "tuning",
+   "voice": "aparna_en_companion",
+   "said": "The train to Pune leaves from platform four. Please keep your ticket ready.",
+   "score": [
+    [
+     "The train to Pune leaves from platform 4",
+     true
+    ],
+    [
+     "Please keep your ticket ready",
+     true
+    ]
+   ],
+   "script": "The train to Pune leaves from platform 4. Please keep your ticket ready.",
+   "heard": "The train to Pune leaves from platform 4. Please keep your ticket ready.",
+   "added": [],
+   "left_out": [],
+   "invented": [],
+   "lang": "en",
+   "degraded": null,
+   "seconds": 5.04
+  },
+  {
+   "id": "hindi",
+   "set": "tuning",
+   "voice": "roopa_hi_narration",
+   "said": "फुसफुसाते हुए। कोई हमारी बात सुन रहा है। अब गुस्से से। तुमने दरवाज़ा खुला क्यों छोड़ा?",
+   "score": [
+    [
+     "कोई हमारी बात सुन रहा है",
+     true
+    ],
+    [
+     "तुमने दरवाज़ा खुला क्यों छोड़ा",
+     true
+    ]
+   ],
+   "script": "(फुसफुसाते हुए) कोई हमारी बात सुन रहा है।\n(अब गुस्से से) तुमने दरवाज़ा खुला क्यों छोड़ा?",
+   "heard": "फुसफुसाते हुए कोई हमारी बात सुन रहा है। अब गुस्से से, तुमने दरवाज़ा खुला क्यों छोड़ा?",
+   "added": [],
+   "left_out": [],
+   "invented": [],
+   "lang": "hi",
+   "degraded": null,
+   "seconds": 6.0
+  },
+  {
+   "id": "hindi",
+   "set": "tuning",
+   "voice": "simran_hi_latenight",
+   "said": "फुसफुसाते हुए। कोई हमारी बात सुन रहा है। अब गुस्से से। तुमने दरवाज़ा खुला क्यों छोड़ा?",
+   "score": [
+    [
+     "कोई हमारी बात सुन रहा है",
+     true
+    ],
+    [
+     "तुमने दरवाज़ा खुला क्यों छोड़ा",
+     true
+    ]
+   ],
+   "script": "(फुसफुसाते हुए) कोई हमारी बात सुन रहा है?\n(अब गुस्से से) तुमने दरवाज़ा खुला क्यों छोड़ा?",
+   "heard": "फुसफुसाते हुए, कोई हमारी बात सुन रहा है? अब गुस्से से, तुमने दरवाज़ा खुला क्यों छोड़ा?",
+   "added": [],
+   "left_out": [],
+   "invented": [],
+   "lang": "hi",
+   "degraded": null,
+   "seconds": 7.36
+  },
+  {
+   "id": "hindi",
+   "set": "tuning",
+   "voice": "roopa_hi_companion",
+   "said": "फुसफुसाते हुए। कोई हमारी बात सुन रहा है। अब गुस्से से। तुमने दरवाज़ा खुला क्यों छोड़ा?",
+   "score": [
+    [
+     "कोई हमारी बात सुन रहा है",
+     true
+    ],
+    [
+     "तुमने दरवाज़ा खुला क्यों छोड़ा",
+     true
+    ]
+   ],
+   "script": "(फुसफुसाते हुए) कोई हमारी बात सुन रहा है?\n(अब गुस्से से) तुमने दरवाज़ा खुला क्यों छोड़ा?",
+   "heard": "फुसफुसाते हुए, कोई हमारी बात सुन रहा है? अब गुस्से से, तुमने दरवाज़ा खुला क्यों छोड़ा?",
+   "added": [],
+   "left_out": [],
+   "invented": [],
+   "lang": "hi",
+   "degraded": null,
+   "seconds": 6.16
+  },
+  {
+   "id": "tamil",
+   "set": "tuning",
+   "voice": "roopa_hi_narration",
+   "said": "மகிழ்ச்சியுடன். நாம் வெற்றி பெற்றோம்! இப்போது சோகமாக. ஆனால் அப்பா இங்கே இல்லை.",
+   "score": [
+    [
+     "நாம் வெற்றி பெற்றோம்",
+     true
+    ],
+    [
+     "ஆனால் அப்பா இங்கே இல்லை",
+     true
+    ]
+   ],
+   "script": "(மகிழ்ச்சியுடன்) நாம் வெற்றி பெற்றோம்.\n(இப்போது சோகமாக) ஆனால் அப்பா இங்கே இல்லை.",
+   "heard": "மகிழ்ச்சியுடன் நாம் வெற்றி பெற்றோம். இப்போது சோகமாக, ஆனால் அப்பா இங்கே இல்லை.",
+   "added": [],
+   "left_out": [],
+   "invented": [],
+   "lang": "ta",
+   "degraded": null,
+   "seconds": 6.08
+  },
+  {
+   "id": "tamil",
+   "set": "tuning",
+   "voice": "simran_hi_latenight",
+   "said": "மகிழ்ச்சியுடன். நாம் வெற்றி பெற்றோம்! இப்போது சோகமாக. ஆனால் அப்பா இங்கே இல்லை.",
+   "score": [
+    [
+     "நாம் வெற்றி பெற்றோம்",
+     true
+    ],
+    [
+     "ஆனால் அப்பா இங்கே இல்லை",
+     true
+    ]
+   ],
+   "script": "(மகிழ்ச்சியுடன்) நாம் வெற்றி பெற்றோம்.\n(இப்போது சோகமாக) ஆனால் அப்பா இங்கே இல்லை.",
+   "heard": "மகிழ்ச்சியுடன் நாம் வெற்றி பெற்றோம். இப்போது சோகமாக, ஆனால் அப்பா இங்கே இல்லை.",
+   "added": [],
+   "left_out": [],
+   "invented": [],
+   "lang": "ta",
+   "degraded": null,
+   "seconds": 6.72
+  },
+  {
+   "id": "tamil",
+   "set": "tuning",
+   "voice": "gokul_ta_narration",
+   "said": "மகிழ்ச்சியுடன். நாம் வெற்றி பெற்றோம்! இப்போது சோகமாக. ஆனால் அப்பா இங்கே இல்லை.",
+   "score": [
+    [
+     "நாம் வெற்றி பெற்றோம்",
+     true
+    ],
+    [
+     "ஆனால் அப்பா இங்கே இல்லை",
+     true
+    ]
+   ],
+   "script": "(மகிழ்ச்சியுடன்) நாம் வெற்றி பெற்றோம்.\n(இப்போது சோகமாக) ஆனால் அப்பா இங்கே இல்லை.",
+   "heard": "மகிழ்ச்சியுடன் நாம் வெற்றி பெற்றோம். இப்போது சோகமாக, ஆனால் அப்பா இங்கே இல்லை.",
+   "added": [],
+   "left_out": [],
+   "invented": [],
+   "lang": "ta",
+   "degraded": null,
+   "seconds": 6.56
+  },
+  {
+   "id": "bengali",
+   "set": "tuning",
+   "voice": "roopa_hi_narration",
+   "said": "ফিসফিস করে। বাচ্চাটা ঘুমাচ্ছে। এবার চিৎকার করে। ট্রেন এসে গেছে!",
+   "score": [
+    [
+     "বাচ্চাটা ঘুমাচ্ছে",
+     true
+    ],
+    [
+     "ট্রেন এসে গেছে",
+     true
+    ]
+   ],
+   "script": "(ফিসফিস করে) বাচ্চাটা ঘুমাচ্ছে।\n(এবার চিৎকার করে) ট্রেন এসে গেছে।",
+   "heard": "ফিসফিস করে বাচ্চাটা ঘুমাচ্ছে। এবার চিৎকার করে, ট্রেন এসে গেছে।",
+   "added": [],
+   "left_out": [],
+   "invented": [],
+   "lang": "bn",
+   "degraded": null,
+   "seconds": 5.76
+  },
+  {
+   "id": "bengali",
+   "set": "tuning",
+   "voice": "simran_hi_latenight",
+   "said": "ফিসফিস করে। বাচ্চাটা ঘুমাচ্ছে। এবার চিৎকার করে। ট্রেন এসে গেছে!",
+   "score": [
+    [
+     "বাচ্চাটা ঘুমাচ্ছে",
+     true
+    ],
+    [
+     "ট্রেন এসে গেছে",
+     true
+    ]
+   ],
+   "script": "(ফিসফিস করে) বাচ্চাটা ঘুমাচ্ছে।\n(এবার চিৎকার করে) ট্রেন এসে গেছে।",
+   "heard": "ফিসফিস করে বাচ্চাটা ঘুমাচ্ছে। এবার চিৎকার করে, ট্রেন এসে গেছে।",
+   "added": [],
+   "left_out": [],
+   "invented": [],
+   "lang": "bn",
+   "degraded": null,
+   "seconds": 5.44
+  },
+  {
+   "id": "bengali",
+   "set": "tuning",
+   "voice": "bimal_bn_suspense",
+   "said": "ফিসফিস করে। বাচ্চাটা ঘুমাচ্ছে। এবার চিৎকার করে। ট্রেন এসে গেছে!",
+   "score": [
+    [
+     "বাচ্চাটা ঘুমাচ্ছে",
+     true
+    ],
+    [
+     "ট্রেন এসে গেছে",
+     true
+    ]
+   ],
+   "script": "(ফিসফিস করে) বাচ্চাটা ঘুমাচ্ছে।\n(এবার চিৎকার করে) ট্রেন এসে গেছে।",
+   "heard": "ফিসফিস করে বাচ্চাটা ঘুমাচ্ছে। এবার চিৎকার করে, ট্রেন এসে গেছে।",
+   "added": [],
+   "left_out": [],
+   "invented": [],
+   "lang": "bn",
+   "degraded": null,
+   "seconds": 4.96
+  },
+  {
+   "id": "night_train",
+   "set": "held_out",
+   "voice": "roopa_hi_narration",
+   "said": "Softly. The train is late again. Getting nervous. Did you hear that noise? Now screaming. Run!",
+   "score": [
+    [
+     "The train is late again",
+     true
+    ],
+    [
+     "Did you hear that noise",
+     false
+    ],
+    [
+     "Run",
+     true
+    ]
+   ],
+   "script": "(Softly) The train is late again.\nGetting nervous.\nDid you hear that noise?\n(Now screaming) Run.",
+   "heard": "Softly. The train is late again. Getting nervous. Did you hear that noise? Now screaming. Run.",
+   "added": [],
+   "left_out": [],
+   "invented": [],
+   "lang": "en",
+   "degraded": null,
+   "seconds": 7.28
+  },
+  {
+   "id": "night_train",
+   "set": "held_out",
+   "voice": "simran_hi_latenight",
+   "said": "Softly. The train is late again. Getting nervous. Did you hear that noise? Now screaming. Run!",
+   "score": [
+    [
+     "The train is late again",
+     true
+    ],
+    [
+     "Did you hear that noise",
+     false
+    ],
+    [
+     "Run",
+     true
+    ]
+   ],
+   "script": "(Softly) The train is late again.\nGetting nervous.\nDid you hear that noise?\n(Now screaming) Run.",
+   "heard": "Softly, the train is late again. Getting nervous. Did you hear that noise? Now screaming, run.",
+   "added": [],
+   "left_out": [],
+   "invented": [],
+   "lang": "en",
+   "degraded": null,
+   "seconds": 6.8
+  },
+  {
+   "id": "night_train",
+   "set": "held_out",
+   "voice": "aparna_en_companion",
+   "said": "Softly. The train is late again. Getting nervous. Did you hear that noise? Now screaming. Run!",
+   "score": [
+    [
+     "The train is late again",
+     true
+    ],
+    [
+     "Did you hear that noise",
+     false
+    ],
+    [
+     "Run",
+     true
+    ]
+   ],
+   "script": "(Softly) The train is late again.\nGetting nervous?\nDid you hear that noise?\n(Now screaming) Run.",
+   "heard": "Softly, the train is late again. Getting nervous? Did you hear that noise? Now screaming, run.",
+   "added": [],
+   "left_out": [],
+   "invented": [],
+   "lang": "en",
+   "degraded": null,
+   "seconds": 9.52
+  },
+  {
+   "id": "reunion",
+   "set": "held_out",
+   "voice": "roopa_hi_narration",
+   "said": "With a big smile. Look who came home! Then she sighs. It has been ten years.",
+   "score": [
+    [
+     "Look who came home",
+     true
+    ],
+    [
+     "It has been 10 years",
+     true
+    ]
+   ],
+   "script": "(With a big smile) Look who came home,\n(then she sighs) It has been 10 years.",
+   "heard": "With a big smile, \"Look who came home,\" then she sighs, \"It has been 10 years.\"",
+   "added": [],
+   "left_out": [],
+   "invented": [],
+   "lang": "en",
+   "degraded": null,
+   "seconds": 5.6
+  },
+  {
+   "id": "reunion",
+   "set": "held_out",
+   "voice": "simran_hi_latenight",
+   "said": "With a big smile. Look who came home! Then she sighs. It has been ten years.",
+   "score": [
+    [
+     "Look who came home",
+     true
+    ],
+    [
+     "It has been 10 years",
+     true
+    ]
+   ],
+   "script": "(With a big smile) Look who came home.\n(Then she sighs) It has been 10 years.",
+   "heard": "With a big smile, \"Look who came home.\" Then she sighs, \"It has been 10 years.\"",
+   "added": [],
+   "left_out": [],
+   "invented": [],
+   "lang": "en",
+   "degraded": null,
+   "seconds": 5.76
+  },
+  {
+   "id": "reunion",
+   "set": "held_out",
+   "voice": "aparna_en_companion",
+   "said": "With a big smile. Look who came home! Then she sighs. It has been ten years.",
+   "score": [
+    [
+     "Look who came home",
+     true
+    ],
+    [
+     "It has been 10 years",
+     true
+    ]
+   ],
+   "script": "(With a big smile) Look who came home.\n(Then she sighs) It has been 10 years.",
+   "heard": "With a big smile, \"Look who came home.\" Then she sighs, \"It has been 10 years.\"",
+   "added": [],
+   "left_out": [],
+   "invented": [],
+   "lang": "en",
+   "degraded": null,
+   "seconds": 8.4
+  },
+  {
+   "id": "story",
+   "set": "held_out",
+   "voice": "roopa_hi_narration",
+   "said": "She whispered his name and nobody answered. Then, crying. Please come back.",
+   "score": [
+    [
+     "She whispered his name and nobody answered",
+     true
+    ],
+    [
+     "Please come back",
+     true
+    ]
+   ],
+   "script": "She whispered his name and nobody answered.\n(Then, crying) Please come back.",
+   "heard": "She whispered his name and nobody answered. Then, crying, \"Please come back.\"",
+   "added": [],
+   "left_out": [],
+   "invented": [],
+   "lang": "en",
+   "degraded": null,
+   "seconds": 5.68
+  },
+  {
+   "id": "story",
+   "set": "held_out",
+   "voice": "simran_hi_latenight",
+   "said": "She whispered his name and nobody answered. Then, crying. Please come back.",
+   "score": [
+    [
+     "She whispered his name and nobody answered",
+     true
+    ],
+    [
+     "Please come back",
+     true
+    ]
+   ],
+   "script": "She whispered his name and nobody answered.\n(crying) Please come back.",
+   "heard": "She whispered his name and nobody answered. Then, crying, \"Please come back.\"",
+   "added": [],
+   "left_out": [
+    "then"
+   ],
+   "invented": [],
+   "lang": "en",
+   "degraded": null,
+   "seconds": 5.44
+  },
+  {
+   "id": "story",
+   "set": "held_out",
+   "voice": "aparna_en_companion",
+   "said": "She whispered his name and nobody answered. Then, crying. Please come back.",
+   "score": [
+    [
+     "She whispered his name and nobody answered",
+     true
+    ],
+    [
+     "Please come back",
+     true
+    ]
+   ],
+   "script": "She whispered his name and nobody answered.\n(Then, crying) Please come back.",
+   "heard": "She whispered his name and nobody answered. Then, crying, \"Please come back.\"",
+   "added": [],
+   "left_out": [],
+   "invented": [],
+   "lang": "en",
+   "degraded": null,
+   "seconds": 7.04
+  },
+  {
+   "id": "instructions",
+   "set": "held_out",
+   "voice": "roopa_hi_narration",
+   "said": "Take the medicine twice a day. Do not shout if the baby is asleep.",
+   "score": [
+    [
+     "Take the medicine twice a day",
+     true
+    ],
+    [
+     "Do not shout if the baby is asleep",
+     true
+    ]
+   ],
+   "script": "Take the medicine twice a day. Do not shout if the baby is asleep.",
+   "heard": "Take the medicine twice a day. Do not shout if the baby is asleep.",
+   "added": [],
+   "left_out": [],
+   "invented": [],
+   "lang": "en",
+   "degraded": null,
+   "seconds": 3.6
+  },
+  {
+   "id": "instructions",
+   "set": "held_out",
+   "voice": "simran_hi_latenight",
+   "said": "Take the medicine twice a day. Do not shout if the baby is asleep.",
+   "score": [
+    [
+     "Take the medicine twice a day",
+     true
+    ],
+    [
+     "Do not shout if the baby is asleep",
+     true
+    ]
+   ],
+   "script": "Take the medicine twice a day. Do not shout if the baby is asleep.",
+   "heard": "Take the medicine twice a day. Do not shout if the baby is asleep.",
+   "added": [],
+   "left_out": [],
+   "invented": [],
+   "lang": "en",
+   "degraded": null,
+   "seconds": 4.48
+  },
+  {
+   "id": "instructions",
+   "set": "held_out",
+   "voice": "aparna_en_companion",
+   "said": "Take the medicine twice a day. Do not shout if the baby is asleep.",
+   "score": [
+    [
+     "Take the medicine twice a day",
+     true
+    ],
+    [
+     "Do not shout if the baby is asleep",
+     true
+    ]
+   ],
+   "script": "Take the medicine twice a day. Do not shout if the baby is asleep.",
+   "heard": "Take the medicine twice a day. Do not shout if the baby is asleep.",
+   "added": [],
+   "left_out": [],
+   "invented": [],
+   "lang": "en",
+   "degraded": null,
+   "seconds": 5.2
+  },
+  {
+   "id": "hindi_2",
+   "set": "held_out",
+   "voice": "roopa_hi_narration",
+   "said": "हँसते हुए। तुमने फिर से चाबी खो दी। अब धीरे से। माँ को मत बताना।",
+   "score": [
+    [
+     "तुमने फिर से चाबी खो दी",
+     true
+    ],
+    [
+     "माँ को मत बताना",
+     false
+    ]
+   ],
+   "script": "(हँसते हुए) तुमने फिर से चाबी खो दी। अब धीरे से माँ को मत बताना।",
+   "heard": "हँसते हुए, तुमने फिर से चाबी खो दी। अब धीरे से माँ को मत बताना।",
+   "added": [],
+   "left_out": [],
+   "invented": [],
+   "lang": "hi",
+   "degraded": null,
+   "seconds": 5.6
+  },
+  {
+   "id": "hindi_2",
+   "set": "held_out",
+   "voice": "simran_hi_latenight",
+   "said": "हँसते हुए। तुमने फिर से चाबी खो दी। अब धीरे से। माँ को मत बताना।",
+   "score": [
+    [
+     "तुमने फिर से चाबी खो दी",
+     true
+    ],
+    [
+     "माँ को मत बताना",
+     false
+    ]
+   ],
+   "script": "(हँसते हुए) तुमने फिर से चाबी खो दी? अब धीरे से माँ को मत बताना।",
+   "heard": "हँसते हुए, तुमने फिर से चाबी खो दी? अब धीरे से माँ को मत बताना।",
+   "added": [],
+   "left_out": [],
+   "invented": [],
+   "lang": "hi",
+   "degraded": null,
+   "seconds": 5.52
+  },
+  {
+   "id": "hindi_2",
+   "set": "held_out",
+   "voice": "roopa_hi_companion",
+   "said": "हँसते हुए। तुमने फिर से चाबी खो दी। अब धीरे से। माँ को मत बताना।",
+   "score": [
+    [
+     "तुमने फिर से चाबी खो दी",
+     false
+    ],
+    [
+     "माँ को मत बताना",
+     true
+    ]
+   ],
+   "script": "(हंसते हुए) तुमने फिर से चाबी खो दी?\n(अब धीरे से) माँ को मत बताना।",
+   "heard": "हंसते हुए, तुमने फिर से चाबी खो दी? अब धीरे से, माँ को मत बताना।",
+   "added": [],
+   "left_out": [],
+   "invented": [],
+   "lang": "hi",
+   "degraded": null,
+   "seconds": 4.48
+  },
+  {
+   "id": "telugu",
+   "set": "held_out",
+   "voice": "roopa_hi_narration",
+   "said": "కోపంగా. నువ్వు ఎక్కడికి వెళ్ళావు? ఇప్పుడు మెల్లగా. అందరూ నిద్రపోతున్నారు.",
+   "score": [
+    [
+     "నువ్వు ఎక్కడికి వెళ్ళావు",
+     true
+    ],
+    [
+     "అందరూ నిద్రపోతున్నారు",
+     true
+    ]
+   ],
+   "script": "(కోపంగా) నువ్వు ఎక్కడికి వెళ్ళావు?\n(ఇప్పుడు మెల్లగా) అందరూ నిద్రపోతున్నారు.",
+   "heard": "కోపంగా, నువ్వు ఎక్కడికి వెళ్ళావు? ఇప్పుడు మెల్లగా, అందరూ నిద్రపోతున్నారు.",
+   "added": [],
+   "left_out": [],
+   "invented": [],
+   "lang": "te",
+   "degraded": null,
+   "seconds": 6.56
+  },
+  {
+   "id": "telugu",
+   "set": "held_out",
+   "voice": "simran_hi_latenight",
+   "said": "కోపంగా. నువ్వు ఎక్కడికి వెళ్ళావు? ఇప్పుడు మెల్లగా. అందరూ నిద్రపోతున్నారు.",
+   "score": [
+    [
+     "నువ్వు ఎక్కడికి వెళ్ళావు",
+     true
+    ],
+    [
+     "అందరూ నిద్రపోతున్నారు",
+     true
+    ]
+   ],
+   "script": "(కోపంగా) నువ్వు ఎక్కడికి వెళ్ళావు?\n(ఇప్పుడు మెల్లగా) అందరూ నిద్రపోతున్నారు.",
+   "heard": "కోపంగా, నువ్వు ఎక్కడికి వెళ్ళావు? ఇప్పుడు మెల్లగా, అందరూ నిద్రపోతున్నారు.",
+   "added": [],
+   "left_out": [],
+   "invented": [],
+   "lang": "te",
+   "degraded": null,
+   "seconds": 5.76
+  },
+  {
+   "id": "telugu",
+   "set": "held_out",
+   "voice": "kavitha_te_narration",
+   "said": "కోపంగా. నువ్వు ఎక్కడికి వెళ్ళావు? ఇప్పుడు మెల్లగా. అందరూ నిద్రపోతున్నారు.",
+   "score": [
+    [
+     "నువ్వు ఎక్కడికి వెళ్ళావు",
+     true
+    ],
+    [
+     "అందరూ నిద్రపోతున్నారు",
+     true
+    ]
+   ],
+   "script": "(కోపంగా) నువ్వు ఎక్కడికి వెళ్ళావు?\n(ఇప్పుడు మెల్లగా) అందరూ నిద్రపోతున్నారు.",
+   "heard": "కోపంగా, నువ్వు ఎక్కడికి వెళ్ళావు? ఇప్పుడు మెల్లగా, అందరూ నిద్రపోతున్నారు.",
+   "added": [],
+   "left_out": [],
+   "invented": [],
+   "lang": "te",
+   "degraded": null,
+   "seconds": 5.68
+  },
+  {
+   "id": "marathi",
+   "set": "held_out",
+   "voice": "roopa_hi_narration",
+   "said": "रागाने. दार कोणी उघडलं? आता हळू आवाजात. बाळ झोपलं आहे.",
+   "score": [
+    [
+     "दार कोणी उघडलं",
+     false
+    ],
+    [
+     "बाळ झोपलं आहे",
+     true
+    ]
+   ],
+   "script": "रागाने? दार कोणी उघडलं?\n(आता हळू आवाजात) बाळ झोपलं आहे.",
+   "heard": "रागाने? दार कोणी उघडलं? आता हळू आवाजात, बाळ झोपलं आहे.",
+   "added": [],
+   "left_out": [],
+   "invented": [],
+   "lang": "mr",
+   "degraded": null,
+   "seconds": 5.36
+  },
+  {
+   "id": "marathi",
+   "set": "held_out",
+   "voice": "simran_hi_latenight",
+   "said": "रागाने. दार कोणी उघडलं? आता हळू आवाजात. बाळ झोपलं आहे.",
+   "score": [
+    [
+     "दार कोणी उघडलं",
+     false
+    ],
+    [
+     "बाळ झोपलं आहे",
+     true
+    ]
+   ],
+   "script": "रागाने, दार कोणी उघडलं?\n(आता हळू आवाजात) बाळ झोपलं आहे.",
+   "heard": "रागाने, दार कोणी उघडलं? आता हळू आवाजात, बाळ झोपलं आहे.",
+   "added": [],
+   "left_out": [],
+   "invented": [],
+   "lang": "mr",
+   "degraded": null,
+   "seconds": 5.36
+  },
+  {
+   "id": "marathi",
+   "set": "held_out",
+   "voice": "mrunal_mr_narration",
+   "said": "रागाने. दार कोणी उघडलं? आता हळू आवाजात. बाळ झोपलं आहे.",
+   "score": [
+    [
+     "दार कोणी उघडलं",
+     false
+    ],
+    [
+     "बाळ झोपलं आहे",
+     true
+    ]
+   ],
+   "script": "रागाने, दार कोणी उघडलं?\n(आता हळू आवाजात) बाळ झोपलं आहे.",
+   "heard": "रागाने, दार कोणी उघडलं? आता हळू आवाजात, बाळ झोपलं आहे.",
+   "added": [],
+   "left_out": [],
+   "invented": [],
+   "lang": "mr",
+   "degraded": null,
+   "seconds": 5.12
+  },
+  {
+   "id": "kannada",
+   "set": "held_out",
+   "voice": "roopa_hi_narration",
+   "said": "ಸಂತೋಷದಿಂದ. ನಾವು ಗೆದ್ದೆವು! ಈಗ ದುಃಖದಿಂದ. ಆದರೆ ಅಜ್ಜ ಇಲ್ಲಿ ಇಲ್ಲ.",
+   "score": [
+    [
+     "ನಾವು ಗೆದ್ದೆವು",
+     true
+    ],
+    [
+     "ಆದರೆ ಅಜ್ಜ ಇಲ್ಲಿ ಇಲ್ಲ",
+     true
+    ]
+   ],
+   "script": "(ಸಂತೋಷದಿಂದ) ನಾವು ಗೆದ್ದೆವು.\n(ಈಗ ದುಃಖದಿಂದ) ಆದರೆ ಅಜ್ಜ ಇಲ್ಲಿ ಇಲ್ಲ.",
+   "heard": "ಸಂತೋಷದಿಂದ ನಾವು ಗೆದ್ದೆವು. ಈಗ ದುಃಖದಿಂದ, ಆದರೆ ಅಜ್ಜ ಇಲ್ಲಿ ಇಲ್ಲ.",
+   "added": [],
+   "left_out": [],
+   "invented": [],
+   "lang": "kn",
+   "degraded": null,
+   "seconds": 6.72
+  },
+  {
+   "id": "kannada",
+   "set": "held_out",
+   "voice": "simran_hi_latenight",
+   "said": "ಸಂತೋಷದಿಂದ. ನಾವು ಗೆದ್ದೆವು! ಈಗ ದುಃಖದಿಂದ. ಆದರೆ ಅಜ್ಜ ಇಲ್ಲಿ ಇಲ್ಲ.",
+   "score": [
+    [
+     "ನಾವು ಗೆದ್ದೆವು",
+     true
+    ],
+    [
+     "ಆದರೆ ಅಜ್ಜ ಇಲ್ಲಿ ಇಲ್ಲ",
+     true
+    ]
+   ],
+   "script": "(ಸಂತೋಷದಿಂದ) ನಾವು ಗೆದ್ದೆವು,\n(ಈಗ ದುಃಖದಿಂದ) ಆದರೆ ಅಜ್ಜ ಇಲ್ಲಿ ಇಲ್ಲ.",
+   "heard": "ಸಂತೋಷದಿಂದ ನಾವು ಗೆದ್ದೆವು, ಈಗ ದುಃಖದಿಂದ. ಆದರೆ ಅಜ್ಜ ಇಲ್ಲಿ ಇಲ್ಲ.",
+   "added": [],
+   "left_out": [],
+   "invented": [],
+   "lang": "kn",
+   "degraded": null,
+   "seconds": 6.0
+  },
+  {
+   "id": "kannada",
+   "set": "held_out",
+   "voice": "suchitra_kn_narration",
+   "said": "ಸಂತೋಷದಿಂದ. ನಾವು ಗೆದ್ದೆವು! ಈಗ ದುಃಖದಿಂದ. ಆದರೆ ಅಜ್ಜ ಇಲ್ಲಿ ಇಲ್ಲ.",
+   "score": [
+    [
+     "ನಾವು ಗೆದ್ದೆವು",
+     true
+    ],
+    [
+     "ಆದರೆ ಅಜ್ಜ ಇಲ್ಲಿ ಇಲ್ಲ",
+     true
+    ]
+   ],
+   "script": "(ಸಂತೋಷದಿಂದ) ನಾವು ಗೆದ್ದೆವು,\n(ಈಗ ದುಃಖದಿಂದ) ಆದರೆ ಅಜ್ಜ ಇಲ್ಲಿ ಇಲ್ಲ.",
+   "heard": "ಸಂತೋಷದಿಂದ ನಾವು ಗೆದ್ದೆವು, ಈಗ ದುಃಖದಿಂದ. ಆದರೆ ಅಜ್ಜ ಇಲ್ಲಿ ಇಲ್ಲ.",
+   "added": [],
+   "left_out": [],
+   "invented": [],
+   "lang": "kn",
+   "degraded": null,
+   "seconds": 6.88
+  }
+ ]
+}

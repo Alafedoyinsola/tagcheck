@@ -1,0 +1,18 @@
+[
+ {"id": "party", "lang": "en", "say": "Whispering. The cake is in the kitchen. Now, um, shouting. Happy birthday, Meera! Then she giggles. You remembered!", "want": [["whisper", "The cake is in the kitchen"], ["shout", "Happy birthday, Meera"], ["giggl", "You remembered"]], "set": "tuning", "names": ["Meera"]},
+ {"id": "door", "lang": "en", "say": "In an angry voice. Who left the door open? Then, sadly. The cat is gone.", "want": [["angry", "Who left the door open"], ["sad", "The cat is gone"]], "set": "tuning"},
+ {"id": "correction", "lang": "en", "say": "Excited. We leave on Monday, no sorry, on Tuesday. Then whispering. Don't tell Dad.", "want": [["excited", "We leave on Tuesday"], ["whisper", "Don't tell Dad"]], "set": "tuning"},
+ {"id": "not_a_direction", "lang": "en", "say": "Please stop shouting at the dog. He was only whispering to his friends.", "want": [[null, "Please stop shouting at the dog"], [null, "He was only whispering to his friends"]], "set": "tuning"},
+ {"id": "no_directions", "lang": "en", "say": "The train to Pune leaves from platform four. Please keep your ticket ready.", "want": [[null, "The train to Pune leaves from platform 4"], [null, "Please keep your ticket ready"]], "set": "tuning"},
+ {"id": "hindi", "lang": "hi", "say": "फुसफुसाते हुए। कोई हमारी बात सुन रहा है। अब गुस्से से। तुमने दरवाज़ा खुला क्यों छोड़ा?", "want": [["फुसफुसा", "कोई हमारी बात सुन रहा है"], ["गुस्से", "तुमने दरवाज़ा खुला क्यों छोड़ा"]], "set": "tuning"},
+ {"id": "tamil", "lang": "ta", "say": "மகிழ்ச்சியுடன். நாம் வெற்றி பெற்றோம்! இப்போது சோகமாக. ஆனால் அப்பா இங்கே இல்லை.", "want": [["மகிழ்ச்சி", "நாம் வெற்றி பெற்றோம்"], ["சோகமாக", "ஆனால் அப்பா இங்கே இல்லை"]], "set": "tuning"},
+ {"id": "bengali", "lang": "bn", "say": "ফিসফিস করে। বাচ্চাটা ঘুমাচ্ছে। এবার চিৎকার করে। ট্রেন এসে গেছে!", "want": [["ফিসফিস", "বাচ্চাটা ঘুমাচ্ছে"], ["চিৎকার", "ট্রেন এসে গেছে"]], "set": "tuning"},
+ {"id": "night_train", "lang": "en", "say": "Softly. The train is late again. Getting nervous. Did you hear that noise? Now screaming. Run!", "want": [["softly", "The train is late again"], ["nervous", "Did you hear that noise"], ["scream", "Run"]], "set": "held_out"},
+ {"id": "reunion", "lang": "en", "say": "With a big smile. Look who came home! Then she sighs. It has been ten years.", "want": [["smile", "Look who came home"], ["sigh", "It has been 10 years"]], "set": "held_out"},
+ {"id": "story", "lang": "en", "say": "She whispered his name and nobody answered. Then, crying. Please come back.", "want": [[null, "She whispered his name and nobody answered"], ["cry", "Please come back"]], "set": "held_out"},
+ {"id": "instructions", "lang": "en", "say": "Take the medicine twice a day. Do not shout if the baby is asleep.", "want": [[null, "Take the medicine twice a day"], [null, "Do not shout if the baby is asleep"]], "set": "held_out"},
+ {"id": "hindi_2", "lang": "hi", "say": "हँसते हुए। तुमने फिर से चाबी खो दी। अब धीरे से। माँ को मत बताना।", "want": [["हँस", "तुमने फिर से चाबी खो दी"], ["धीरे", "माँ को मत बताना"]], "set": "held_out"},
+ {"id": "telugu", "lang": "te", "say": "కోపంగా. నువ్వు ఎక్కడికి వెళ్ళావు? ఇప్పుడు మెల్లగా. అందరూ నిద్రపోతున్నారు.", "want": [["కోపంగా", "నువ్వు ఎక్కడికి వెళ్ళావు"], ["మెల్లగా", "అందరూ నిద్రపోతున్నారు"]], "set": "held_out"},
+ {"id": "marathi", "lang": "mr", "say": "रागाने. दार कोणी उघडलं? आता हळू आवाजात. बाळ झोपलं आहे.", "want": [["रागाने", "दार कोणी उघडलं"], ["हळू", "बाळ झोपलं आहे"]], "set": "held_out"},
+ {"id": "kannada", "lang": "kn", "say": "ಸಂತೋಷದಿಂದ. ನಾವು ಗೆದ್ದೆವು! ಈಗ ದುಃಖದಿಂದ. ಆದರೆ ಅಜ್ಜ ಇಲ್ಲಿ ಇಲ್ಲ.", "want": [["ಸಂತೋಷ", "ನಾವು ಗೆದ್ದೆವು"], ["ದುಃಖ", "ಆದರೆ ಅಜ್ಜ ಇಲ್ಲಿ ಇಲ್ಲ"]], "set": "held_out"}
+]

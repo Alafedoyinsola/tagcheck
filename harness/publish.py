@@ -69,6 +69,47 @@ emotion and a sound; code puts the script together from the author's own words, 
 <div class=steps>{''.join(steps)}</div>{proof}{''.join(blocks)}</section>"""
 
 
+def panel_html():
+    """Six models on the same directions, and what a vote of three adds."""
+    ev = ROOT / "docs/director_eval.json"
+    if not ev.exists():
+        return ""
+    E, s = report.E, json.loads(ev.read_text(encoding="utf-8"))["summary"]
+    p, n = s["panel"]["held_out"], s["scripts"]["held_out"]
+    rows = [(m["name"] + (" (in the panel)" if k in s["panel_models"] else ""), m["held_out"], f"{m['held_out']['seconds']} s") for k, m in s["models"].items()]
+    rows.append(("Panel: three models vote", p, "as slow as its slowest"))
+    trs = "".join(f"<tr><td>{E(name)}</td><td><b>{r['right']} of {r['cues']}</b> ({100 * r['right'] / r['cues']:.0f}%)</td><td>{t}</td></tr>" for name, r, t in rows)
+    return f"""<section class=block id=panel><div class=kicker>Token Factory</div><h2>A second opinion on every direction.</h2>
+<p class=intro>We gave the same scripts and the same prompt to six models on Sarvam's API. Then three of them vote: Sarvam 105B and the two cheapest
+open-weight models that got every tuning script right. Where they disagree, TagCheck shows you the line.</p>
+<div class='data card'><div class=tablewrap><table><tr><th>Model</th><th>Directions right</th><th>Typical time per script</th></tr>{trs}</table></div></div>
+<p class=notice>Scored on {n} scripts written after the prompt was fixed, {s['takes']['held_out']} takes each. When all three agreed on a line's emotion, they were right
+{p['agreed_right']} of {p['agreed']} times. They disagreed on {p['flagged']} lines, and the vote got {p['flagged_right']} of those right. Sarvam 105B usually understood the
+direction ("soft voice") but did not always turn it into a whisper; other reasoning settings gave it 17 to 19 of 21. This is a small test with one prompt,
+not a ranking of the models. <a href='director_eval.json'>Every answer</a>.</p></section>"""
+
+
+def spoken_html(cards, out):
+    """A script said out loud, written down by Dictate, directed, spoken and checked."""
+    run, ev = ROOT / "runs/try-demo-spoken", ROOT / "docs/dictate_eval.json"
+    if not (run / "results.json").exists() or not ev.exists():
+        return ""
+    E, res = report.E, json.loads((run / "results.json").read_text(encoding="utf-8"))
+    shutil.copy(ROOT / "tests/spoken/party.mp3", out / "audio/demo/spoken-script.mp3")
+    h = json.loads(ev.read_text(encoding="utf-8"))["summary"]["held_out"]
+    steps, blocks = cards([("try-demo-spoken", "From a voice memo", "Written down by Dictate, tags by Sarvam 105B.", run, res)])
+    became = "".join(f"<li><s>{E(' '.join(cues))}</s> &rarr; <ins>{E(tag)}</ins></li>" for cues, tag in direct.pairs(res["directed"]))
+    return f"""<section class=block id=spoken><div class=kicker>Dictate</div><h2>Say your script. Directions and all.</h2>
+<p class=intro>Record yourself saying "Whispering. The cake is in the kitchen. Now shouting. Happy birthday!" Dictate writes the script with each direction in
+brackets, Sarvam 105B picks the tags, the TTS model performs it, and Saaras and Prism check.</p>
+<div><small>The recording (an AI voice reading a script we wrote)</small><audio controls preload=none src='audio/demo/spoken-script.mp3'></audio></div>
+<div class=scriptbox style='white-space:pre-line;margin-top:16px'>{E(res['script'])}</div><ul class=changes>{became}</ul><div class=steps>{''.join(steps)}</div>
+<p class=notice>On {h['scripts']} new scripts in {h['languages']} languages, {h['recordings']} recordings, {h['right']} of {h['lines']} lines came back with exact words and the right direction.
+Most misses were a direction left as a spoken sentence, so read the script first. TagCheck compares it with what was heard and drops a direction nobody
+said, which happened in testing. The recordings were clean AI voices; a phone in a noisy room is harder. <a href='dictate_eval.json'>Every recording's result</a>.</p>
+{''.join(blocks)}</section>"""
+
+
 def handwritten_html(cards, out):
     """A real handwritten page, exactly as it was written."""
     run = ROOT / "runs" / "try-demo-handwritten"
@@ -153,7 +194,7 @@ def publish_demo(out):
         return steps, blocks
 
     steps, blocks = cards(runs)
-    scene = scene_html(cards) + handwritten_html(cards, out) + photo_html(cards, out)
+    scene = scene_html(cards) + panel_html() + spoken_html(cards, out) + handwritten_html(cards, out) + photo_html(cards, out)
     links = [("Report", "./"), ("Studio", "./#studio"), ("Voices", "./#voices"), ("Findings", "findings.html")]
     doc = f"""{report.head_html("TagCheck: one script, fixed and re-tested")}{report.nav_html(links)}<main class=wrap>
 <section class=hero><div class=eyebrow>Live demo &middot; harness/try_script.py</div><h1>One messy script, fixed and re-tested.</h1>

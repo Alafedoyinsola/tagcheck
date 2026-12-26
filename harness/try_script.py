@@ -4,6 +4,7 @@
     python harness/try_script.py -f script.txt --lang hi --voice simran_hi_latenight
     python harness/try_script.py -f script.txt --direct   # Sarvam 105B reads the stage directions
     python harness/try_script.py -f photo.jpg --lang hi --direct   # Document AI reads the page first
+    python harness/try_script.py -f memo.m4a   # Dictate listens to you saying the script and its directions
     python harness/try_script.py "..." --dry-run      # offline, no credits
 
 Steps:
@@ -35,10 +36,12 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 
 import cases as C  # noqa: E402
+import dictate as DI  # noqa: E402
 import direct as D  # noqa: E402
 import fix as F  # noqa: E402
 import lint as L  # noqa: E402
 import noise as N  # noqa: E402
+import panel as PN  # noqa: E402
 import read_doc as RD  # noqa: E402
 import report  # noqa: E402
 import run as R  # noqa: E402
@@ -81,18 +84,21 @@ def guess_lang(text):
     return best if counts[best] else "en"
 
 
-def read_cached(path, lang, kind):
-    """Document AI's reading of a file, kept in runs/ so a rerun is free."""
-    key = hashlib.sha1(Path(path).read_bytes() + f"{lang}{kind}".encode()).hexdigest()[:12]
+def read_cached(path, lang, kind, names=()):
+    """Document AI's reading of a page, or Dictate's of a recording, kept in runs/ so a rerun is free."""
+    audio = DI.is_audio(path)
+    how = f"{lang}{DI.RULES}{names}" if audio else f"{lang}{kind}"
+    key = hashlib.sha1(Path(path).read_bytes() + how.encode()).hexdigest()[:12]
     saved = ROOT / "runs" / "docs" / f"{key}.json"
     if saved.exists():
         doc = json.loads(saved.read_text(encoding="utf-8"))
-        doc["script"], doc["left_out"] = RD.to_script(doc["blocks"])
+        if not audio:
+            doc["script"], doc["left_out"] = RD.to_script(doc["blocks"])
         return doc
     from dotenv import load_dotenv
     from sarvam import Sarvam
     load_dotenv(ROOT / ".env")
-    doc = RD.read(Sarvam(), path, lang, kind)
+    doc = DI.listen(Sarvam(), path, lang, names) if audio else RD.read(Sarvam(), path, lang, kind)
     saved.parent.mkdir(parents=True, exist_ok=True)
     save_json(saved, doc)
     return doc
@@ -135,33 +141,38 @@ def verdict(rec, emo_check):
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("text", nargs="?")
-    ap.add_argument("-f", "--file", help="a text file, or a PDF, photo or .docx (read with Document AI; set --lang)")
+    ap.add_argument("-f", "--file", help="a text file; a PDF, photo or .docx (read with Document AI; set --lang); or a recording of up to 30 seconds (Dictate)")
+    ap.add_argument("--names", default="", help="names in a recording to spell your way, separated by commas")
     ap.add_argument("--kind", default="printed", choices=RD.KINDS, help="what is on the page, for a PDF or photo")
     ap.add_argument("--lang", help="en, hi, ta, ... (default: guessed from the script)")
     ap.add_argument("--voice", help="a voice from the docs (default: TagCheck's voice for the language)")
     ap.add_argument("--name", help="run folder name (default: a hash of the script)")
     ap.add_argument("--no-fix", action="store_true", help="send the script as written, in one request")
     ap.add_argument("--direct", action="store_true", help="let Sarvam 105B read the stage directions and pick the tags")
+    ap.add_argument("--panel", action="store_true", help="like --direct, but three models vote (Sarvam 105B and two on Token Factory)")
     ap.add_argument("--no-compare", action="store_true", help="skip the untagged takes (cheaper, but no check on the emotion)")
     ap.add_argument("--twins", type=int, default=4, help="untagged takes per emotion request (at least 2)")
     ap.add_argument("--retakes", type=int, default=0, choices=range(N.MAX_TRIES), help="record a failed request again, up to this many times")
     ap.add_argument("--dry-run", action="store_true", help="offline: synthetic audio, fake transcripts")
     a = ap.parse_args(argv)
     doc = None
-    if a.file and RD.is_doc(a.file):
+    spoken = bool(a.file) and DI.is_audio(a.file)
+    if a.file and (spoken or RD.is_doc(a.file)):
         if a.dry_run:
-            ap.error("--dry-run is offline; it cannot read a PDF or photo")
-        doc = read_cached(a.file, a.lang or "en", a.kind)
-        print("\n".join(RD.describe(doc)))
+            ap.error("--dry-run is offline; it cannot read a PDF, a photo or a recording")
+        doc = read_cached(a.file, a.lang if spoken else a.lang or "en", a.kind, DI.split_names(a.names))
+        print("\n".join((DI if spoken else RD).describe(doc)))
+        a.direct = a.direct or (spoken and not a.no_fix)  # people say "now shouting", which the rules cannot read
         print(f"read from {Path(a.file).name}:\n{doc['script']}\n")
         text = doc["script"]
     else:
         text = (open(a.file, encoding="utf-8").read() if a.file else a.text if a.text is not None else sys.stdin.read()).strip()
     if not text:
         ap.error("no script given")
+    a.direct = a.direct or a.panel
     if a.direct and (a.no_fix or a.dry_run):
         ap.error("--direct needs the real API and does its own fixing; drop --no-fix / --dry-run")
-    lang = a.lang or guess_lang(text)
+    lang = a.lang or (doc or {}).get("lang") or guess_lang(text)
     if lang not in C.LANGUAGES:
         ap.error(f"unknown language {lang}; use one of {', '.join(C.LANGUAGES)}")
     bcp, voice = C.LANGUAGES[lang][0], a.voice or C.LANGUAGES[lang][1]
@@ -181,11 +192,11 @@ def main(argv=None):
 
     directed = None
     if a.direct:
-        saved = cache / f"direct-{hashlib.sha1(text.encode()).hexdigest()[:10]}.json"
-        directed = json.loads(saved.read_text(encoding="utf-8")) if saved.exists() else D.direct(client, text)
+        saved = cache / f"{'panel' if a.panel else 'direct'}-{hashlib.sha1(text.encode()).hexdigest()[:10]}.json"
+        directed = json.loads(saved.read_text(encoding="utf-8")) if saved.exists() else (PN if a.panel else D).direct(client, text)
         save_json(saved, directed)
         requests, changes = directed["requests"], directed["changes"]
-        print("\n".join(D.describe(directed)))
+        print("\n".join((PN if a.panel else D).describe(directed)))
     elif a.no_fix:
         requests, changes = [text], []
         for f in L.lint(text):

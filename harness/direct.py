@@ -226,25 +226,26 @@ def to_requests(lines):
     return reqs, changes
 
 
-def result(units, trailing, plan, rejected):
+def result(units, trailing, plan, rejected, source="sarvam-105b"):
     lines, removed = assemble(units, trailing, plan)
     reqs, changes = to_requests(lines)
     advice = [F.WHISPER_ADVICE] if any(r.startswith("<whisper>") for r in reqs) else []
-    return {"source": "sarvam-105b", "requests": reqs, "changes": changes, "remaining": [f for r in reqs for f in L.lint(r)],
+    return {"source": source, "labels": plan["lines"], "requests": reqs, "changes": changes, "remaining": [f for r in reqs for f in L.lint(r)],
             "advice": advice, "lines": lines, "removed": removed, "rejected": rejected,
             "no_tag": [c for u, p in zip(units, plan["lines"]) if p["emotion"] == p["sound"] == "none" for c in u["cues"]
                        if not (c.endswith(":") or SOUND_TAG.fullmatch(c) or EMOTION_TAG.fullmatch(c))]}
 
 
-def direct(client, script, tries=3):
-    """Returns the same shape as fix.fix(), plus source, lines, removed and rejected."""
+def direct(client, script, tries=3, model="sarvam-105b"):
+    """Returns the same shape as fix.fix(), plus source, labels, lines, removed and rejected.
+    model: Sarvam 105B, or an open-weight model on Token Factory."""
     units, trailing = cut(script)
     listing = "\n".join(f"{i}. directions: {' '.join(u['cues']) or 'none'} | line: {u['text']}"
                         for i, u in enumerate(units, 1))
     messages = [{"role": "system", "content": SYSTEM}, {"role": "user", "content": listing}]
     rejected, first = [], None
     for attempt in range(tries if units else 0):
-        raw = client.chat(messages, schema(len(units)), temperature=0.4 if attempt else 0)
+        raw = client.chat(messages, schema(len(units)), temperature=0.4 if attempt else 0, model=model)
         try:
             plan = parse(raw)
             problems = check(units, plan)
@@ -259,7 +260,7 @@ def direct(client, script, tries=3):
         except ValueError:
             problems = ["the answer was not valid JSON"]
         if not problems:
-            out = result(units, trailing, plan, rejected)
+            out = result(units, trailing, plan, rejected, model)
             if not any(f["level"] == "error" for f in out["remaining"]):
                 return out
             problems = [f["message"] for f in out["remaining"]]
@@ -267,10 +268,10 @@ def direct(client, script, tries=3):
         messages += [{"role": "assistant", "content": raw or "(empty)"},
                      {"role": "user", "content": "Rejected: " + "; ".join(problems) + ". Label all the lines again."}]
     if first:  # the second look never came back clean; the first answer was already valid
-        return result(units, trailing, first, rejected)
+        return result(units, trailing, first, rejected, model)
     out = F.fix(script)
     return {"source": "rules", "requests": out["requests"], "changes": out["changes"], "remaining": out["remaining"],
-            "advice": out["advice"], "lines": [], "removed": [], "rejected": rejected, "no_tag": []}
+            "advice": out["advice"], "labels": [], "lines": [], "removed": [], "rejected": rejected, "no_tag": []}
 
 
 def pairs(out):

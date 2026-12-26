@@ -1,6 +1,9 @@
 # Demo video: shot list (about 90 seconds)
 
-For the final submission. Record the screen and speak the voice-over in your own voice.
+**Published: https://youtu.be/YgT6_usXYkA** (1:50). It shows captures of the real pages and plays the real clips. The voice-over is Sarvam's latest TTS model,
+and its wording differs slightly from this plan.
+
+The original plan, for recording it by hand:
 Every line matches a real result in this repo, so nothing needs to be faked.
 
 **Before recording**

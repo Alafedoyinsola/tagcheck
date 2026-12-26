@@ -4,6 +4,10 @@
 
 Built for the Sarvam AI Year-End Hackathon, Beta Testers track.
 
+**[Try it in 2 minutes](TRY.md)**: check your own script in the browser, no API key needed.
+
+**Demo video (1:50): https://youtu.be/YgT6_usXYkA** (voiceover by Sarvam's latest TTS model)
+
 **Live report with every clip: https://alafedoyinsola.github.io/tagcheck/** (409 clips, verdict per claim, all voices AI-generated)
 
 Sarvam's latest TTS model performs a script: you add emotion tags such as `<whisper>` or `<happy>` and sound tags such as `[LAUGH]`. Its docs make specific claims, for example "tags are not spoken", "whisper fades in long requests" and "happy, angry and shout are the most reliable". TagCheck turns each claim into test cases, runs them through a round trip and writes one report with a verdict per claim, the numbers behind it, and every clip so you can listen.
@@ -32,6 +36,8 @@ text with tags ──► Sarvam TTS (Bulbul) ──► audio
 | Sarvam Prism | Judges each transcript: same meaning (probability), how far off (score), tag read aloud (probability) |
 | Sarvam 105B | Reads free-form stage directions in a script and picks the emotion and sound tags |
 | Document AI | Reads the script from a PDF, a photo or a Word file |
+| Dictate | Writes down a script you say out loud, with the directions in brackets |
+| Token Factory | Two open-weight models (GLM-5.3 Flash, DeepSeek V4.1 Flash) give a second opinion on the directions and vote with Sarvam 105B |
 | Sarvam Translate | Writes the test lines for the 9 languages we can't write ourselves |
 
 **Indian languages (11):** English (en-IN), Hindi (hi-IN), Bengali (bn-IN), Gujarati (gu-IN), Kannada (kn-IN), Malayalam (ml-IN), Marathi (mr-IN), Odia (od-IN), Punjabi (pa-IN), Tamil (ta-IN) and Telugu (te-IN). Each one is spoken by the TTS model, neutral and with `<happy>`, and heard back by Saaras. The emotion, fade and date tests run in English and Hindi, and the fixer writes dates in English or Hindi month names.
@@ -112,6 +118,39 @@ python harness/direct_eval.py                              # score it on 20 scri
 - **Scored on scripts it was not tuned on:** 161 of 210 cues right (77%) over 10 scripts in 5 languages, 10 takes each. The rule fixer alone gets 1 of 21. It is weakest on hushed directions in Marathi and Hinglish (3 of 20). Answers vary: four full runs gave 161 to 171 of 210. Read the tags before you spend credits. [Every answer](docs/direct_eval.json).
 - **Heard in the audio:** on [one scene](https://alafedoyinsola.github.io/tagcheck/demo.html#director), rules only had every direction read aloud (0 of 1 passed). Directed, none were, and 1 of 4 lines passed: the whisper landed, the other emotions did not stand out with that voice.
 
+### Get a second opinion
+
+```bash
+python harness/panel.py "(softly) Someone is coming. (clears throat) Good evening."
+python harness/try_script.py -f script.txt --panel         # three models vote, then speak and check
+python harness/director_eval.py                            # compare six models, about 8 minutes
+```
+
+We ran the same prompt and checks on six models through Sarvam's API, on 10 scripts none of them was tuned on (3 takes each, 63 directions):
+
+| Model | Directions right |
+| --- | --- |
+| Sarvam 105B | 50 of 63 |
+| GLM-5.3 | 62 of 63 |
+| GLM-5.3 Flash | 62 of 63 |
+| Gemma 4 31B | 62 of 63 |
+| Qwen 3.8 27B | 60 of 63 |
+| DeepSeek V4.1 Flash | 61 of 63 |
+| **Panel: 105B, GLM-5.3 Flash and DeepSeek vote** | **60 of 63** |
+
+The panel does not beat the best single model. What it adds is a warning: when all three agreed on a line's emotion they were right 41 of 41 times, and it lists the lines where they disagree (10 here, 8 of them right after the vote). Its two extra models were picked by price and tuning score, not by this table. Sarvam 105B usually understood the direction ("soft voice") but did not always choose whisper; other reasoning settings gave it 17 to 19 of 21. It is a small test with one prompt, not a ranking of the models. [Every answer](docs/director_eval.json).
+
+### Say your script out loud
+
+```bash
+python harness/dictate.py memo.m4a                                        # just write it down
+python harness/try_script.py -f tests/spoken/party.mp3 --names Meera      # write it down, direct, speak, check
+```
+
+Record up to 30 seconds and say the directions as you go: "Whispering. The cake is in the kitchen. Now shouting. Happy birthday, Meera!" Dictate drops the ums, keeps your corrections and puts each direction in brackets. TagCheck then compares the script with what was heard: a direction nobody said is dropped, and any other added word is listed. `--names` spells names your way.
+
+On 8 new scripts in 5 languages, each read by 3 AI voices, 42 of 51 lines came back with exact words and the right direction. Most misses were a direction left as a spoken sentence ("Getting nervous."), so read the script before you spend credits. These were clean recordings; we have not tested a noisy room or, yet, a real person's voice. [Every result](docs/dictate_eval.json); [listen](https://alafedoyinsola.github.io/tagcheck/demo.html#spoken).
+
 ### Start from a PDF or a photo
 
 ```bash
@@ -144,7 +183,7 @@ Open `runs/day1/report.html`. Clips and API answers are cached in `runs/<name>/c
 ## Files
 
 - `harness/cases.py`: every test case, each linked to the claim it tests
-- `harness/sarvam.py`: REST client for TTS, STT, Prism, Translate, Sarvam 105B and Document AI
+- `harness/sarvam.py`: REST client for TTS, STT, Prism, Translate, Sarvam 105B, Token Factory, Document AI and Dictate
 - `harness/audio.py`, `harness/textscore.py`: measurements
 - `harness/noise.py`: is a change bigger than normal variation? `harness/noise_eval.py` sets the cutoffs and scores them on new lines
 - `harness/run.py`: the round trip; `harness/report.py`: the HTML report
@@ -153,6 +192,9 @@ Open `runs/day1/report.html`. Clips and API answers are cached in `runs/<name>/c
 - `harness/try_script.py`: round-trip test for your own script
 - `harness/read_doc.py`: script from a PDF, photo or Word file; `harness/read_eval.py` and `tests/pages/` check it
 - `harness/direct.py`: Sarvam 105B picks the tags; `harness/direct_eval.py` and `tests/direct_scripts.json` score it
+- `harness/panel.py`: three models vote on the tags; `harness/director_eval.py` compares six models
+- `harness/dictate.py`: script from a recording; `harness/dictate_eval.py` and `tests/spoken_scripts.json` score it
+- `TRY.md`: a short guided tour
 - `VIDEO.md`: shot list for the demo video
 - `harness/findings.py`: the beta findings page and `FINDINGS.md`, generated from the results
 - `tests/test_tagcheck.py`: offline tests for scoring and the checker

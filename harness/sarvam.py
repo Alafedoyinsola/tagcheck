@@ -1,11 +1,13 @@
-"""Thin REST client for the six Sarvam APIs the harness uses.
+"""Thin REST client for the eight Sarvam APIs the harness uses.
 
 - Bulbul text to speech   POST /text-to-speech
 - Saaras speech to text   POST /speech-to-text
 - Sarvam Prism decisions  POST /v2/systemone
 - Sarvam Translate        POST /translate
 - Sarvam 105B chat        POST /v2/chat/completions
+- Token Factory chat      POST /v2/chat/completions, with an open-weight model
 - Document AI Parse       POST /doc-ai/v1/job/parse, then poll
+- Dictate                 POST /v2/dictate
 
 The key comes from SARVAM_API_KEY. The TTS model id comes from TTS_MODEL, so
 the beta model's name never appears in this public repo.
@@ -90,13 +92,21 @@ class Sarvam:
         })
         return r.json()["translated_text"]
 
-    def chat(self, messages, schema, temperature=0):
-        """Sarvam 105B, answering as JSON that follows schema. Returns the raw text."""
+    def dictate(self, name, data, lang, rules, names=()):
+        """Dictate: a recording of up to 30 seconds becomes finished text. Returns the JSON answer."""
+        r, _ = self._post("/v2/dictate", files={"file": (name, data)},
+                          data={"style": json.dumps({"rules": rules}), **({"language_code": lang} if lang else {}),
+                                **({"vocabulary": json.dumps([{"word": n} for n in names])} if names else {})})
+        return r.json()
+
+    def chat(self, messages, schema, temperature=0, model="sarvam-105b"):
+        """Sarvam 105B, or an open-weight model on Token Factory, answering as JSON that follows schema.
+        Returns the raw text."""
+        # Seen in testing: after the last array 105B's JSON can run on as blank lines until max_tokens.
+        extra = {"stop": ["\n\n", "\n  \n"]} if model == "sarvam-105b" else {}
         r, _ = self._post("/v2/chat/completions", json={
-            "model": "sarvam-105b", "messages": messages, "temperature": temperature,
+            "model": model, "messages": messages, "temperature": temperature, **extra,
             "reasoning_effort": "low", "max_tokens": 4096,  # reasoning counts toward the limit
-            # Seen in testing: after the last array the JSON can run on as blank lines until max_tokens.
-            "stop": ["\n\n", "\n  \n"],
             "response_format": {"type": "json_schema", "json_schema": {
                 "name": "labels", "schema": schema, "strict": True}},
         })

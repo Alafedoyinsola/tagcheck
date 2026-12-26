@@ -95,6 +95,48 @@ def test_director_survives_blank_labels():
     assert not any("light" in r and "cake" in r for r in out["requests"])
 
 
+def test_dictated_script_is_cleaned_and_checked():
+    import dictate as DI
+    assert DI.to_script('(Whispering), "The cake is in the kitchen."\n\n(Now, shouting), \u201cHappy birthday!\u201d') == \
+        "(Whispering) The cake is in the kitchen.\n(Now, shouting) Happy birthday!"
+    # Seen in testing: a direction nobody said, built from a word in the line.
+    said = "Please stop shouting at the dog. He was only whispering to his friends."
+    script, invented = DI.drop_invented("Please stop shouting at the dog.\n(whispering) He was only whispering to his friends.", said)
+    assert invented == ["(whispering)"] and T.normalize(script) == T.normalize(said)
+    script, invented = DI.drop_invented("(whispering) He was whispering.", "Whispering. He was whispering.")
+    assert not invented and script.startswith("(whispering)")
+    assert DI.differences("um we leave monday", "we leave on monday") == (["on"], ["um"])
+
+
+def test_panel_takes_the_majority_and_shows_the_split():
+    import panel as PN
+
+    class Three:
+        def chat(self, messages, schema, temperature=0, model=None):
+            if model == "glm5.3-flash":
+                raise RuntimeError("down")
+            soft = "none" if model == "sarvam-105b" else "whisper"
+            return json.dumps({"lines": [dict(n=1, cue="soft voice", emotion=soft, sound="none"), dict(n=2, cue="", emotion="happy", sound="none")]})
+    script = "(in a tiny voice) Someone is coming. (beaming) Good evening."
+    votes = PN.vote([[dict(cue="c", emotion=e, sound="none")] for e in ("none", "whisper", "whisper")])
+    assert votes[0]["emotion"] == "whisper" and votes[0]["votes"] == ["none", "whisper", "whisper"]
+    out = PN.direct(Three(), script)  # one model down: the two left disagree, so 105B's label stays and the line is listed
+    assert out["requests"] == ["Someone is coming.", "<happy> Good evening."], out["requests"]
+    assert [s["line"] for s in out["split"]] == ["Someone is coming."] and any("down" in p[0] for p in out["rejected"])
+
+
+def test_dictate_reads_a_recording():
+    import dictate as DI
+
+    class Fake:
+        def dictate(self, name, data, lang, rules, names):
+            assert name == "sarvam.py" and lang is None and names == ["Meera"]
+            return dict(text="(\u0905\u092c \u0927\u0940\u0930\u0947 \u0938\u0947) Meera, \u0906\u0913\u0964", transcript="\u0905\u092c \u0927\u0940\u0930\u0947 \u0938\u0947 Mira \u0906\u0913",
+                        language_code="hi-IN", degraded=None, usage=dict(audio_duration_s=3.0))
+    out = DI.listen(Fake(), ROOT / "harness/sarvam.py", names=["Meera"])
+    assert out["lang"] == "hi" and out["added"] == [] and out["left_out"] == ["mira"] and out["script"].startswith("(")
+
+
 def test_direction_without_brackets_is_flagged():
     import try_script as S
     assert S.bare_direction("laughs it's your birthday cake!") == "laughs"
@@ -240,7 +282,7 @@ class Scripted:
     def __init__(self, *answers):
         self.answers = list(answers)
 
-    def chat(self, messages, schema, temperature=0):
+    def chat(self, messages, schema, temperature=0, model=None):
         a = self.answers.pop(0)
         return a if isinstance(a, str) else json.dumps(
             {"lines": [dict(n=i, cue="c", emotion=e, sound=s) for i, (e, s) in enumerate(a, 1)]})
