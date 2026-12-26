@@ -14,7 +14,7 @@ Pick a route. The first two need no API key and no installs.
 2. Click the **Fixed** tab. The script is now 3 clean requests, ready to copy as JSON.
 3. Replace the text with your own script. It is checked in your browser; nothing is sent anywhere.
 4. Hear why it matters: on [this scene](https://alafedoyinsola.github.io/tagcheck/demo.html#director), play the clip under **Rules only**. The voice reads "leaning in, voice dropping" out loud.
-5. Then play the clips from [a real handwritten page](https://alafedoyinsola.github.io/tagcheck/demo.html#handwriting), including the line that failed.
+5. Then press play on [a real handwritten page](https://alafedoyinsola.github.io/tagcheck/demo.html#handwriting), and open **every line** to see which one failed and why.
 
 ## 2. In a terminal
 

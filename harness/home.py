@@ -19,11 +19,11 @@ MISREAD = ("whispering", "three by eleven", "chuckle by")  # words nobody wrote 
 GAP_S = 0.45
 
 
-def share_tags(title):
+def share_tags(title, page=""):
     """What X, WhatsApp and Discord show when someone shares the link."""
     text = "Hear what goes wrong in a voice script, then check and fix your own. No sign-up, no key."
     return (f"<meta property=og:title content=\"{E(title)}\"><meta property=og:description content=\"{text}\">"
-            f"<meta property=og:type content=website><meta property=og:url content=\"{SITE}\">"
+            f"<meta property=og:type content=website><meta property=og:url content=\"{SITE}{page}\">"
             f"<meta property=og:image content=\"{SITE}share.jpg\"><meta name=twitter:card content=summary_large_image>")
 
 

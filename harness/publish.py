@@ -19,6 +19,7 @@ sys.path.insert(0, str(HERE))
 import direct  # noqa: E402
 import dub  # noqa: E402
 import findings  # noqa: E402
+import home  # noqa: E402
 import report  # noqa: E402
 
 ROOT = HERE.parent
@@ -36,6 +37,13 @@ SCENE = [("try-demo-scene-rules", "Rules only", "The directions stay in the text
          ("try-demo-scene-direct", "Directed by Sarvam 105B", "Same script, same voice, try_script.py --direct.")]
 
 
+MENU = [("messy", "A messy script", "As written, fixed, and fixed with a better voice"),
+        ("director", "Stage directions", "Sarvam 105B turns \"voice dropping\" into a tag"),
+        ("handwriting", "A handwritten page", "Document AI reads a notebook photo"),
+        ("spoken", "A voice memo", "Dictate writes down a script you say"),
+        ("photo", "A photo or PDF", "Document AI, page numbers and all"),
+        ("dub", "A dubbed whisper", "Content Studio changes the language; is it still a whisper?"),
+        ("panel", "A second opinion", "Six models on the same directions")]
 DUB_EXAMPLES = (0, 10, 4, 33)  # rows of docs/dub_eval.json: a whisper kept, one that lost its breath, a shout, changed words
 
 
@@ -69,8 +77,8 @@ def scene_html(cards):
     return f"""<section class=block id=director><div class=kicker>Sarvam 105B</div><h2>It reads the stage directions, too.</h2>
 <p class=intro>Rules can fix (whispering). They cannot read "leaning in, voice dropping". Sarvam 105B can. It only labels numbered lines with an
 emotion and a sound; code puts the script together from the author's own words, so the model cannot change or drop a line.</p>
-<div class=scriptbox style='white-space:pre-line'>{E(script)}</div><ul class=changes>{became}</ul>
-<div class=steps>{''.join(steps)}</div>{proof}{''.join(blocks)}</section>"""
+<div class=duo><div class=scriptbox style='white-space:pre-line'>{E(script)}</div><ul class=changes>{became}</ul></div>
+<div class='steps two'>{''.join(steps)}</div>{proof}{''.join(blocks)}</section>"""
 
 
 def panel_html():
@@ -106,8 +114,7 @@ def spoken_html(cards, out):
     return f"""<section class=block id=spoken><div class=kicker>Dictate</div><h2>Say your script. Directions and all.</h2>
 <p class=intro>Record yourself saying "Whispering. The cake is in the kitchen. Now shouting. Happy birthday!" Dictate writes the script with each direction in
 brackets, Sarvam 105B picks the tags, the TTS model performs it, and Saaras and Prism check.</p>
-<div><small>The recording (an AI voice reading a script we wrote)</small><audio controls preload=none src='audio/demo/spoken-script.mp3'></audio></div>
-<div class=scriptbox style='white-space:pre-line;margin-top:16px'>{E(res['script'])}</div><ul class=changes>{became}</ul><div class=steps>{''.join(steps)}</div>
+<div class=duo><div><div><small>The recording (an AI voice reading a script we wrote)</small><audio controls preload=none src='audio/demo/spoken-script.mp3'></audio></div><div class=scriptbox style='white-space:pre-line;margin-top:14px'>{E(res['script'])}</div></div><div><ul class=changes>{became}</ul>{''.join(steps)}</div></div>
 <p class=notice>On {h['scripts']} new scripts in {h['languages']} languages, {h['recordings']} recordings, {h['right']} of {h['lines']} lines came back with exact words and the right direction.
 Most misses were a direction left as a spoken sentence, so read the script first. TagCheck compares it with what was heard and drops a direction nobody
 said, which happened in testing. The recordings were clean AI voices; a phone in a noisy room is harder. <a href='dictate_eval.json'>Every recording's result</a>.</p>
@@ -120,7 +127,7 @@ def dub_html(out):
     if not ev.exists() or not clips.exists():
         return ""
     E, data = report.E, json.loads(ev.read_text(encoding="utf-8"))
-    s, rows, trs = data["summary"], data["rows"], ""
+    s, rows, trs = data["summary"], data["rows"], []
     for n in DUB_EXAMPLES:
         r, players = rows[n], ""
         for k, label in (("original", "before the dub"), ("dub", "dubbed"), ("dub_untagged", "dubbed, no tag")):
@@ -128,7 +135,7 @@ def dub_html(out):
             _mp3(clips / f"{n}_{k}.wav", dst)
             players += f"<div><small>{label}</small><audio controls preload=none src='audio/demo/{dst.name}'></audio></div>"
         words = "" if r["same_meaning_p"] >= dub.SURE else "<br><small class=heard>Check the words: Prism is not sure they mean the same.</small>"
-        trs += (f"<tr><td><code>{E(r['line'])}</code><div class=heard>heard in the dub: {E(r['heard'])}</div></td>"
+        trs.append(f"<tr><td><code>{E(r['line'])}</code><div class=heard>heard in the dub: {E(r['heard'])}</div></td>"
                 f"<td>{report.badge('pass' if r['outcome'] == 'kept' and not words else 'check')}<br><small class=heard>{E(r['outcome'])}</small>{words}</td>"
                 f"<td style='min-width:240px'>{players}</td></tr>")
     a, b, u = s["all"], s["breathy"], s["untagged_dubs"]
@@ -138,7 +145,8 @@ Sarvam's Dubbing API, and runs the same delivery check on the dub.</p>
 <div class=steps><div class='card step'><b>{s['emotion']['shout']['kept']}<small style='font-size:22px;color:var(--muted)'> / {s['emotion']['shout']['takes']}</small></b><span>Shouts that still stand out</span><em>louder or higher than the untagged line in the same dub</em></div>
 <div class='card step'><b>{s['emotion']['whisper']['kept']}<small style='font-size:22px;color:var(--muted)'> / {s['emotion']['whisper']['takes']}</small></b><span>Whispers that stay quieter</span><em>the dub copies the loudness closely</em></div>
 <div class='card step'><b>{b['after']}<small style='font-size:22px;color:var(--muted)'> / {b['before']}</small></b><span>Whispers that stay breathy</span><em>the others measure as quiet normal speech</em></div></div>
-<div class='data card' style='margin-top:24px'><div class=tablewrap><table><tr><th>Line</th><th>Verdict</th><th>Listen</th></tr>{trs}</table></div></div>
+<div class='data card' style='margin-top:24px'><div class='tablewrap stack'><table><tr><th>Line</th><th>Verdict</th><th>Listen</th></tr>{''.join(trs[:2])}</table></div></div>
+<details class='data card' style='margin-top:12px'><summary>A shout, and a dub that changed the words <small>2 more lines</small></summary><div class='tablewrap stack'><table><tr><th>Line</th><th>Verdict</th><th>Listen</th></tr>{''.join(trs[2:])}</table></div></details>
 <p class=notice>{s['lines']} lines, {a['takes']} dubbed takes: English to Hindi and Tamil, Hindi to English, two AI voices. The untagged lines in the dubs passed the
 check {u['passed']} of {u['takes']} times, so it works on dubbed audio. We added the breathiness check after the first results looked too good, and a second measure of voicing
 agreed with it. Prism was unsure about the words of {a['check_words']} takes; some of those may be Saaras mishearing the dub. A small test, measured by code: listen for yourself.
@@ -158,8 +166,8 @@ def handwritten_html(cards, out):
 <p class=intro>Someone wrote this script by hand and photographed it. Document AI read it, Sarvam 105B turned the directions into tags, the TTS model spoke,
 and Saaras and Prism checked.</p>
 <img src=handwritten.jpg alt="A photographed notebook page with a five-line handwritten script" width=1395 height=515
-style="width:100%;max-width:820px;height:auto;border-radius:16px;display:block"><div class=scriptbox style='white-space:pre-line;margin-top:16px'>{E(res['script'])}</div>
-<ul class=changes>{became}</ul><div class=steps>{''.join(steps)}</div>
+style="width:100%;max-width:820px;height:auto;border-radius:16px;display:block">
+<div class=duo><div class=scriptbox style='white-space:pre-line'>{E(res['script'])}</div><div><ul class=changes>{became}</ul>{''.join(steps)}</div></div>
 <p class=notice>What went wrong, too: the name MAYA was read as MATA (names are not spoken). On the page, "laughs" has no brackets or stars, so it was
 spoken as a word, and TagCheck flags it. This is one page by one writer, trimmed, with a printed logo covered.</p>
 {''.join(blocks)}</section>"""
@@ -181,8 +189,8 @@ def photo_html(cards, out):
 <p class=intro>Document AI reads the page. TagCheck then drops page numbers and running headers, and turns name lines and tables into speakers.
 Sarvam 105B picks the tags, the TTS model speaks, and Saaras and Prism check.</p>
 <img src=note.jpg alt="A tilted note in a handwriting-style font: a voicemail script with the directions hushed, excited and sighs" width=1240 height=1000
-style="width:100%;max-width:620px;height:auto;border-radius:16px;display:block"><div class=scriptbox style='white-space:pre-line;margin-top:16px'>{E(res['script'])}</div>
-<ul class=changes>{became}</ul><div class=steps>{''.join(steps)}</div>
+style="width:100%;max-width:460px;height:auto;border-radius:16px;display:block">
+<div class=duo><div class=scriptbox style='white-space:pre-line'>{E(res['script'])}</div><div><ul class=changes>{became}</ul>{''.join(steps)}</div></div>
 <p class=notice>We drew this page with a handwriting-style font; it is not real handwriting (the page above is). On our {len(pages)} test files (a screenplay PDF, a table, this
 note, and Hindi, Tamil and Bengali pages) {exact} of {len(pages)} came back exactly as written. All are clean, made-up pages, so check a real photo before you
 spend credits. The title line is spoken too, because nothing on the page marks it as a title. <a href='read_eval.json'>Every page's result</a>.</p>
@@ -210,6 +218,16 @@ def publish_demo(out):
         _mp3(run / f, dst)
         return f"<div><small>{label}</small><audio controls preload=none src='audio/demo/{E(dst.name)}'></audio></div>"
 
+    def whole(name, run, reqs, title):
+        """One player with every line of the run in order."""
+        files = [run / r["take"]["wav_file"] for r in reqs if r["take"] and r["take"].get("wav_file")]
+        if not files:
+            return ""
+        dst = out / "audio" / "demo" / f"{name}_all.mp3"
+        if not dst.exists():
+            home.join_clips(files, dst)
+        return f"<audio controls preload=none src='audio/demo/{E(dst.name)}' aria-label='{E(title)}, whole script'></audio>"
+
     def cards(runs):
         steps, blocks = [], []
         for name, title, intro, run, res in runs:
@@ -217,29 +235,31 @@ def publish_demo(out):
             passed = sum(r["verdict"] == "pass" for r in reqs)
             spoken = sum(report.leaked(r["take"]) or "read aloud" in r["why"] for r in reqs if r["take"])
             steps.append(f"<div class='card step'><b>{passed}<small style='font-size:22px;color:var(--muted)'> / {len(reqs)}</small></b>"
-                         f"<span>{E(title)}</span><div class=meterbar><i style='width:{100 * passed / max(len(reqs), 1):.0f}%'></i></div>"
+                         f"<span>{E(title)}</span>{whole(name, run, reqs, title)}<div class=meterbar><i style='width:{100 * passed / max(len(reqs), 1):.0f}%'></i></div>"
                          f"<em>{'tags or directions read aloud' if spoken else 'nothing read aloud that should not be'} &middot; {E(intro)}</em></div>")
             trs = "".join(
                 f"<tr><td><code>{E(r['request'])}</code><div class=heard>heard: {E(r['take']['stt']['transcript'])}</div></td>"
                 f"<td>{report.badge(r['verdict'])}<br><small class=heard>{E(r['why'])}</small></td>"
                 f"<td style='min-width:240px'>{clip(name, run, r['take'], 'tagged' if r['untagged'] else 'clip')}{clip(name, run, r['untagged'], 'untagged twin')}</td></tr>"
                 for r in reqs)
-            blocks.append(f"<details class='data card' open><summary>{E(title)} <small>{passed} of {len(reqs)} pass</small></summary>"
-                          f"<div class=tablewrap><table><tr><th>Sent / heard</th><th>Verdict</th><th>Listen</th></tr>{trs}</table></div></details>")
+            blocks.append(f"<details class='data card'><summary>{E(title)}: every line <small>{passed} of {len(reqs)} pass</small></summary>"
+                          f"<div class='tablewrap stack'><table><tr><th>Sent / heard</th><th>Verdict</th><th>Listen</th></tr>{trs}</table></div></details>")
         return steps, blocks
 
     steps, blocks = cards(runs)
-    scene = scene_html(cards) + panel_html() + dub_html(out) + spoken_html(cards, out) + handwritten_html(cards, out) + photo_html(cards, out)
-    links = [("Report", "./"), ("Studio", "./#studio"), ("Voices", "./#voices"), ("Findings", "findings.html")]
-    doc = f"""{report.head_html("TagCheck: one script, fixed and re-tested")}{report.nav_html(links)}<main class=wrap>
-<section class=hero><div class=eyebrow>Live demo &middot; harness/try_script.py</div><h1>One messy script, fixed and re-tested.</h1>
-<p class=lede>The same script three ways. Each request is spoken by Sarvam's latest TTS model, heard back by Saaras, checked by Sarvam Prism
-for tags read aloud, and compared with untagged takes of the same words.</p><div class=scriptbox>{E(script)}</div>
+    scene = (scene_html(cards) + handwritten_html(cards, out) + spoken_html(cards, out) + photo_html(cards, out) + dub_html(out) + panel_html())
+    menu = "".join(f"<a class='card product' href='#{a}'><b>{E(t)}</b><span>{E(d)}</span></a>" for a, t, d in MENU if a == "messy" or f"id={a}>" in scene)
+    links = [("Home", "./"), ("Studio", "./#studio"), ("Voices", "./#voices"), ("For Sarvam", "findings.html")]
+    doc = f"""{report.head_html("TagCheck: hear the demos", home.share_tags("TagCheck: hear the demos", "demo.html"))}{report.nav_html(links)}<main class=wrap>
+<section class=hero><div class=eyebrow>Demos &middot; Sarvam's latest TTS model</div><h1>Hear it for yourself.</h1>
+<p class=lede>The TTS model speaks each script and Saaras listens back. Pick a demo, press play, and open the lines underneath to see why each one passed or not.</p>
+<div class=products>{menu}</div>
+<p class=notice>One take per line. A line passes when the words came back, no tag was read aloud, and the emotion tag changed the delivery by more than
+the voice varies between four untagged takes. These are simple measures, so trust your ears too.</p></section>
+<section class=block id=messy><div class=kicker>Check and fix</div><h2>One messy script, fixed and re-tested.</h2>
+<p class=intro>The same script three ways. The fixed versions use the lines the Studio produces, and the third only changes the voice, to the best
+whisperer in the voice sweep.</p><div class=scriptbox>{E(script)}</div>
 <div class=steps>{''.join(steps)}</div>
-<p class=notice>One take per request. Requests count as "pass" when the words came back (numbers may come back as words), no tag was read aloud,
-and the emotion tag changed the delivery by more than the voice varies between four untagged takes. These are heuristics, so listen to the clips.</p></section>
-<section class=block><div class=kicker>Every request</div><h2>Listen to each step</h2>
-<p class=intro>The fixed versions use the requests the Studio produces. The third run only changes the voice, to the best whisperer in the voice sweep.</p>
 {''.join(blocks)}</section>{scene}
 <section class=block><div class=cta><a class='btn primary' href='./#studio'>Fix your own script</a><a class=btn href='./'>Full report</a>
 <a class=btn href='{report.GITHUB}'>Code on GitHub</a></div></section></main>

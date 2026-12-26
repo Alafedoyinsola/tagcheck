@@ -73,6 +73,15 @@ h1 { font-size: clamp(34px, 5.2vw, 58px); line-height: 1.04; letter-spacing: -.0
 .product span { color: var(--muted); font-size: 14.5px; }
 .product em { font-style: normal; font-weight: 600; font-size: 14px; color: var(--accent); margin-top: auto; padding-top: 6px; }
 
+/* a script next to what became of it */
+.duo { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 24px; align-items: start; margin-top: 16px; }
+.duo > *, .firsts > * { min-width: 0; }
+.steps.two { grid-template-columns: 1fr 1fr; }
+details.data { margin-top: 12px; }
+@media (min-width: 901px) { .hero .products { grid-template-columns: repeat(4, 1fr); } }
+.hero .products .product { padding: 14px 18px; }
+.step audio { margin: 12px 0 0; }
+
 /* sections */
 section.block { padding: 56px 0 8px; }
 h2 { font-size: clamp(24px, 3vw, 32px); letter-spacing: -.025em; line-height: 1.15; margin: 0 0 8px; }
@@ -172,6 +181,7 @@ table { border-collapse: collapse; width: 100%; font-size: 14px; }
 td, th { border-bottom: 1px solid var(--line); padding: 10px 12px; vertical-align: top; text-align: left; }
 th { background: var(--surface-2); font-size: 12.5px; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); }
 td audio { width: 220px; }
+td div > small { display: block; }
 .txt { font-weight: 550; } .heard { color: var(--muted); font-size: 13.5px; }
 tr.flag td { background: var(--err-bg); }
 .err { color: var(--fails); }
@@ -192,7 +202,7 @@ footer p { max-width: 80ch; }
 
 @media (max-width: 900px) {
   .stats { grid-template-columns: repeat(2, 1fr); }
-  .verdicts, .ab, .steps, .firsts { grid-template-columns: 1fr; }
+  .verdicts, .ab, .steps, .steps.two, .firsts, .duo { grid-template-columns: 1fr; }
   .products { grid-template-columns: repeat(2, 1fr); }
   .studio { grid-template-columns: 1fr; }
   .studio .pane + .pane { border-left: 0; border-top: 1px solid var(--line); }
@@ -203,4 +213,11 @@ footer p { max-width: 80ch; }
   html { scroll-padding-top: 96px; }
   .hero { padding-top: 40px; }
 }
-@media (max-width: 560px) { .products { grid-template-columns: 1fr; } }
+@media (max-width: 560px) {
+  .products { grid-template-columns: 1fr; }
+  .stack tr:first-child { display: none; }
+  .stack table, .stack tbody, .stack tr, .stack td { display: block; }
+  .stack tr { border-bottom: 1px solid var(--line); padding: 8px 0; }
+  .stack td { border: 0; padding: 6px 14px; }
+  .stack td audio { width: 100%; }
+}
