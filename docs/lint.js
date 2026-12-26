@@ -160,6 +160,17 @@
     return parts.filter(Boolean);
   }
 
+  const LONE_SOUND = /^(?:\s*\[[A-Z]+\])+[\s.,!?\u0964]*$/;
+
+  function attachSounds(sents) {
+    const out = [];
+    for (const s of sents) {
+      if (out.length && LONE_SOUND.test(s)) out[out.length - 1] += " " + s.match(/\[[A-Z]+\]/g).join(" ");
+      else out.push(s);
+    }
+    return out;
+  }
+
   function cap(chunk, limit = MAX_CHARS) {
     if (clen(chunk) <= limit) return [chunk];
     const out = []; let cur = "";
@@ -181,7 +192,7 @@
     segs.push([tag, text.slice(last)]);
     const reqs = [];
     for (const [t, body] of segs) {
-      const sents = splitSentences(body);
+      const sents = attachSounds(splitSentences(body));
       if (!sents.length) continue;
       if (t) {
         const prefix = `<${t}> `;

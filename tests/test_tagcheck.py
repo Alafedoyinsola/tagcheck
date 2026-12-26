@@ -256,6 +256,23 @@ def test_fixer_keeps_the_words():
                [w for w in after if not w.isdigit() and w not in {"november", "नवंबर"}], text
 
 
+LONE_SOUNDS = [
+    ("<happy> We won! [chuckle]", ["<happy> We won! [LAUGH]"]),
+    ("<sad> I waited. [sigh] [cry].", ["<sad> I waited. [SIGH] [CRY]"]),
+    ("<happy> We won! [LAUGH] <whisper> Don't tell anyone.", ["<happy> We won! [LAUGH]", "<whisper> Don't tell anyone."]),
+    ("<happy> We won! [LAUGH] They lost.", ["<happy> We won!", "<happy> [LAUGH] They lost."]),
+    ("We won! [chuckle]", ["We won! [LAUGH]"]),
+    ("<happy> [LAUGH]", ["<happy> [LAUGH]"]),  # no sentence to join
+]
+
+
+def test_lone_sound_joins_the_sentence_before_it():
+    for text, want in LONE_SOUNDS:
+        out = F.fix(text)
+        assert out["requests"] == want, (text, out["requests"])
+        assert out["remaining"] == [], (text, out["remaining"])
+
+
 def test_fixer_mappings():
     reqs = F.fix("<excited>Yes! (whispering) Quiet. [GIGGLE] ok. On 25/12/2026.")["requests"]
     assert reqs == ["<happy> Yes!", "<whisper> Quiet.", "<whisper> [LAUGH] ok.", "<whisper> On 25 December 2026."]
@@ -417,7 +434,7 @@ def test_browser_fixer_matches_python():
     js = ROOT / "harness/web/lint.js"
     prog = ("const {fix}=require(process.argv[1]);const xs=JSON.parse(require('fs').readFileSync(0,'utf8'));"
             "process.stdout.write(JSON.stringify(xs.map(fix)))")
-    texts = MESSY + PARITY
+    texts = MESSY + PARITY + [t for t, _ in LONE_SOUNDS]
     got = json.loads(subprocess.run([node, "-e", prog, str(js)], input=json.dumps(texts),
                                     capture_output=True, text=True, encoding="utf-8", check=True).stdout)
     for text, js_out in zip(texts, got):

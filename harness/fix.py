@@ -150,6 +150,20 @@ def _sentences(text):
     return [p for p in parts if p]
 
 
+LONE_SOUND = re.compile(r"(?:\s*\[[A-Z]+\])+[\s.,!?\u0964]*")
+
+
+def _attach_sounds(sents):
+    """A sound tag with no words of its own joins the sentence before it."""
+    out = []
+    for s in sents:
+        if out and LONE_SOUND.fullmatch(s):
+            out[-1] += " " + " ".join(re.findall(r"\[[A-Z]+\]", s))
+        else:
+            out.append(s)
+    return out
+
+
 def _cap(chunk, limit=L.MAX_CHARS):
     """Break one over-long piece at commas, then spaces."""
     if len(chunk) <= limit:
@@ -176,7 +190,7 @@ def split_requests(text):
     segs.append((tag, text[last:]))
     reqs = []
     for tag, body in segs:
-        sents = _sentences(body)
+        sents = _attach_sounds(_sentences(body))
         if not sents:
             continue
         if tag:
