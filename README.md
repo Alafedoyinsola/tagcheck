@@ -148,9 +148,9 @@ python harness/dictate.py memo.m4a                                        # just
 python harness/try_script.py -f tests/spoken/party.mp3 --names Meera      # write it down, direct, speak, check
 ```
 
-Record up to 30 seconds and say the directions as you go: "Whispering. The cake is in the kitchen. Now shouting. Happy birthday, Meera!" Dictate drops the ums, keeps your corrections and puts each direction in brackets. TagCheck then compares the script with what was heard: a direction nobody said is dropped, and any other added word is listed. `--names` spells names your way.
+Record up to 30 seconds and say the directions as you go: "Whispering. The cake is in the kitchen. Now shouting. Happy birthday, Meera!" Dictate drops the ums, keeps your corrections and puts each direction in brackets. TagCheck then compares the script with what was heard: a direction nobody said is dropped, and any other added word is listed. It also warns when a bracket does not look like a direction, because Dictate sometimes puts part of a line in brackets and those words would never be spoken (in English; in other languages it only catches questions). `--names` spells names your way, and a name that never turns up is pointed out.
 
-On 8 new scripts in 5 languages, each read by 3 AI voices, 42 of 51 lines came back with exact words and the right direction. Most misses were a direction left as a spoken sentence ("Getting nervous."), so read the script before you spend credits. These were clean recordings; we have not tested a noisy room or, yet, a real person's voice. [Every result](docs/dictate_eval.json); [listen](https://alafedoyinsola.github.io/tagcheck/demo.html#spoken).
+On 8 new scripts in 5 languages, each read by 3 AI voices, 42 of 51 lines came back with exact words and the right direction. Most misses were a direction left as a spoken sentence ("Getting nervous."), so read the script before you spend credits. We then added noise made by code to the same recordings. Sent again clean, 42 of 51 lines were right; with a fan, 35 and 36; with a TV in the next room, 39 and 38 (noise 10 and 5 dB below the voice). Counting is strict: "ten" for "10" is a miss. We have not scored a real room or a real person's voice. [Every result](docs/dictate_eval.json), [with noise](docs/dictate_noise_eval.json); [listen](https://alafedoyinsola.github.io/tagcheck/demo.html#spoken).
 
 ### Check that a whisper survives a dub
 
@@ -214,7 +214,7 @@ Open `runs/day1/report.html`. Clips and API answers are cached in `runs/<name>/c
 - `harness/direct.py`: Sarvam 105B picks the tags; `harness/direct_eval.py` and `tests/direct_scripts.json` score it
 - `harness/panel.py`: three models vote on the tags; `harness/director_eval.py` compares six models
 - `harness/dub.py`: does the delivery survive a dub; `harness/dub_eval.py` scores it
-- `harness/dictate.py`: script from a recording; `harness/dictate_eval.py` and `tests/spoken_scripts.json` score it
+- `harness/dictate.py`: script from a recording; `harness/dictate_eval.py`, `harness/dictate_noise_eval.py` and `tests/spoken_scripts.json` score it
 - `TRY.md`: a short guided tour
 - `VIDEO.md`: shot list for the demo video
 - `harness/findings.py`: the beta findings page and `FINDINGS.md`, generated from the results

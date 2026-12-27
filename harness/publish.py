@@ -109,6 +109,7 @@ def spoken_html(cards, out):
     E, res = report.E, json.loads((run / "results.json").read_text(encoding="utf-8"))
     shutil.copy(ROOT / "tests/spoken/party.mp3", out / "audio/demo/spoken-script.mp3")
     h = json.loads(ev.read_text(encoding="utf-8"))["summary"]["held_out"]
+    n = {k: v["right"] for k, v in json.loads((ROOT / "docs/dictate_noise_eval.json").read_text(encoding="utf-8"))["summary"]["held_out"].items()}
     steps, blocks = cards([("try-demo-spoken", "From a voice memo", "Written down by Dictate, tags by Sarvam 105B.", run, res)])
     became = "".join(f"<li><s>{E(' '.join(cues))}</s> &rarr; <ins>{E(tag)}</ins></li>" for cues, tag in direct.pairs(res["directed"]))
     return f"""<section class=block id=spoken><div class=kicker>Dictate</div><h2>Say your script. Directions and all.</h2>
@@ -117,7 +118,8 @@ brackets, Sarvam 105B picks the tags, the TTS model performs it, and Saaras and 
 <div class=duo><div><div><small>The recording (an AI voice reading a script we wrote)</small><audio controls preload=none src='audio/demo/spoken-script.mp3'></audio></div><div class=scriptbox style='white-space:pre-line;margin-top:14px'>{E(res['script'])}</div></div><div><ul class=changes>{became}</ul>{''.join(steps)}</div></div>
 <p class=notice>On {h['scripts']} new scripts in {h['languages']} languages, {h['recordings']} recordings, {h['right']} of {h['lines']} lines came back with exact words and the right direction.
 Most misses were a direction left as a spoken sentence, so read the script first. TagCheck compares it with what was heard and drops a direction nobody
-said, which happened in testing. The recordings were clean AI voices; a phone in a noisy room is harder. <a href='dictate_eval.json'>Every recording's result</a>.</p>
+said, which happened in testing. It also warns when a bracket looks like part of a line. The recordings are AI voices. With noise added by code, {n['fan_10']} and {n['fan_5']} of {h['lines']} lines were right with a fan,
+{n['tv_10']} and {n['tv_5']} with a TV next door, and {n['clean']} without noise. A real room and a real person are not scored yet. <a href='dictate_eval.json'>Every recording's result</a>, <a href='dictate_noise_eval.json'>with noise</a>.</p>
 {''.join(blocks)}</section>"""
 
 

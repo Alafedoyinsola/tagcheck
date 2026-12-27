@@ -109,6 +109,18 @@ def test_dictated_script_is_cleaned_and_checked():
     assert DI.differences("um we leave monday", "we leave on monday") == (["on"], ["um"])
 
 
+def test_spoken_words_in_brackets_are_pointed_out():
+    import dictate as DI
+    # Seen in testing, here on made-up lines: Dictate put part of a line in brackets.
+    for bad in ("(I'm late) The bus broke down.", "(Welcome) Come in.", "(Ho ho ho) You found me.", "(We are so happy) Thank you.", "(\u0926\u093e\u0930 \u0915\u094b\u0923\u0940?)"):
+        assert len(DI.doubtful(bad)) == 1, bad
+    for good in ("(Now shouting) Run!", "(Now nervous?) Who is there?", "(Then she laughs) You came.", "(In an angry voice) Who did this?", "(cheerfully) Good morning.",
+                 "(\u0905\u092c \u0927\u0940\u0930\u0947 \u0938\u0947) \u0906\u0913\u0964", "No brackets here."):
+        assert DI.doubtful(good) == [], good
+    out = dict(script="(I'm late) The bus broke down.", heard="I'm late, the bus broke down.", degraded=None, invented=[], left_out=[], added=[])
+    assert any("CHECK (I'm late)" in row for row in DI.describe(out))
+
+
 def test_panel_takes_the_majority_and_shows_the_split():
     import panel as PN
 
@@ -159,7 +171,19 @@ def test_dictate_reads_a_recording():
             return dict(text="(\u0905\u092c \u0927\u0940\u0930\u0947 \u0938\u0947) Meera, \u0906\u0913\u0964", transcript="\u0905\u092c \u0927\u0940\u0930\u0947 \u0938\u0947 Mira \u0906\u0913",
                         language_code="hi-IN", degraded=None, usage=dict(audio_duration_s=3.0))
     out = DI.listen(Fake(), ROOT / "harness/sarvam.py", names=["Meera"])
+    assert out["missing_names"] == []
     assert out["lang"] == "hi" and out["added"] == [] and out["left_out"] == ["mira"] and out["script"].startswith("(")
+
+
+def test_a_misheard_name_is_pointed_out():
+    import dictate as DI
+
+    class Fake:
+        def dictate(self, name, data, lang, rules, names):
+            return dict(text="(Softly) Good night, me now.", transcript="Softly. Good night, me now.", language_code="en-IN", degraded=None,
+                        usage=dict(audio_duration_s=3.0))
+    out = DI.listen(Fake(), ROOT / "harness/sarvam.py", names=["Meenu"])
+    assert out["missing_names"] == ["Meenu"] and any("CHECK the name Meenu" in row for row in DI.describe(out))
 
 
 def test_direction_without_brackets_is_flagged():

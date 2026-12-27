@@ -1,0 +1,4278 @@
+{
+ "summary": {
+  "held_out": {
+   "clean": {
+    "lines": 51,
+    "right": 42
+   },
+   "fan_10": {
+    "lines": 51,
+    "right": 35
+   },
+   "fan_5": {
+    "lines": 51,
+    "right": 36
+   },
+   "tv_10": {
+    "lines": 51,
+    "right": 39
+   },
+   "tv_5": {
+    "lines": 51,
+    "right": 38
+   }
+  },
+  "new": {
+   "clean": {
+    "lines": 27,
+    "right": 25
+   },
+   "fan_10": {
+    "lines": 27,
+    "right": 25
+   },
+   "fan_5": {
+    "lines": 27,
+    "right": 23
+   },
+   "tv_10": {
+    "lines": 27,
+    "right": 23
+   },
+   "tv_5": {
+    "lines": 27,
+    "right": 22
+   }
+  }
+ },
+ "rows": [
+  {
+   "id": "night_train",
+   "set": "held_out",
+   "voice": 0,
+   "cond": "clean",
+   "score": [
+    [
+     "The train is late again",
+     true
+    ],
+    [
+     "Did you hear that noise",
+     false
+    ],
+    [
+     "Run",
+     true
+    ]
+   ],
+   "script": "(Softly) The train is late again. Getting nervous. Did you hear that noise?\n(Now screaming) Run.",
+   "heard": "Softly. The train is late again. Getting nervous. Did you hear that noise? Now screaming. Run.",
+   "added": [],
+   "left_out": [],
+   "invented": [],
+   "lang": "en",
+   "degraded": null,
+   "seconds": 7.28
+  },
+  {
+   "id": "night_train",
+   "set": "held_out",
+   "voice": 0,
+   "cond": "fan_10",
+   "score": [
+    [
+     "The train is late again",
+     true
+    ],
+    [
+     "Did you hear that noise",
+     false
+    ],
+    [
+     "Run",
+     true
+    ]
+   ],
+   "script": "(Softly) The train is late again.\nGetting nervous.\nDid you hear that noise?\n(Now screaming) Run.",
+   "heard": "Softly. The train is late again. Getting nervous. Did you hear that noise? Now screaming. Run.",
+   "added": [],
+   "left_out": [],
+   "invented": [],
+   "lang": "en",
+   "degraded": null,
+   "seconds": 7.28
+  },
+  {
+   "id": "night_train",
+   "set": "held_out",
+   "voice": 0,
+   "cond": "fan_5",
+   "score": [
+    [
+     "The train is late again",
+     true
+    ],
+    [
+     "Did you hear that noise",
+     false
+    ],
+    [
+     "Run",
+     true
+    ]
+   ],
+   "script": "(Softly) The train is late again.\nGetting nervous.\nDid you hear that noise?\n(Now screaming) Run.",
+   "heard": "Softly. The train is late again. Getting nervous. Did you hear that noise? Now screaming. Run.",
+   "added": [],
+   "left_out": [],
+   "invented": [],
+   "lang": "en",
+   "degraded": null,
+   "seconds": 7.28
+  },
+  {
+   "id": "night_train",
+   "set": "held_out",
+   "voice": 0,
+   "cond": "tv_10",
+   "score": [
+    [
+     "The train is late again",
+     true
+    ],
+    [
+     "Did you hear that noise",
+     false
+    ],
+    [
+     "Run",
+     true
+    ]
+   ],
+   "script": "(Softly) The train is late again.\nGetting nervous.\nDid you hear that noise?\n(Now screaming) Run.",
+   "heard": "Softly. The train is late again. Getting nervous. Did you hear that noise? Now screaming. Run.",
+   "added": [],
+   "left_out": [],
+   "invented": [],
+   "lang": "en",
+   "degraded": null,
+   "seconds": 7.28
+  },
+  {
+   "id": "night_train",
+   "set": "held_out",
+   "voice": 0,
+   "cond": "tv_5",
+   "score": [
+    [
+     "The train is late again",
+     true
+    ],
+    [
+     "Did you hear that noise",
+     false
+    ],
+    [
+     "Run",
+     true
+    ]
+   ],
+   "script": "(Softly) The train is late again.\nGetting nervous.\nDid you hear that noise?\n(Now screaming) Run.",
+   "heard": "Softly. The train is late again. Getting nervous. Did you hear that noise? Now screaming. Run.",
+   "added": [],
+   "left_out": [],
+   "invented": [],
+   "lang": "en",
+   "degraded": null,
+   "seconds": 7.28
+  },
+  {
+   "id": "night_train",
+   "set": "held_out",
+   "voice": 1,
+   "cond": "clean",
+   "score": [
+    [
+     "The train is late again",
+     true
+    ],
+    [
+     "Did you hear that noise",
+     false
+    ],
+    [
+     "Run",
+     true
+    ]
+   ],
+   "script": "(Softly) The train is late again.\nGetting nervous.\nDid you hear that noise?\n(Now screaming) Run.",
+   "heard": "Softly, the train is late again. Getting nervous. Did you hear that noise? Now screaming, run.",
+   "added": [],
+   "left_out": [],
+   "invented": [],
+   "lang": "en",
+   "degraded": null,
+   "seconds": 6.8
+  },
+  {
+   "id": "night_train",
+   "set": "held_out",
+   "voice": 1,
+   "cond": "fan_10",
+   "score": [
+    [
+     "The train is late again",
+     false
+    ],
+    [
+     "Did you hear that noise",
+     false
+    ],
+    [
+     "Run",
+     true
+    ]
+   ],
+   "script": "(Softly) The train is late again, getting nervous.\nDid you hear that noise?\n(Now screaming) Run.",
+   "heard": "Softly, the train is late again, getting nervous. Did you hear that noise? Now screaming, run.",
+   "added": [],
+   "left_out": [],
+   "invented": [],
+   "lang": "en",
+   "degraded": null,
+   "seconds": 6.8
+  },
+  {
+   "id": "night_train",
+   "set": "held_out",
+   "voice": 1,
+   "cond": "fan_5",
+   "score": [
+    [
+     "The train is late again",
+     false
+    ],
+    [
+     "Did you hear that noise",
+     false
+    ],
+    [
+     "Run",
+     true
+    ]
+   ],
+   "script": "(Softly) The train is late again, getting nervous.\nDid you hear that noise?\n(Now screaming) Run.",
+   "heard": "Softly, the train is late again, getting nervous. Did you hear that noise? Now screaming, run.",
+   "added": [],
+   "left_out": [],
+   "invented": [],
+   "lang": "en",
+   "degraded": null,
+   "seconds": 6.8
+  },
+  {
+   "id": "night_train",
+   "set": "held_out",
+   "voice": 1,
+   "cond": "tv_10",
+   "score": [
+    [
+     "The train is late again",
+     false
+    ],
+    [
+     "Did you hear that noise",
+     false
+    ],
+    [
+     "Run",
+     true
+    ]
+   ],
+   "script": "(Softly) The train is late again, getting nervous.\nDid you hear that noise?\n(Now screaming) Run.",
+   "heard": "Softly, the train is late again, getting nervous. Did you hear that noise? Now screaming, run.",
+   "added": [],
+   "left_out": [],
+   "invented": [],
+   "lang": "en",
+   "degraded": null,
+   "seconds": 6.8
+  },
+  {
+   "id": "night_train",
+   "set": "held_out",
+   "voice": 1,
+   "cond": "tv_5",
+   "score": [
+    [
+     "The train is late again",
+     false
+    ],
+    [
+     "Did you hear that noise",
+     false
+    ],
+    [
+     "Run",
+     true
+    ]
+   ],
+   "script": "(Softly) The train is late again, getting nervous.\nDid you hear that noise?\n(Now screaming) Run.",
+   "heard": "Softly, the train is late again, getting nervous. Did you hear that noise? Now screaming, run.",
+   "added": [],
+   "left_out": [],
+   "invented": [],
+   "lang": "en",
+   "degraded": null,
+   "seconds": 6.8
+  },
+  {
+   "id": "night_train",
+   "set": "held_out",
+   "voice": 2,
+   "cond": "clean",
+   "score": [
+    [
+     "The train is late again",
+     true
+    ],
+    [
+     "Did you hear that noise",
+     false
+    ],
+    [
+     "Run",
+     true
+    ]
+   ],
+   "script": "(Softly) The train is late again.\nGetting nervous?\nDid you hear that noise?\n(Now screaming) Run.",
+   "heard": "Softly, the train is late again. Getting nervous? Did you hear that noise? Now screaming, run.",
+   "added": [],
+   "left_out": [],
+   "invented": [],
+   "lang": "en",
+   "degraded": null,
+   "seconds": 9.52
+  },
+  {
+   "id": "night_train",
+   "set": "held_out",
+   "voice": 2,
+   "cond": "fan_10",
+   "score": [
+    [
+     "The train is late again",
+     false
+    ],
+    [
+     "Did you hear that noise",
+     false
+    ],
+    [
+     "Run",
+     true
+    ]
+   ],
+   "script": "(Softly) The train is late again, getting nervous.\nDid you hear that noise?\n(Now screaming) Run.",
+   "heard": "Softly. The train is late again, getting nervous. Did you hear that noise? Now screaming, run.",
+   "added": [],
+   "left_out": [],
+   "invented": [],
+   "lang": "en",
+   "degraded": null,
+   "seconds": 9.52
+  },
+  {
+   "id": "night_train",
+   "set": "held_out",
+   "voice": 2,
+   "cond": "fan_5",
+   "score": [
+    [
+     "The train is late again",
+     false
+    ],
+    [
+     "Did you hear that noise",
+     false
+    ],
+    [
+     "Run",
+     true
+    ]
+   ],
+   "script": "(Softly) The train is late again, getting nervous.\nDid you hear that noise?\n(Now screaming) Run.",
+   "heard": "Softly. The train is late again, getting nervous. Did you hear that noise? Now screaming, run.",
+   "added": [],
+   "left_out": [],
+   "invented": [],
+   "lang": "en",
+   "degraded": null,
+   "seconds": 9.52
+  },
+  {
+   "id": "night_train",
+   "set": "held_out",
+   "voice": 2,
+   "cond": "tv_10",
+   "score": [
+    [
+     "The train is late again",
+     false
+    ],
+    [
+     "Did you hear that noise",
+     false
+    ],
+    [
+     "Run",
+     true
+    ]
+   ],
+   "script": "(Softly) The train is late again, getting nervous.\nDid you hear that noise?\n(Now screaming) Run.",
+   "heard": "Softly, the train is late again, getting nervous. Did you hear that noise? Now screaming, run.",
+   "added": [],
+   "left_out": [],
+   "invented": [],
+   "lang": "en",
+   "degraded": null,
+   "seconds": 9.52
+  },
+  {
+   "id": "night_train",
+   "set": "held_out",
+   "voice": 2,
+   "cond": "tv_5",
+   "score": [
+    [
+     "The train is late again",
+     false
+    ],
+    [
+     "Did you hear that noise",
+     false
+    ],
+    [
+     "Run",
+     true
+    ]
+   ],
+   "script": "(Softly) The train is late again, getting nervous.\nDid you hear that noise?\n(Now screaming) Run.",
+   "heard": "Softly, the train is late again, getting nervous. Did you hear that noise? Now screaming, run.",
+   "added": [],
+   "left_out": [],
+   "invented": [],
+   "lang": "en",
+   "degraded": null,
+   "seconds": 9.52
+  },
+  {
+   "id": "reunion",
+   "set": "held_out",
+   "voice": 0,
+   "cond": "clean",
+   "score": [
+    [
+     "Look who came home",
+     true
+    ],
+    [
+     "It has been 10 years",
+     true
+    ]
+   ],
+   "script": "(With a big smile) Look who came home,\n(then she sighs) It has been 10 years.",
+   "heard": "With a big smile, \"Look who came home,\" then she sighs, \"It has been 10 years.\"",
+   "added": [],
+   "left_out": [],
+   "invented": [],
+   "lang": "en",
+   "degraded": null,
+   "seconds": 5.6
+  },
+  {
+   "id": "reunion",
+   "set": "held_out",
+   "voice": 0,
+   "cond": "fan_10",
+   "score": [
+    [
+     "Look who came home",
+     true
+    ],
+    [
+     "It has been 10 years",
+     true
+    ]
+   ],
+   "script": "(With a big smile) Look who came home.\n(Then she sighs) It has been 10 years.",
+   "heard": "With a big smile, look who came home. Then she sighs. It has been ten years.",
+   "added": [
+    "10"
+   ],
+   "left_out": [
+    "ten"
+   ],
+   "invented": [],
+   "lang": "en",
+   "degraded": null,
+   "seconds": 5.6
+  },
+  {
+   "id": "reunion",
+   "set": "held_out",
+   "voice": 0,
+   "cond": "fan_5",
+   "score": [
+    [
+     "Look who came home",
+     true
+    ],
+    [
+     "It has been 10 years",
+     true
+    ]
+   ],
+   "script": "(With a big smile) Look who came home.\n(Then she sighs) It has been 10 years.",
+   "heard": "With a big smile, look who came home. Then she sighs. It has been ten years.",
+   "added": [
+    "10"
+   ],
+   "left_out": [
+    "ten"
+   ],
+   "invented": [],
+   "lang": "en",
+   "degraded": null,
+   "seconds": 5.6
+  },
+  {
+   "id": "reunion",
+   "set": "held_out",
+   "voice": 0,
+   "cond": "tv_10",
+   "score": [
+    [
+     "Look who came home",
+     true
+    ],
+    [
+     "It has been 10 years",
+     true
+    ]
+   ],
+   "script": "(With a big smile) Look who came home.\n(Then she sighs) It has been 10 years.",
+   "heard": "With a big smile, \"Look who came home.\" Then she sighs, \"It has been 10 years.\"",
+   "added": [],
+   "left_out": [],
+   "invented": [],
+   "lang": "en",
+   "degraded": null,
+   "seconds": 5.6
+  },
+  {
+   "id": "reunion",
+   "set": "held_out",
+   "voice": 0,
+   "cond": "tv_5",
+   "score": [
+    [
+     "Look who came home",
+     true
+    ],
+    [
+     "It has been 10 years",
+     true
+    ]
+   ],
+   "script": "(With a big smile) Look who came home.\n(Then she sighs) It has been 10 years.",
+   "heard": "With a big smile, \"Look who came home.\" Then she sighs, \"It has been 10 years.\"",
+   "added": [],
+   "left_out": [],
+   "invented": [],
+   "lang": "en",
+   "degraded": null,
+   "seconds": 5.6
+  },
+  {
+   "id": "reunion",
+   "set": "held_out",
+   "voice": 1,
+   "cond": "clean",
+   "score": [
+    [
+     "Look who came home",
+     true
+    ],
+    [
+     "It has been 10 years",
+     true
+    ]
+   ],
+   "script": "(With a big smile) Look who came home.\n(Then she sighs) It has been 10 years.",
+   "heard": "With a big smile, \"Look who came home.\" Then she sighs, \"It has been 10 years.\"",
+   "added": [],
+   "left_out": [],
+   "invented": [],
+   "lang": "en",
+   "degraded": null,
+   "seconds": 5.76
+  },
+  {
+   "id": "reunion",
+   "set": "held_out",
+   "voice": 1,
+   "cond": "fan_10",
+   "score": [
+    [
+     "Look who came home",
+     true
+    ],
+    [
+     "It has been 10 years",
+     true
+    ]
+   ],
+   "script": "(With a big smile) Look who came home.\n(Then she sighs) It has been 10 years.",
+   "heard": "With a big smile, look who came home. Then she sighs, it has been 10 years.",
+   "added": [],
+   "left_out": [],
+   "invented": [],
+   "lang": "en",
+   "degraded": null,
+   "seconds": 5.76
+  },
+  {
+   "id": "reunion",
+   "set": "held_out",
+   "voice": 1,
+   "cond": "fan_5",
+   "score": [
+    [
+     "Look who came home",
+     true
+    ],
+    [
+     "It has been 10 years",
+     true
+    ]
+   ],
+   "script": "(With a big smile) Look who came home.\n(Then she sighs) It has been 10 years.",
+   "heard": "With a big smile, look who came home. Then she sighs, it has been 10 years.",
+   "added": [],
+   "left_out": [],
+   "invented": [],
+   "lang": "en",
+   "degraded": null,
+   "seconds": 5.76
+  },
+  {
+   "id": "reunion",
+   "set": "held_out",
+   "voice": 1,
+   "cond": "tv_10",
+   "score": [
+    [
+     "Look who came home",
+     true
+    ],
+    [
+     "It has been 10 years",
+     true
+    ]
+   ],
+   "script": "(With a big smile) Look who came home.\n(Then she sighs) It has been 10 years.",
+   "heard": "With a big smile, \"Look who came home.\" Then she sighs, \"It has been 10 years.\"",
+   "added": [],
+   "left_out": [],
+   "invented": [],
+   "lang": "en",
+   "degraded": null,
+   "seconds": 5.76
+  },
+  {
+   "id": "reunion",
+   "set": "held_out",
+   "voice": 1,
+   "cond": "tv_5",
+   "score": [
+    [
+     "Look who came home",
+     true
+    ],
+    [
+     "It has been 10 years",
+     true
+    ]
+   ],
+   "script": "(With a big smile) Look who came home.\n(Then she sighs) It has been 10 years.",
+   "heard": "With a big smile. Look who came home. Then she sighs. It has been 10 years.",
+   "added": [],
+   "left_out": [],
+   "invented": [],
+   "lang": "en",
+   "degraded": null,
+   "seconds": 5.76
+  },
+  {
+   "id": "reunion",
+   "set": "held_out",
+   "voice": 2,
+   "cond": "clean",
+   "score": [
+    [
+     "Look who came home",
+     true
+    ],
+    [
+     "It has been 10 years",
+     true
+    ]
+   ],
+   "script": "(With a big smile) Look who came home.\n(Then she sighs) It has been 10 years.",
+   "heard": "With a big smile, \"Look who came home.\" Then she sighs, \"It has been 10 years.\"",
+   "added": [],
+   "left_out": [],
+   "invented": [],
+   "lang": "en",
+   "degraded": null,
+   "seconds": 8.4
+  },
+  {
+   "id": "reunion",
+   "set": "held_out",
+   "voice": 2,
+   "cond": "fan_10",
+   "score": [
+    [
+     "Look who came home",
+     true
+    ],
+    [
+     "It has been 10 years",
+     false
+    ]
+   ],
+   "script": "(With a big smile) Look who came home.\n(Then she sighs) It has been ten years.",
+   "heard": "With a big smile. Look who came home. Then she sighs. It has been ten years.",
+   "added": [],
+   "left_out": [],
+   "invented": [],
+   "lang": "en",
+   "degraded": null,
+   "seconds": 8.4
+  },
+  {
+   "id": "reunion",
+   "set": "held_out",
+   "voice": 2,
+   "cond": "fan_5",
+   "score": [
+    [
+     "Look who came home",
+     true
+    ],
+    [
+     "It has been 10 years",
+     false
+    ]
+   ],
+   "script": "(With a big smile) Look who came home.\n(Then she sighs) It has been ten years.",
+   "heard": "With a big smile. Look who came home. Then she sighs. It has been ten years.",
+   "added": [],
+   "left_out": [],
+   "invented": [],
+   "lang": "en",
+   "degraded": null,
+   "seconds": 8.4
+  },
+  {
+   "id": "reunion",
+   "set": "held_out",
+   "voice": 2,
+   "cond": "tv_10",
+   "score": [
+    [
+     "Look who came home",
+     true
+    ],
+    [
+     "It has been 10 years",
+     true
+    ]
+   ],
+   "script": "(With a big smile) Look who came home.\n(Then she sighs) It has been 10 years.",
+   "heard": "With a big smile, look who came home. Then she sighs, it has been 10 years.",
+   "added": [],
+   "left_out": [],
+   "invented": [],
+   "lang": "en",
+   "degraded": null,
+   "seconds": 8.4
+  },
+  {
+   "id": "reunion",
+   "set": "held_out",
+   "voice": 2,
+   "cond": "tv_5",
+   "score": [
+    [
+     "Look who came home",
+     true
+    ],
+    [
+     "It has been 10 years",
+     true
+    ]
+   ],
+   "script": "(With a big smile) Look who came home.\n(Then she sighs) It has been 10 years.",
+   "heard": "With a big smile, look who came home. Then she sighs, it has been 10 years.",
+   "added": [],
+   "left_out": [],
+   "invented": [],
+   "lang": "en",
+   "degraded": null,
+   "seconds": 8.4
+  },
+  {
+   "id": "story",
+   "set": "held_out",
+   "voice": 0,
+   "cond": "clean",
+   "score": [
+    [
+     "She whispered his name and nobody answered",
+     true
+    ],
+    [
+     "Please come back",
+     true
+    ]
+   ],
+   "script": "She whispered his name and nobody answered.\n(crying) Please come back.",
+   "heard": "She whispered his name and nobody answered. Then, crying, \"Please come back.\"",
+   "added": [],
+   "left_out": [
+    "then"
+   ],
+   "invented": [],
+   "lang": "en",
+   "degraded": null,
+   "seconds": 5.68
+  },
+  {
+   "id": "story",
+   "set": "held_out",
+   "voice": 0,
+   "cond": "fan_10",
+   "score": [
+    [
+     "She whispered his name and nobody answered",
+     true
+    ],
+    [
+     "Please come back",
+     true
+    ]
+   ],
+   "script": "She whispered his name and nobody answered.\n(Then, crying) Please come back.",
+   "heard": "She whispered his name and nobody answered. Then, crying, \"Please come back.\"",
+   "added": [],
+   "left_out": [],
+   "invented": [],
+   "lang": "en",
+   "degraded": null,
+   "seconds": 5.68
+  },
+  {
+   "id": "story",
+   "set": "held_out",
+   "voice": 0,
+   "cond": "fan_5",
+   "score": [
+    [
+     "She whispered his name and nobody answered",
+     true
+    ],
+    [
+     "Please come back",
+     true
+    ]
+   ],
+   "script": "She whispered his name and nobody answered.\n(Then, crying) Please come back.",
+   "heard": "She whispered his name and nobody answered. Then, crying, please come back.",
+   "added": [],
+   "left_out": [],
+   "invented": [],
+   "lang": "en",
+   "degraded": null,
+   "seconds": 5.68
+  },
+  {
+   "id": "story",
+   "set": "held_out",
+   "voice": 0,
+   "cond": "tv_10",
+   "score": [
+    [
+     "She whispered his name and nobody answered",
+     true
+    ],
+    [
+     "Please come back",
+     true
+    ]
+   ],
+   "script": "She whispered his name and nobody answered.\n(crying) Please come back.",
+   "heard": "She whispered his name and nobody answered. Then, crying, \"Please come back.\"",
+   "added": [],
+   "left_out": [
+    "then"
+   ],
+   "invented": [],
+   "lang": "en",
+   "degraded": null,
+   "seconds": 5.68
+  },
+  {
+   "id": "story",
+   "set": "held_out",
+   "voice": 0,
+   "cond": "tv_5",
+   "score": [
+    [
+     "She whispered his name and nobody answered",
+     true
+    ],
+    [
+     "Please come back",
+     true
+    ]
+   ],
+   "script": "She whispered his name and nobody answered.\n(crying) Please come back.",
+   "heard": "She whispered his name and nobody answered. Then, crying, \"Please come back.\"",
+   "added": [],
+   "left_out": [
+    "then"
+   ],
+   "invented": [],
+   "lang": "en",
+   "degraded": null,
+   "seconds": 5.68
+  },
+  {
+   "id": "story",
+   "set": "held_out",
+   "voice": 1,
+   "cond": "clean",
+   "score": [
+    [
+     "She whispered his name and nobody answered",
+     true
+    ],
+    [
+     "Please come back",
+     true
+    ]
+   ],
+   "script": "She whispered his name and nobody answered.\n(crying) Please come back.",
+   "heard": "She whispered his name and nobody answered. Then, crying, \"Please come back.\"",
+   "added": [],
+   "left_out": [
+    "then"
+   ],
+   "invented": [],
+   "lang": "en",
+   "degraded": null,
+   "seconds": 5.44
+  },
+  {
+   "id": "story",
+   "set": "held_out",
+   "voice": 1,
+   "cond": "fan_10",
+   "score": [
+    [
+     "She whispered his name and nobody answered",
+     true
+    ],
+    [
+     "Please come back",
+     false
+    ]
+   ],
+   "script": "She whispered his name and nobody answered.\n(Then, trying) Please come back.",
+   "heard": "She whispered his name and nobody answered. Then, trying, please come back.",
+   "added": [],
+   "left_out": [],
+   "invented": [],
+   "lang": "en",
+   "degraded": null,
+   "seconds": 5.44
+  },
+  {
+   "id": "story",
+   "set": "held_out",
+   "voice": 1,
+   "cond": "fan_5",
+   "score": [
+    [
+     "She whispered his name and nobody answered",
+     true
+    ],
+    [
+     "Please come back",
+     false
+    ]
+   ],
+   "script": "She whispered his name and nobody answered.\n(Then, trying) Please come back.",
+   "heard": "She whispered his name and nobody answered. Then, trying, please come back.",
+   "added": [],
+   "left_out": [],
+   "invented": [],
+   "lang": "en",
+   "degraded": null,
+   "seconds": 5.44
+  },
+  {
+   "id": "story",
+   "set": "held_out",
+   "voice": 1,
+   "cond": "tv_10",
+   "score": [
+    [
+     "She whispered his name and nobody answered",
+     true
+    ],
+    [
+     "Please come back",
+     true
+    ]
+   ],
+   "script": "She whispered his name and nobody answered.\n(Then, crying) Please come back.",
+   "heard": "She whispered his name and nobody answered. Then, crying, \"Please come back.\"",
+   "added": [],
+   "left_out": [],
+   "invented": [],
+   "lang": "en",
+   "degraded": null,
+   "seconds": 5.44
+  },
+  {
+   "id": "story",
+   "set": "held_out",
+   "voice": 1,
+   "cond": "tv_5",
+   "score": [
+    [
+     "She whispered his name and nobody answered",
+     true
+    ],
+    [
+     "Please come back",
+     false
+    ]
+   ],
+   "script": "She whispered his name and nobody answered.\n(Then trying) Please come back.",
+   "heard": "She whispered his name and nobody answered. Then trying, please come back.",
+   "added": [],
+   "left_out": [],
+   "invented": [],
+   "lang": "en",
+   "degraded": null,
+   "seconds": 5.44
+  },
+  {
+   "id": "story",
+   "set": "held_out",
+   "voice": 2,
+   "cond": "clean",
+   "score": [
+    [
+     "She whispered his name and nobody answered",
+     true
+    ],
+    [
+     "Please come back",
+     true
+    ]
+   ],
+   "script": "She whispered his name and nobody answered.\n(Then, crying) Please come back.",
+   "heard": "She whispered his name and nobody answered. Then, crying, \"Please come back.\"",
+   "added": [],
+   "left_out": [],
+   "invented": [],
+   "lang": "en",
+   "degraded": null,
+   "seconds": 7.04
+  },
+  {
+   "id": "story",
+   "set": "held_out",
+   "voice": 2,
+   "cond": "fan_10",
+   "score": [
+    [
+     "She whispered his name and nobody answered",
+     true
+    ],
+    [
+     "Please come back",
+     true
+    ]
+   ],
+   "script": "She whispered his name and nobody answered.\n(Then, crying) Please come back.",
+   "heard": "She whispered his name and nobody answered. Then, crying, please come back.",
+   "added": [],
+   "left_out": [],
+   "invented": [],
+   "lang": "en",
+   "degraded": null,
+   "seconds": 7.04
+  },
+  {
+   "id": "story",
+   "set": "held_out",
+   "voice": 2,
+   "cond": "fan_5",
+   "score": [
+    [
+     "She whispered his name and nobody answered",
+     true
+    ],
+    [
+     "Please come back",
+     true
+    ]
+   ],
+   "script": "She whispered his name and nobody answered.\n(Then, crying) Please come back.",
+   "heard": "She whispered his name and nobody answered. Then, crying, please come back.",
+   "added": [],
+   "left_out": [],
+   "invented": [],
+   "lang": "en",
+   "degraded": null,
+   "seconds": 7.04
+  },
+  {
+   "id": "story",
+   "set": "held_out",
+   "voice": 2,
+   "cond": "tv_10",
+   "score": [
+    [
+     "She whispered his name and nobody answered",
+     true
+    ],
+    [
+     "Please come back",
+     true
+    ]
+   ],
+   "script": "She whispered his name and nobody answered.\n(Then, crying) Please come back.",
+   "heard": "She whispered his name and nobody answered. Then, crying, \"Please come back.\"",
+   "added": [],
+   "left_out": [],
+   "invented": [],
+   "lang": "en",
+   "degraded": null,
+   "seconds": 7.04
+  },
+  {
+   "id": "story",
+   "set": "held_out",
+   "voice": 2,
+   "cond": "tv_5",
+   "score": [
+    [
+     "She whispered his name and nobody answered",
+     true
+    ],
+    [
+     "Please come back",
+     true
+    ]
+   ],
+   "script": "She whispered his name and nobody answered.\n(Then, crying) Please come back.",
+   "heard": "She whispered his name and nobody answered. Then, crying, \"Please come back.\"",
+   "added": [],
+   "left_out": [],
+   "invented": [],
+   "lang": "en",
+   "degraded": null,
+   "seconds": 7.04
+  },
+  {
+   "id": "instructions",
+   "set": "held_out",
+   "voice": 0,
+   "cond": "clean",
+   "score": [
+    [
+     "Take the medicine twice a day",
+     true
+    ],
+    [
+     "Do not shout if the baby is asleep",
+     true
+    ]
+   ],
+   "script": "Take the medicine twice a day. Do not shout if the baby is asleep.",
+   "heard": "Take the medicine twice a day. Do not shout if the baby is asleep.",
+   "added": [],
+   "left_out": [],
+   "invented": [],
+   "lang": "en",
+   "degraded": null,
+   "seconds": 3.6
+  },
+  {
+   "id": "instructions",
+   "set": "held_out",
+   "voice": 0,
+   "cond": "fan_10",
+   "score": [
+    [
+     "Take the medicine twice a day",
+     true
+    ],
+    [
+     "Do not shout if the baby is asleep",
+     true
+    ]
+   ],
+   "script": "Take the medicine twice a day. Do not shout if the baby is asleep.",
+   "heard": "Take the medicine twice a day. Do not shout if the baby is asleep.",
+   "added": [],
+   "left_out": [],
+   "invented": [],
+   "lang": "en",
+   "degraded": null,
+   "seconds": 3.6
+  },
+  {
+   "id": "instructions",
+   "set": "held_out",
+   "voice": 0,
+   "cond": "fan_5",
+   "score": [
+    [
+     "Take the medicine twice a day",
+     true
+    ],
+    [
+     "Do not shout if the baby is asleep",
+     true
+    ]
+   ],
+   "script": "Take the medicine twice a day.\nDo not shout if the baby is asleep.",
+   "heard": "Take the medicine twice a day. Do not shout if the baby is asleep.",
+   "added": [],
+   "left_out": [],
+   "invented": [],
+   "lang": "en",
+   "degraded": null,
+   "seconds": 3.6
+  },
+  {
+   "id": "instructions",
+   "set": "held_out",
+   "voice": 0,
+   "cond": "tv_10",
+   "score": [
+    [
+     "Take the medicine twice a day",
+     true
+    ],
+    [
+     "Do not shout if the baby is asleep",
+     true
+    ]
+   ],
+   "script": "Take the medicine twice a day. Do not shout if the baby is asleep.",
+   "heard": "Take the medicine twice a day. Do not shout if the baby is asleep.",
+   "added": [],
+   "left_out": [],
+   "invented": [],
+   "lang": "en",
+   "degraded": null,
+   "seconds": 3.6
+  },
+  {
+   "id": "instructions",
+   "set": "held_out",
+   "voice": 0,
+   "cond": "tv_5",
+   "score": [
+    [
+     "Take the medicine twice a day",
+     true
+    ],
+    [
+     "Do not shout if the baby is asleep",
+     true
+    ]
+   ],
+   "script": "Take the medicine twice a day. Do not shout if the baby is asleep.",
+   "heard": "Take the medicine twice a day. Do not shout if the baby is asleep.",
+   "added": [],
+   "left_out": [],
+   "invented": [],
+   "lang": "en",
+   "degraded": null,
+   "seconds": 3.6
+  },
+  {
+   "id": "instructions",
+   "set": "held_out",
+   "voice": 1,
+   "cond": "clean",
+   "score": [
+    [
+     "Take the medicine twice a day",
+     true
+    ],
+    [
+     "Do not shout if the baby is asleep",
+     true
+    ]
+   ],
+   "script": "Take the medicine twice a day. Do not shout if the baby is asleep.",
+   "heard": "Take the medicine twice a day. Do not shout if the baby is asleep.",
+   "added": [],
+   "left_out": [],
+   "invented": [],
+   "lang": "en",
+   "degraded": null,
+   "seconds": 4.48
+  },
+  {
+   "id": "instructions",
+   "set": "held_out",
+   "voice": 1,
+   "cond": "fan_10",
+   "score": [
+    [
+     "Take the medicine twice a day",
+     true
+    ],
+    [
+     "Do not shout if the baby is asleep",
+     true
+    ]
+   ],
+   "script": "Take the medicine twice a day. Do not shout if the baby is asleep.",
+   "heard": "Take the medicine twice a day. Do not shout if the baby is asleep.",
+   "added": [],
+   "left_out": [],
+   "invented": [],
+   "lang": "en",
+   "degraded": null,
+   "seconds": 4.48
+  },
+  {
+   "id": "instructions",
+   "set": "held_out",
+   "voice": 1,
+   "cond": "fan_5",
+   "score": [
+    [
+     "Take the medicine twice a day",
+     true
+    ],
+    [
+     "Do not shout if the baby is asleep",
+     true
+    ]
+   ],
+   "script": "Take the medicine twice a day. Do not shout if the baby is asleep.",
+   "heard": "Take the medicine twice a day. Do not shout if the baby is asleep.",
+   "added": [],
+   "left_out": [],
+   "invented": [],
+   "lang": "en",
+   "degraded": null,
+   "seconds": 4.48
+  },
+  {
+   "id": "instructions",
+   "set": "held_out",
+   "voice": 1,
+   "cond": "tv_10",
+   "score": [
+    [
+     "Take the medicine twice a day",
+     true
+    ],
+    [
+     "Do not shout if the baby is asleep",
+     true
+    ]
+   ],
+   "script": "Take the medicine twice a day. Do not shout if the baby is asleep.",
+   "heard": "Take the medicine twice a day. Do not shout if the baby is asleep.",
+   "added": [],
+   "left_out": [],
+   "invented": [],
+   "lang": "en",
+   "degraded": null,
+   "seconds": 4.48
+  },
+  {
+   "id": "instructions",
+   "set": "held_out",
+   "voice": 1,
+   "cond": "tv_5",
+   "score": [
+    [
+     "Take the medicine twice a day",
+     true
+    ],
+    [
+     "Do not shout if the baby is asleep",
+     true
+    ]
+   ],
+   "script": "Take the medicine twice a day. Do not shout if the baby is asleep.",
+   "heard": "Take the medicine twice a day. Do not shout if the baby is asleep.",
+   "added": [],
+   "left_out": [],
+   "invented": [],
+   "lang": "en",
+   "degraded": null,
+   "seconds": 4.48
+  },
+  {
+   "id": "instructions",
+   "set": "held_out",
+   "voice": 2,
+   "cond": "clean",
+   "score": [
+    [
+     "Take the medicine twice a day",
+     true
+    ],
+    [
+     "Do not shout if the baby is asleep",
+     true
+    ]
+   ],
+   "script": "Take the medicine twice a day. Do not shout if the baby is asleep.",
+   "heard": "Take the medicine twice a day. Do not shout if the baby is asleep.",
+   "added": [],
+   "left_out": [],
+   "invented": [],
+   "lang": "en",
+   "degraded": null,
+   "seconds": 5.2
+  },
+  {
+   "id": "instructions",
+   "set": "held_out",
+   "voice": 2,
+   "cond": "fan_10",
+   "score": [
+    [
+     "Take the medicine twice a day",
+     true
+    ],
+    [
+     "Do not shout if the baby is asleep",
+     true
+    ]
+   ],
+   "script": "Take the medicine twice a day.\nDo not shout if the baby is asleep.",
+   "heard": "Take the medicine twice a day. Do not shout if the baby is asleep.",
+   "added": [],
+   "left_out": [],
+   "invented": [],
+   "lang": "en",
+   "degraded": null,
+   "seconds": 5.2
+  },
+  {
+   "id": "instructions",
+   "set": "held_out",
+   "voice": 2,
+   "cond": "fan_5",
+   "score": [
+    [
+     "Take the medicine twice a day",
+     true
+    ],
+    [
+     "Do not shout if the baby is asleep",
+     true
+    ]
+   ],
+   "script": "Take the medicine twice a day. Do not shout if the baby is asleep.",
+   "heard": "Take the medicine twice a day. Do not shout if the baby is asleep.",
+   "added": [],
+   "left_out": [],
+   "invented": [],
+   "lang": "en",
+   "degraded": null,
+   "seconds": 5.2
+  },
+  {
+   "id": "instructions",
+   "set": "held_out",
+   "voice": 2,
+   "cond": "tv_10",
+   "score": [
+    [
+     "Take the medicine twice a day",
+     true
+    ],
+    [
+     "Do not shout if the baby is asleep",
+     true
+    ]
+   ],
+   "script": "Take the medicine twice a day. Do not shout if the baby is asleep.",
+   "heard": "Take the medicine twice a day. Do not shout if the baby is asleep.",
+   "added": [],
+   "left_out": [],
+   "invented": [],
+   "lang": "en",
+   "degraded": null,
+   "seconds": 5.2
+  },
+  {
+   "id": "instructions",
+   "set": "held_out",
+   "voice": 2,
+   "cond": "tv_5",
+   "score": [
+    [
+     "Take the medicine twice a day",
+     true
+    ],
+    [
+     "Do not shout if the baby is asleep",
+     true
+    ]
+   ],
+   "script": "Take the medicine twice a day. Do not shout if the baby is asleep.",
+   "heard": "Take the medicine twice a day. Do not shout if the baby is asleep.",
+   "added": [],
+   "left_out": [],
+   "invented": [],
+   "lang": "en",
+   "degraded": null,
+   "seconds": 5.2
+  },
+  {
+   "id": "hindi_2",
+   "set": "held_out",
+   "voice": 0,
+   "cond": "clean",
+   "score": [
+    [
+     "तुमने फिर से चाबी खो दी",
+     true
+    ],
+    [
+     "माँ को मत बताना",
+     false
+    ]
+   ],
+   "script": "(हँसते हुए) तुमने फिर से चाबी खो दी। अब धीरे से माँ को मत बताना।",
+   "heard": "हँसते हुए, तुमने फिर से चाबी खो दी। अब धीरे से माँ को मत बताना।",
+   "added": [],
+   "left_out": [],
+   "invented": [],
+   "lang": "hi",
+   "degraded": null,
+   "seconds": 5.6
+  },
+  {
+   "id": "hindi_2",
+   "set": "held_out",
+   "voice": 0,
+   "cond": "fan_10",
+   "score": [
+    [
+     "तुमने फिर से चाबी खो दी",
+     false
+    ],
+    [
+     "माँ को मत बताना",
+     true
+    ]
+   ],
+   "script": "(हंसते हुए) तुमने फिर से चाबी खो दी।\n(अब धीरे से) माँ को मत बताना।",
+   "heard": "हंसते हुए तुमने फिर से चाबी खो दी। अब धीरे से माँ को मत बताना।",
+   "added": [],
+   "left_out": [],
+   "invented": [],
+   "lang": "hi",
+   "degraded": null,
+   "seconds": 5.6
+  },
+  {
+   "id": "hindi_2",
+   "set": "held_out",
+   "voice": 0,
+   "cond": "fan_5",
+   "score": [
+    [
+     "तुमने फिर से चाबी खो दी",
+     false
+    ],
+    [
+     "माँ को मत बताना",
+     true
+    ]
+   ],
+   "script": "(हंसते हुए) तुमने फिर से चाबी खो दी।\n(अब धीरे से) माँ को मत बताना।",
+   "heard": "हंसते हुए तुमने फिर से चाबी खो दी। अब धीरे से माँ को मत बताना।",
+   "added": [],
+   "left_out": [],
+   "invented": [],
+   "lang": "hi",
+   "degraded": null,
+   "seconds": 5.6
+  },
+  {
+   "id": "hindi_2",
+   "set": "held_out",
+   "voice": 0,
+   "cond": "tv_10",
+   "score": [
+    [
+     "तुमने फिर से चाबी खो दी",
+     false
+    ],
+    [
+     "माँ को मत बताना",
+     true
+    ]
+   ],
+   "script": "(हंसते हुए) तुमने फिर से चाबी खो दी।\n(धीरे से) माँ को मत बताना।",
+   "heard": "हंसते हुए तुमने फिर से चाबी खो दी। अब धीरे से माँ को मत बताना।",
+   "added": [],
+   "left_out": [
+    "अब"
+   ],
+   "invented": [],
+   "lang": "hi",
+   "degraded": null,
+   "seconds": 5.6
+  },
+  {
+   "id": "hindi_2",
+   "set": "held_out",
+   "voice": 0,
+   "cond": "tv_5",
+   "score": [
+    [
+     "तुमने फिर से चाबी खो दी",
+     false
+    ],
+    [
+     "माँ को मत बताना",
+     true
+    ]
+   ],
+   "script": "(हंसते हुए) तुमने फिर से चाबी खो दी।\n(अब धीरे से) माँ को मत बताना।",
+   "heard": "हंसते हुए। तुमने फिर से चाबी खो दी। अब धीरे से। माँ को मत बताना।",
+   "added": [],
+   "left_out": [],
+   "invented": [],
+   "lang": "hi",
+   "degraded": null,
+   "seconds": 5.6
+  },
+  {
+   "id": "hindi_2",
+   "set": "held_out",
+   "voice": 1,
+   "cond": "clean",
+   "score": [
+    [
+     "तुमने फिर से चाबी खो दी",
+     true
+    ],
+    [
+     "माँ को मत बताना",
+     false
+    ]
+   ],
+   "script": "(हँसते हुए) तुमने फिर से चाबी खो दी? अब धीरे से माँ को मत बताना।",
+   "heard": "हँसते हुए, तुमने फिर से चाबी खो दी? अब धीरे से माँ को मत बताना।",
+   "added": [],
+   "left_out": [],
+   "invented": [],
+   "lang": "hi",
+   "degraded": null,
+   "seconds": 5.52
+  },
+  {
+   "id": "hindi_2",
+   "set": "held_out",
+   "voice": 1,
+   "cond": "fan_10",
+   "score": [
+    [
+     "तुमने फिर से चाबी खो दी",
+     false
+    ],
+    [
+     "माँ को मत बताना",
+     false
+    ]
+   ],
+   "script": "(हंसते हुए) तुमने फिर से चाबी खो दी?\nअब धीरे से माँ को मत बताना।",
+   "heard": "हंसते हुए तुमने फिर से चाबी खो दी? अब धीरे से माँ को मत बताना।",
+   "added": [],
+   "left_out": [],
+   "invented": [],
+   "lang": "hi",
+   "degraded": null,
+   "seconds": 5.52
+  },
+  {
+   "id": "hindi_2",
+   "set": "held_out",
+   "voice": 1,
+   "cond": "fan_5",
+   "score": [
+    [
+     "तुमने फिर से चाबी खो दी",
+     false
+    ],
+    [
+     "माँ को मत बताना",
+     false
+    ]
+   ],
+   "script": "(हंसते हुए) तुमने फिर से चाबी खो दी, अब धीरे से माँ को मत बताना।",
+   "heard": "हंसते हुए तुमने फिर से चाबी खो दी, अब धीरे से माँ को मत बताना।",
+   "added": [],
+   "left_out": [],
+   "invented": [],
+   "lang": "hi",
+   "degraded": null,
+   "seconds": 5.52
+  },
+  {
+   "id": "hindi_2",
+   "set": "held_out",
+   "voice": 1,
+   "cond": "tv_10",
+   "score": [
+    [
+     "तुमने फिर से चाबी खो दी",
+     false
+    ],
+    [
+     "माँ को मत बताना",
+     false
+    ]
+   ],
+   "script": "(हंसते हुए) तुमने फिर से चाबी खो दी। अब धीरे से माँ को मत बताना।",
+   "heard": "हंसते हुए, तुमने फिर से चाबी खो दी। अब धीरे से माँ को मत बताना।",
+   "added": [],
+   "left_out": [],
+   "invented": [],
+   "lang": "hi",
+   "degraded": null,
+   "seconds": 5.52
+  },
+  {
+   "id": "hindi_2",
+   "set": "held_out",
+   "voice": 1,
+   "cond": "tv_5",
+   "score": [
+    [
+     "तुमने फिर से चाबी खो दी",
+     false
+    ],
+    [
+     "माँ को मत बताना",
+     false
+    ]
+   ],
+   "script": "(हंसते हुए) तुमने फिर से चाबी खो दी।\n(धीरे से) अब माँ को मत बताना।",
+   "heard": "हंसते हुए तुमने फिर से चाबी खो दी। अब धीरे से माँ को मत बताना।",
+   "added": [
+    "अब"
+   ],
+   "left_out": [
+    "अब"
+   ],
+   "invented": [],
+   "lang": "hi",
+   "degraded": null,
+   "seconds": 5.52
+  },
+  {
+   "id": "hindi_2",
+   "set": "held_out",
+   "voice": 2,
+   "cond": "clean",
+   "score": [
+    [
+     "तुमने फिर से चाबी खो दी",
+     false
+    ],
+    [
+     "माँ को मत बताना",
+     true
+    ]
+   ],
+   "script": "(हंसते हुए) तुमने फिर से चाबी खो दी?\n(अब धीरे से) माँ को मत बताना।",
+   "heard": "हंसते हुए, तुमने फिर से चाबी खो दी? अब धीरे से, माँ को मत बताना।",
+   "added": [],
+   "left_out": [],
+   "invented": [],
+   "lang": "hi",
+   "degraded": null,
+   "seconds": 4.48
+  },
+  {
+   "id": "hindi_2",
+   "set": "held_out",
+   "voice": 2,
+   "cond": "fan_10",
+   "score": [
+    [
+     "तुमने फिर से चाबी खो दी",
+     false
+    ],
+    [
+     "माँ को मत बताना",
+     false
+    ]
+   ],
+   "script": "(हंसते हुए) तुमने फिर से चाबी खो दी? अब धीरे से माँ को मत बताना।",
+   "heard": "हंसते हुए, तुमने फिर से चाबी खो दी? अब धीरे से माँ को मत बताना।",
+   "added": [],
+   "left_out": [],
+   "invented": [],
+   "lang": "hi",
+   "degraded": null,
+   "seconds": 4.48
+  },
+  {
+   "id": "hindi_2",
+   "set": "held_out",
+   "voice": 2,
+   "cond": "fan_5",
+   "score": [
+    [
+     "तुमने फिर से चाबी खो दी",
+     false
+    ],
+    [
+     "माँ को मत बताना",
+     false
+    ]
+   ],
+   "script": "(हंसते हुए) तुमने फिर से चाबी खो दी? अब धीरे से माँ को मत बताना।",
+   "heard": "हंसते हुए, तुमने फिर से चाबी खो दी? अब धीरे से माँ को मत बताना।",
+   "added": [],
+   "left_out": [],
+   "invented": [],
+   "lang": "hi",
+   "degraded": null,
+   "seconds": 4.48
+  },
+  {
+   "id": "hindi_2",
+   "set": "held_out",
+   "voice": 2,
+   "cond": "tv_10",
+   "score": [
+    [
+     "तुमने फिर से चाबी खो दी",
+     false
+    ],
+    [
+     "माँ को मत बताना",
+     false
+    ]
+   ],
+   "script": "(हंसते हुए)\nतुमने फिर से चाबी खो दी। अब धीरे से माँ को मत बताना।",
+   "heard": "हंसते हुए। तुमने फिर से चाबी खो दी। अब धीरे से माँ को मत बताना।",
+   "added": [],
+   "left_out": [],
+   "invented": [],
+   "lang": "hi",
+   "degraded": null,
+   "seconds": 4.48
+  },
+  {
+   "id": "hindi_2",
+   "set": "held_out",
+   "voice": 2,
+   "cond": "tv_5",
+   "score": [
+    [
+     "तुमने फिर से चाबी खो दी",
+     false
+    ],
+    [
+     "माँ को मत बताना",
+     true
+    ]
+   ],
+   "script": "(हंसते हुए) तुमने फिर से चाबी खो दी।\n(अब धीरे से) माँ को मत बताना।",
+   "heard": "हंसते हुए। तुमने फिर से चाबी खो दी। अब धीरे से। माँ को मत बताना।",
+   "added": [],
+   "left_out": [],
+   "invented": [],
+   "lang": "hi",
+   "degraded": null,
+   "seconds": 4.48
+  },
+  {
+   "id": "telugu",
+   "set": "held_out",
+   "voice": 0,
+   "cond": "clean",
+   "score": [
+    [
+     "నువ్వు ఎక్కడికి వెళ్ళావు",
+     true
+    ],
+    [
+     "అందరూ నిద్రపోతున్నారు",
+     true
+    ]
+   ],
+   "script": "(కోపంగా) నువ్వు ఎక్కడికి వెళ్ళావు?\n(ఇప్పుడు మెల్లగా) అందరూ నిద్రపోతున్నారు.",
+   "heard": "కోపంగా, నువ్వు ఎక్కడికి వెళ్ళావు? ఇప్పుడు మెల్లగా, అందరూ నిద్రపోతున్నారు.",
+   "added": [],
+   "left_out": [],
+   "invented": [],
+   "lang": "te",
+   "degraded": null,
+   "seconds": 6.56
+  },
+  {
+   "id": "telugu",
+   "set": "held_out",
+   "voice": 0,
+   "cond": "fan_10",
+   "score": [
+    [
+     "నువ్వు ఎక్కడికి వెళ్ళావు",
+     false
+    ],
+    [
+     "అందరూ నిద్రపోతున్నారు",
+     true
+    ]
+   ],
+   "script": "(కోపంగా) నువ్వు ఎక్కడికి వెళ్ళావ్?\n(ఇప్పుడు మెల్లగా) అందరూ నిద్రపోతున్నారు.",
+   "heard": "కోపంగా నువ్వు ఎక్కడికి వెళ్ళావ్? ఇప్పుడు మెల్లగా, అందరూ నిద్రపోతున్నారు.",
+   "added": [],
+   "left_out": [],
+   "invented": [],
+   "lang": "te",
+   "degraded": null,
+   "seconds": 6.56
+  },
+  {
+   "id": "telugu",
+   "set": "held_out",
+   "voice": 0,
+   "cond": "fan_5",
+   "score": [
+    [
+     "నువ్వు ఎక్కడికి వెళ్ళావు",
+     true
+    ],
+    [
+     "అందరూ నిద్రపోతున్నారు",
+     true
+    ]
+   ],
+   "script": "(కోపంగా) నువ్వు ఎక్కడికి వెళ్ళావు?\n(ఇప్పుడు మెల్లగా) అందరూ నిద్రపోతున్నారు.",
+   "heard": "కోపంగా నువ్వు ఎక్కడికి వెళ్ళావు? ఇప్పుడు మెల్లగా, అందరూ నిద్రపోతున్నారు.",
+   "added": [],
+   "left_out": [],
+   "invented": [],
+   "lang": "te",
+   "degraded": null,
+   "seconds": 6.56
+  },
+  {
+   "id": "telugu",
+   "set": "held_out",
+   "voice": 0,
+   "cond": "tv_10",
+   "score": [
+    [
+     "నువ్వు ఎక్కడికి వెళ్ళావు",
+     true
+    ],
+    [
+     "అందరూ నిద్రపోతున్నారు",
+     true
+    ]
+   ],
+   "script": "(కోపంగా) నువ్వు ఎక్కడికి వెళ్ళావు?\n(ఇప్పుడు మెల్లగా) అందరూ నిద్రపోతున్నారు.",
+   "heard": "కోపంగా, నువ్వు ఎక్కడికి వెళ్ళావు? ఇప్పుడు మెల్లగా, అందరూ నిద్రపోతున్నారు.",
+   "added": [],
+   "left_out": [],
+   "invented": [],
+   "lang": "te",
+   "degraded": null,
+   "seconds": 6.56
+  },
+  {
+   "id": "telugu",
+   "set": "held_out",
+   "voice": 0,
+   "cond": "tv_5",
+   "score": [
+    [
+     "నువ్వు ఎక్కడికి వెళ్ళావు",
+     true
+    ],
+    [
+     "అందరూ నిద్రపోతున్నారు",
+     true
+    ]
+   ],
+   "script": "(కోపంగా) నువ్వు ఎక్కడికి వెళ్ళావు?\n(ఇప్పుడు మెల్లగా) అందరూ నిద్రపోతున్నారు.",
+   "heard": "కోపంగా నువ్వు ఎక్కడికి వెళ్ళావు? ఇప్పుడు మెల్లగా అందరూ నిద్రపోతున్నారు.",
+   "added": [],
+   "left_out": [],
+   "invented": [],
+   "lang": "te",
+   "degraded": null,
+   "seconds": 6.56
+  },
+  {
+   "id": "telugu",
+   "set": "held_out",
+   "voice": 1,
+   "cond": "clean",
+   "score": [
+    [
+     "నువ్వు ఎక్కడికి వెళ్ళావు",
+     true
+    ],
+    [
+     "అందరూ నిద్రపోతున్నారు",
+     true
+    ]
+   ],
+   "script": "(కోపంగా) నువ్వు ఎక్కడికి వెళ్ళావు?\n(ఇప్పుడు మెల్లగా) అందరూ నిద్రపోతున్నారు.",
+   "heard": "కోపంగా, నువ్వు ఎక్కడికి వెళ్ళావు? ఇప్పుడు మెల్లగా, అందరూ నిద్రపోతున్నారు.",
+   "added": [],
+   "left_out": [],
+   "invented": [],
+   "lang": "te",
+   "degraded": null,
+   "seconds": 5.76
+  },
+  {
+   "id": "telugu",
+   "set": "held_out",
+   "voice": 1,
+   "cond": "fan_10",
+   "score": [
+    [
+     "నువ్వు ఎక్కడికి వెళ్ళావు",
+     false
+    ],
+    [
+     "అందరూ నిద్రపోతున్నారు",
+     true
+    ]
+   ],
+   "script": "(కోపంగా) నువ్వు ఎక్కడికి వెళ్ళావ్?\n(ఇప్పుడు మెల్లగా) అందరూ నిద్రపోతున్నారు.",
+   "heard": "కోపంగా నువ్వు ఎక్కడికి వెళ్ళావ్? ఇప్పుడు మెల్లగా అందరూ నిద్రపోతున్నారు.",
+   "added": [],
+   "left_out": [],
+   "invented": [],
+   "lang": "te",
+   "degraded": null,
+   "seconds": 5.76
+  },
+  {
+   "id": "telugu",
+   "set": "held_out",
+   "voice": 1,
+   "cond": "fan_5",
+   "score": [
+    [
+     "నువ్వు ఎక్కడికి వెళ్ళావు",
+     false
+    ],
+    [
+     "అందరూ నిద్రపోతున్నారు",
+     true
+    ]
+   ],
+   "script": "(కోపంగా) నువ్వు ఎక్కడికి వెళ్ళావ్?\n(ఇప్పుడు మెల్లగా) అందరూ నిద్రపోతున్నారు.",
+   "heard": "కోపంగా నువ్వు ఎక్కడికి వెళ్ళావ్? ఇప్పుడు మెల్లగా అందరూ నిద్రపోతున్నారు.",
+   "added": [],
+   "left_out": [],
+   "invented": [],
+   "lang": "te",
+   "degraded": null,
+   "seconds": 5.76
+  },
+  {
+   "id": "telugu",
+   "set": "held_out",
+   "voice": 1,
+   "cond": "tv_10",
+   "score": [
+    [
+     "నువ్వు ఎక్కడికి వెళ్ళావు",
+     true
+    ],
+    [
+     "అందరూ నిద్రపోతున్నారు",
+     true
+    ]
+   ],
+   "script": "(కోపంగా) నువ్వు ఎక్కడికి వెళ్ళావు?\n(ఇప్పుడు మెల్లగా) అందరూ నిద్రపోతున్నారు.",
+   "heard": "కోపంగా, నువ్వు ఎక్కడికి వెళ్ళావు? ఇప్పుడు మెల్లగా, అందరూ నిద్రపోతున్నారు.",
+   "added": [],
+   "left_out": [],
+   "invented": [],
+   "lang": "te",
+   "degraded": null,
+   "seconds": 5.76
+  },
+  {
+   "id": "telugu",
+   "set": "held_out",
+   "voice": 1,
+   "cond": "tv_5",
+   "score": [
+    [
+     "నువ్వు ఎక్కడికి వెళ్ళావు",
+     true
+    ],
+    [
+     "అందరూ నిద్రపోతున్నారు",
+     true
+    ]
+   ],
+   "script": "(కోపంగా) నువ్వు ఎక్కడికి వెళ్ళావు?\n(ఇప్పుడు మెల్లగా) అందరూ నిద్రపోతున్నారు.",
+   "heard": "కోపంగా, నువ్వు ఎక్కడికి వెళ్ళావు? ఇప్పుడు మెల్లగా అందరూ నిద్రపోతున్నారు.",
+   "added": [],
+   "left_out": [],
+   "invented": [],
+   "lang": "te",
+   "degraded": null,
+   "seconds": 5.76
+  },
+  {
+   "id": "telugu",
+   "set": "held_out",
+   "voice": 2,
+   "cond": "clean",
+   "score": [
+    [
+     "నువ్వు ఎక్కడికి వెళ్ళావు",
+     true
+    ],
+    [
+     "అందరూ నిద్రపోతున్నారు",
+     true
+    ]
+   ],
+   "script": "(కోపంగా) నువ్వు ఎక్కడికి వెళ్ళావు?\n(ఇప్పుడు మెల్లగా) అందరూ నిద్రపోతున్నారు.",
+   "heard": "కోపంగా, నువ్వు ఎక్కడికి వెళ్ళావు? ఇప్పుడు మెల్లగా, అందరూ నిద్రపోతున్నారు.",
+   "added": [],
+   "left_out": [],
+   "invented": [],
+   "lang": "te",
+   "degraded": null,
+   "seconds": 5.68
+  },
+  {
+   "id": "telugu",
+   "set": "held_out",
+   "voice": 2,
+   "cond": "fan_10",
+   "score": [
+    [
+     "నువ్వు ఎక్కడికి వెళ్ళావు",
+     true
+    ],
+    [
+     "అందరూ నిద్రపోతున్నారు",
+     true
+    ]
+   ],
+   "script": "(కోపంగా) నువ్వు ఎక్కడికి వెళ్ళావు?\n(ఇప్పుడు మెల్లగా) అందరూ నిద్రపోతున్నారు.",
+   "heard": "కోపంగా నువ్వు ఎక్కడికి వెళ్ళావు? ఇప్పుడు మెల్లగా అందరూ నిద్రపోతున్నారు.",
+   "added": [],
+   "left_out": [],
+   "invented": [],
+   "lang": "te",
+   "degraded": null,
+   "seconds": 5.68
+  },
+  {
+   "id": "telugu",
+   "set": "held_out",
+   "voice": 2,
+   "cond": "fan_5",
+   "score": [
+    [
+     "నువ్వు ఎక్కడికి వెళ్ళావు",
+     true
+    ],
+    [
+     "అందరూ నిద్రపోతున్నారు",
+     true
+    ]
+   ],
+   "script": "(కోపంగా) నువ్వు ఎక్కడికి వెళ్ళావు?\n(ఇప్పుడు మెల్లగా) అందరూ నిద్రపోతున్నారు.",
+   "heard": "కోపంగా నువ్వు ఎక్కడికి వెళ్ళావు? ఇప్పుడు మెల్లగా అందరూ నిద్రపోతున్నారు.",
+   "added": [],
+   "left_out": [],
+   "invented": [],
+   "lang": "te",
+   "degraded": null,
+   "seconds": 5.68
+  },
+  {
+   "id": "telugu",
+   "set": "held_out",
+   "voice": 2,
+   "cond": "tv_10",
+   "score": [
+    [
+     "నువ్వు ఎక్కడికి వెళ్ళావు",
+     true
+    ],
+    [
+     "అందరూ నిద్రపోతున్నారు",
+     true
+    ]
+   ],
+   "script": "(కోపంగా) నువ్వు ఎక్కడికి వెళ్ళావు?\n(ఇప్పుడు మెల్లగా) అందరూ నిద్రపోతున్నారు.",
+   "heard": "కోపంగా, నువ్వు ఎక్కడికి వెళ్ళావు? ఇప్పుడు మెల్లగా, అందరూ నిద్రపోతున్నారు.",
+   "added": [],
+   "left_out": [],
+   "invented": [],
+   "lang": "te",
+   "degraded": null,
+   "seconds": 5.68
+  },
+  {
+   "id": "telugu",
+   "set": "held_out",
+   "voice": 2,
+   "cond": "tv_5",
+   "score": [
+    [
+     "నువ్వు ఎక్కడికి వెళ్ళావు",
+     true
+    ],
+    [
+     "అందరూ నిద్రపోతున్నారు",
+     true
+    ]
+   ],
+   "script": "(కోపంగా) నువ్వు ఎక్కడికి వెళ్ళావు?\n(ఇప్పుడు మెల్లగా) అందరూ నిద్రపోతున్నారు.",
+   "heard": "కోపంగా నువ్వు ఎక్కడికి వెళ్ళావు? ఇప్పుడు మెల్లగా అందరూ నిద్రపోతున్నారు.",
+   "added": [],
+   "left_out": [],
+   "invented": [],
+   "lang": "te",
+   "degraded": null,
+   "seconds": 5.68
+  },
+  {
+   "id": "marathi",
+   "set": "held_out",
+   "voice": 0,
+   "cond": "clean",
+   "score": [
+    [
+     "दार कोणी उघडलं",
+     false
+    ],
+    [
+     "बाळ झोपलं आहे",
+     true
+    ]
+   ],
+   "script": "रागाने? दार कोणी उघडलं?\n(आता हळू आवाजात) बाळ झोपलं आहे.",
+   "heard": "रागाने? दार कोणी उघडलं? आता हळू आवाजात, बाळ झोपलं आहे.",
+   "added": [],
+   "left_out": [],
+   "invented": [],
+   "lang": "mr",
+   "degraded": null,
+   "seconds": 5.36
+  },
+  {
+   "id": "marathi",
+   "set": "held_out",
+   "voice": 0,
+   "cond": "fan_10",
+   "score": [
+    [
+     "दार कोणी उघडलं",
+     false
+    ],
+    [
+     "बाळ झोपलं आहे",
+     true
+    ]
+   ],
+   "script": "रागाने?\n(दार कोणी उघडलं?)\n(आता हळू आवाजात)\nबाळ झोपलं आहे.",
+   "heard": "रागाने? दार कोणी उघडलं? आता हळू आवाजात, बाळ झोपलं आहे.",
+   "added": [],
+   "left_out": [],
+   "invented": [],
+   "lang": "mr",
+   "degraded": null,
+   "seconds": 5.36
+  },
+  {
+   "id": "marathi",
+   "set": "held_out",
+   "voice": 0,
+   "cond": "fan_5",
+   "score": [
+    [
+     "दार कोणी उघडलं",
+     false
+    ],
+    [
+     "बाळ झोपलं आहे",
+     true
+    ]
+   ],
+   "script": "रागाने दार कोणी उघडलं?\n(आता हळू आवाजात) बाळ झोपलं आहे.",
+   "heard": "रागाने दार कोणी उघडलं? आता हळू आवाजात, बाळ झोपलं आहे.",
+   "added": [],
+   "left_out": [],
+   "invented": [],
+   "lang": "mr",
+   "degraded": null,
+   "seconds": 5.36
+  },
+  {
+   "id": "marathi",
+   "set": "held_out",
+   "voice": 0,
+   "cond": "tv_10",
+   "score": [
+    [
+     "दार कोणी उघडलं",
+     false
+    ],
+    [
+     "बाळ झोपलं आहे",
+     true
+    ]
+   ],
+   "script": "रागाने दार कोणी उघडलं?\n(आता हळू आवाजात) बाळ झोपलं आहे.",
+   "heard": "रागाने दार कोणी उघडलं? आता हळू आवाजात, बाळ झोपलं आहे.",
+   "added": [],
+   "left_out": [],
+   "invented": [],
+   "lang": "mr",
+   "degraded": null,
+   "seconds": 5.36
+  },
+  {
+   "id": "marathi",
+   "set": "held_out",
+   "voice": 0,
+   "cond": "tv_5",
+   "score": [
+    [
+     "दार कोणी उघडलं",
+     false
+    ],
+    [
+     "बाळ झोपलं आहे",
+     true
+    ]
+   ],
+   "script": "रागाने दार कोणी उघडलं?\n(आता हळू आवाजात) बाळ झोपलं आहे.",
+   "heard": "रागाने दार कोणी उघडलं? आता हळू आवाजात, बाळ झोपलं आहे.",
+   "added": [],
+   "left_out": [],
+   "invented": [],
+   "lang": "mr",
+   "degraded": null,
+   "seconds": 5.36
+  },
+  {
+   "id": "marathi",
+   "set": "held_out",
+   "voice": 1,
+   "cond": "clean",
+   "score": [
+    [
+     "दार कोणी उघडलं",
+     false
+    ],
+    [
+     "बाळ झोपलं आहे",
+     true
+    ]
+   ],
+   "script": "रागाने, दार कोणी उघडलं?\n(आता हळू आवाजात) बाळ झोपलं आहे.",
+   "heard": "रागाने, दार कोणी उघडलं? आता हळू आवाजात, बाळ झोपलं आहे.",
+   "added": [],
+   "left_out": [],
+   "invented": [],
+   "lang": "mr",
+   "degraded": null,
+   "seconds": 5.36
+  },
+  {
+   "id": "marathi",
+   "set": "held_out",
+   "voice": 1,
+   "cond": "fan_10",
+   "score": [
+    [
+     "दार कोणी उघडलं",
+     true
+    ],
+    [
+     "बाळ झोपलं आहे",
+     true
+    ]
+   ],
+   "script": "(रागाने) दार कोणी उघडलं?\n(आता हळू आवाजात) बाळ झोपलं आहे.",
+   "heard": "रागाने दार कोणी उघडलं? आता हळू आवाजात बाळ झोपलं आहे.",
+   "added": [],
+   "left_out": [],
+   "invented": [],
+   "lang": "mr",
+   "degraded": null,
+   "seconds": 5.36
+  },
+  {
+   "id": "marathi",
+   "set": "held_out",
+   "voice": 1,
+   "cond": "fan_5",
+   "score": [
+    [
+     "दार कोणी उघडलं",
+     true
+    ],
+    [
+     "बाळ झोपलं आहे",
+     true
+    ]
+   ],
+   "script": "(रागाने) दार कोणी उघडलं?\n(आता हळू आवाजात) बाळ झोपलं आहे.",
+   "heard": "रागाने दार कोणी उघडलं? आता हळू आवाजात बाळ झोपलं आहे.",
+   "added": [],
+   "left_out": [],
+   "invented": [],
+   "lang": "mr",
+   "degraded": null,
+   "seconds": 5.36
+  },
+  {
+   "id": "marathi",
+   "set": "held_out",
+   "voice": 1,
+   "cond": "tv_10",
+   "score": [
+    [
+     "दार कोणी उघडलं",
+     true
+    ],
+    [
+     "बाळ झोपलं आहे",
+     true
+    ]
+   ],
+   "script": "(रागाने) दार कोणी उघडलं?\n(आता हळू आवाजात) बाळ झोपलं आहे.",
+   "heard": "रागाने दार कोणी उघडलं? आता हळू आवाजात बाळ झोपलं आहे.",
+   "added": [],
+   "left_out": [],
+   "invented": [],
+   "lang": "mr",
+   "degraded": null,
+   "seconds": 5.36
+  },
+  {
+   "id": "marathi",
+   "set": "held_out",
+   "voice": 1,
+   "cond": "tv_5",
+   "score": [
+    [
+     "दार कोणी उघडलं",
+     false
+    ],
+    [
+     "बाळ झोपलं आहे",
+     true
+    ]
+   ],
+   "script": "रागाने, दार कोणी उघडलं?\n(आता हळू आवाजात) बाळ झोपलं आहे.",
+   "heard": "रागाने, दार कोणी उघडलं? आता हळू आवाजात, बाळ झोपलं आहे.",
+   "added": [],
+   "left_out": [],
+   "invented": [],
+   "lang": "mr",
+   "degraded": null,
+   "seconds": 5.36
+  },
+  {
+   "id": "marathi",
+   "set": "held_out",
+   "voice": 2,
+   "cond": "clean",
+   "score": [
+    [
+     "दार कोणी उघडलं",
+     false
+    ],
+    [
+     "बाळ झोपलं आहे",
+     true
+    ]
+   ],
+   "script": "रागाने, दार कोणी उघडलं?\n(आता हळू आवाजात) बाळ झोपलं आहे.",
+   "heard": "रागाने, दार कोणी उघडलं? आता हळू आवाजात, बाळ झोपलं आहे.",
+   "added": [],
+   "left_out": [],
+   "invented": [],
+   "lang": "mr",
+   "degraded": null,
+   "seconds": 5.12
+  },
+  {
+   "id": "marathi",
+   "set": "held_out",
+   "voice": 2,
+   "cond": "fan_10",
+   "score": [
+    [
+     "दार कोणी उघडलं",
+     false
+    ],
+    [
+     "बाळ झोपलं आहे",
+     true
+    ]
+   ],
+   "script": "रागाने दार कोणी उघडलं?\n(आता हळू आवाजात) बाळ झोपलं आहे.",
+   "heard": "रागाने दार कोणी उघडलं? आता हळू आवाजात, बाळ झोपलं आहे.",
+   "added": [],
+   "left_out": [],
+   "invented": [],
+   "lang": "mr",
+   "degraded": null,
+   "seconds": 5.12
+  },
+  {
+   "id": "marathi",
+   "set": "held_out",
+   "voice": 2,
+   "cond": "fan_5",
+   "score": [
+    [
+     "दार कोणी उघडलं",
+     false
+    ],
+    [
+     "बाळ झोपलं आहे",
+     true
+    ]
+   ],
+   "script": "रागाने दार कोणी उघडलं?\n(आता हळू आवाजात) बाळ झोपलं आहे.",
+   "heard": "रागाने दार कोणी उघडलं? आता हळू आवाजात, बाळ झोपलं आहे.",
+   "added": [],
+   "left_out": [],
+   "invented": [],
+   "lang": "mr",
+   "degraded": null,
+   "seconds": 5.12
+  },
+  {
+   "id": "marathi",
+   "set": "held_out",
+   "voice": 2,
+   "cond": "tv_10",
+   "score": [
+    [
+     "दार कोणी उघडलं",
+     false
+    ],
+    [
+     "बाळ झोपलं आहे",
+     true
+    ]
+   ],
+   "script": "रागाने, दार कोणी उघडलं?\n(आता हळू आवाजात) बाळ झोपलं आहे.",
+   "heard": "रागाने, दार कोणी उघडलं? आता हळू आवाजात, बाळ झोपलं आहे.",
+   "added": [],
+   "left_out": [],
+   "invented": [],
+   "lang": "mr",
+   "degraded": null,
+   "seconds": 5.12
+  },
+  {
+   "id": "marathi",
+   "set": "held_out",
+   "voice": 2,
+   "cond": "tv_5",
+   "score": [
+    [
+     "दार कोणी उघडलं",
+     false
+    ],
+    [
+     "बाळ झोपलं आहे",
+     true
+    ]
+   ],
+   "script": "रागाने दार कोणी उघडलं?\n(आता हळू आवाजात) बाळ झोपलं आहे.",
+   "heard": "रागाने दार कोणी उघडलं? आता हळू आवाजात, बाळ झोपलं आहे.",
+   "added": [],
+   "left_out": [],
+   "invented": [],
+   "lang": "mr",
+   "degraded": null,
+   "seconds": 5.12
+  },
+  {
+   "id": "kannada",
+   "set": "held_out",
+   "voice": 0,
+   "cond": "clean",
+   "score": [
+    [
+     "ನಾವು ಗೆದ್ದೆವು",
+     true
+    ],
+    [
+     "ಆದರೆ ಅಜ್ಜ ಇಲ್ಲಿ ಇಲ್ಲ",
+     true
+    ]
+   ],
+   "script": "(ಸಂತೋಷದಿಂದ) ನಾವು ಗೆದ್ದೆವು.\n(ಈಗ ದುಃಖದಿಂದ) ಆದರೆ ಅಜ್ಜ ಇಲ್ಲಿ ಇಲ್ಲ.",
+   "heard": "ಸಂತೋಷದಿಂದ ನಾವು ಗೆದ್ದೆವು. ಈಗ ದುಃಖದಿಂದ, ಆದರೆ ಅಜ್ಜ ಇಲ್ಲಿ ಇಲ್ಲ.",
+   "added": [],
+   "left_out": [],
+   "invented": [],
+   "lang": "kn",
+   "degraded": null,
+   "seconds": 6.72
+  },
+  {
+   "id": "kannada",
+   "set": "held_out",
+   "voice": 0,
+   "cond": "fan_10",
+   "score": [
+    [
+     "ನಾವು ಗೆದ್ದೆವು",
+     true
+    ],
+    [
+     "ಆದರೆ ಅಜ್ಜ ಇಲ್ಲಿ ಇಲ್ಲ",
+     true
+    ]
+   ],
+   "script": "(ಸಂತೋಷದಿಂದ) ನಾವು ಗೆದ್ದೆವು,\n(ಈಗ ದುಃಖದಿಂದ) ಆದರೆ ಅಜ್ಜ ಇಲ್ಲಿ ಇಲ್ಲ.",
+   "heard": "ಸಂತೋಷದಿಂದ ನಾವು ಗೆದ್ದೆವು, ಈಗ ದುಃಖದಿಂದ ಆದರೆ ಅಜ್ಜ ಇಲ್ಲಿ ಇಲ್ಲ.",
+   "added": [],
+   "left_out": [],
+   "invented": [],
+   "lang": "kn",
+   "degraded": null,
+   "seconds": 6.72
+  },
+  {
+   "id": "kannada",
+   "set": "held_out",
+   "voice": 0,
+   "cond": "fan_5",
+   "score": [
+    [
+     "ನಾವು ಗೆದ್ದೆವು",
+     true
+    ],
+    [
+     "ಆದರೆ ಅಜ್ಜ ಇಲ್ಲಿ ಇಲ್ಲ",
+     true
+    ]
+   ],
+   "script": "(ಸಂತೋಷದಿಂದ) ನಾವು ಗೆದ್ದೆವು,\n(ಈಗ ದುಃಖದಿಂದ) ಆದರೆ ಅಜ್ಜ ಇಲ್ಲಿ ಇಲ್ಲ.",
+   "heard": "ಸಂತೋಷದಿಂದ ನಾವು ಗೆದ್ದೆವು, ಈಗ ದುಃಖದಿಂದ ಆದರೆ ಅಜ್ಜ ಇಲ್ಲಿ ಇಲ್ಲ.",
+   "added": [],
+   "left_out": [],
+   "invented": [],
+   "missing_names": [],
+   "lang": "kn",
+   "degraded": null,
+   "seconds": 6.72
+  },
+  {
+   "id": "kannada",
+   "set": "held_out",
+   "voice": 0,
+   "cond": "tv_10",
+   "score": [
+    [
+     "ನಾವು ಗೆದ್ದೆವು",
+     true
+    ],
+    [
+     "ಆದರೆ ಅಜ್ಜ ಇಲ್ಲಿ ಇಲ್ಲ",
+     true
+    ]
+   ],
+   "script": "(ಸಂತೋಷದಿಂದ) ನಾವು ಗೆದ್ದೆವು, (ಈಗ ದುಃಖದಿಂದ) ಆದರೆ ಅಜ್ಜ ಇಲ್ಲಿ ಇಲ್ಲ.",
+   "heard": "ಸಂತೋಷದಿಂದ ನಾವು ಗೆದ್ದೆವು, ಈಗ ದುಃಖದಿಂದ. ಆದರೆ ಅಜ್ಜ ಇಲ್ಲಿ ಇಲ್ಲ.",
+   "added": [],
+   "left_out": [],
+   "invented": [],
+   "lang": "kn",
+   "degraded": null,
+   "seconds": 6.72
+  },
+  {
+   "id": "kannada",
+   "set": "held_out",
+   "voice": 0,
+   "cond": "tv_5",
+   "score": [
+    [
+     "ನಾವು ಗೆದ್ದೆವು",
+     true
+    ],
+    [
+     "ಆದರೆ ಅಜ್ಜ ಇಲ್ಲಿ ಇಲ್ಲ",
+     true
+    ]
+   ],
+   "script": "(ಸಂತೋಷದಿಂದ) ನಾವು ಗೆದ್ದೆವು,\n(ಈಗ ದುಃಖದಿಂದ) ಆದರೆ ಅಜ್ಜ ಇಲ್ಲಿ ಇಲ್ಲ.",
+   "heard": "ಸಂತೋಷದಿಂದ ನಾವು ಗೆದ್ದೆವು, ಈಗ ದುಃಖದಿಂದ. ಆದರೆ ಅಜ್ಜ ಇಲ್ಲಿ ಇಲ್ಲ.",
+   "added": [],
+   "left_out": [],
+   "invented": [],
+   "lang": "kn",
+   "degraded": null,
+   "seconds": 6.72
+  },
+  {
+   "id": "kannada",
+   "set": "held_out",
+   "voice": 1,
+   "cond": "clean",
+   "score": [
+    [
+     "ನಾವು ಗೆದ್ದೆವು",
+     true
+    ],
+    [
+     "ಆದರೆ ಅಜ್ಜ ಇಲ್ಲಿ ಇಲ್ಲ",
+     true
+    ]
+   ],
+   "script": "(ಸಂತೋಷದಿಂದ) ನಾವು ಗೆದ್ದೆವು, (ಈಗ ದುಃಖದಿಂದ) ಆದರೆ ಅಜ್ಜ ಇಲ್ಲಿ ಇಲ್ಲ.",
+   "heard": "ಸಂತೋಷದಿಂದ ನಾವು ಗೆದ್ದೆವು, ಈಗ ದುಃಖದಿಂದ. ಆದರೆ ಅಜ್ಜ ಇಲ್ಲಿ ಇಲ್ಲ.",
+   "added": [],
+   "left_out": [],
+   "invented": [],
+   "lang": "kn",
+   "degraded": null,
+   "seconds": 6.0
+  },
+  {
+   "id": "kannada",
+   "set": "held_out",
+   "voice": 1,
+   "cond": "fan_10",
+   "score": [
+    [
+     "ನಾವು ಗೆದ್ದೆವು",
+     true
+    ],
+    [
+     "ಆದರೆ ಅಜ್ಜ ಇಲ್ಲಿ ಇಲ್ಲ",
+     true
+    ]
+   ],
+   "script": "(ಸಂತೋಷದಿಂದ) ನಾವು ಗೆದ್ದೆವು,\n(ಈಗ ದುಃಖದಿಂದ) ಆದರೆ ಅಜ್ಜ ಇಲ್ಲಿ ಇಲ್ಲ.",
+   "heard": "ಸಂತೋಷದಿಂದ ನಾವು ಗೆದ್ದೆವು, ಈಗ ದುಃಖದಿಂದ ಆದರೆ ಅಜ್ಜ ಇಲ್ಲಿ ಇಲ್ಲ.",
+   "added": [],
+   "left_out": [],
+   "invented": [],
+   "lang": "kn",
+   "degraded": null,
+   "seconds": 6.0
+  },
+  {
+   "id": "kannada",
+   "set": "held_out",
+   "voice": 1,
+   "cond": "fan_5",
+   "score": [
+    [
+     "ನಾವು ಗೆದ್ದೆವು",
+     true
+    ],
+    [
+     "ಆದರೆ ಅಜ್ಜ ಇಲ್ಲಿ ಇಲ್ಲ",
+     true
+    ]
+   ],
+   "script": "(ಸಂತೋಷದಿಂದ) ನಾವು ಗೆದ್ದೆವು,\n(ಈಗ ದುಃಖದಿಂದ) ಆದರೆ ಅಜ್ಜ ಇಲ್ಲಿ ಇಲ್ಲ.",
+   "heard": "ಸಂತೋಷದಿಂದ ನಾವು ಗೆದ್ದೆವು, ಈಗ ದುಃಖದಿಂದ ಆದರೆ ಅಜ್ಜ ಇಲ್ಲಿ ಇಲ್ಲ.",
+   "added": [],
+   "left_out": [],
+   "invented": [],
+   "missing_names": [],
+   "lang": "kn",
+   "degraded": null,
+   "seconds": 6.0
+  },
+  {
+   "id": "kannada",
+   "set": "held_out",
+   "voice": 1,
+   "cond": "tv_10",
+   "score": [
+    [
+     "ನಾವು ಗೆದ್ದೆವು",
+     true
+    ],
+    [
+     "ಆದರೆ ಅಜ್ಜ ಇಲ್ಲಿ ಇಲ್ಲ",
+     true
+    ]
+   ],
+   "script": "(ಸಂತೋಷದಿಂದ) ನಾವು ಗೆದ್ದೆವು,\n(ಈಗ ದುಃಖದಿಂದ) ಆದರೆ ಅಜ್ಜ ಇಲ್ಲಿ ಇಲ್ಲ.",
+   "heard": "ಸಂತೋಷದಿಂದ ನಾವು ಗೆದ್ದೆವು, ಈಗ ದುಃಖದಿಂದ. ಆದರೆ ಅಜ್ಜ ಇಲ್ಲಿ ಇಲ್ಲ.",
+   "added": [],
+   "left_out": [],
+   "invented": [],
+   "lang": "kn",
+   "degraded": null,
+   "seconds": 6.0
+  },
+  {
+   "id": "kannada",
+   "set": "held_out",
+   "voice": 1,
+   "cond": "tv_5",
+   "score": [
+    [
+     "ನಾವು ಗೆದ್ದೆವು",
+     true
+    ],
+    [
+     "ಆದರೆ ಅಜ್ಜ ಇಲ್ಲಿ ಇಲ್ಲ",
+     true
+    ]
+   ],
+   "script": "(ಸಂತೋಷದಿಂದ) ನಾವು ಗೆದ್ದೆವು,\n(ಈಗ ದುಃಖದಿಂದ) ಆದರೆ ಅಜ್ಜ ಇಲ್ಲಿ ಇಲ್ಲ.",
+   "heard": "ಸಂತೋಷದಿಂದ ನಾವು ಗೆದ್ದೆವು, ಈಗ ದುಃಖದಿಂದ. ಆದರೆ ಅಜ್ಜ ಇಲ್ಲಿ ಇಲ್ಲ.",
+   "added": [],
+   "left_out": [],
+   "invented": [],
+   "lang": "kn",
+   "degraded": null,
+   "seconds": 6.0
+  },
+  {
+   "id": "kannada",
+   "set": "held_out",
+   "voice": 2,
+   "cond": "clean",
+   "score": [
+    [
+     "ನಾವು ಗೆದ್ದೆವು",
+     true
+    ],
+    [
+     "ಆದರೆ ಅಜ್ಜ ಇಲ್ಲಿ ಇಲ್ಲ",
+     true
+    ]
+   ],
+   "script": "(ಸಂತೋಷದಿಂದ) ನಾವು ಗೆದ್ದೆವು,\n(ಈಗ ದುಃಖದಿಂದ) ಆದರೆ ಅಜ್ಜ ಇಲ್ಲಿ ಇಲ್ಲ.",
+   "heard": "ಸಂತೋಷದಿಂದ ನಾವು ಗೆದ್ದೆವು, ಈಗ ದುಃಖದಿಂದ. ಆದರೆ ಅಜ್ಜ ಇಲ್ಲಿ ಇಲ್ಲ.",
+   "added": [],
+   "left_out": [],
+   "invented": [],
+   "lang": "kn",
+   "degraded": null,
+   "seconds": 6.88
+  },
+  {
+   "id": "kannada",
+   "set": "held_out",
+   "voice": 2,
+   "cond": "fan_10",
+   "score": [
+    [
+     "ನಾವು ಗೆದ್ದೆವು",
+     true
+    ],
+    [
+     "ಆದರೆ ಅಜ್ಜ ಇಲ್ಲಿ ಇಲ್ಲ",
+     true
+    ]
+   ],
+   "script": "(ಸಂತೋಷದಿಂದ) ನಾವು ಗೆದ್ದೆವು,\n(ಈಗ ದುಃಖದಿಂದ) ಆದರೆ ಅಜ್ಜ ಇಲ್ಲಿ ಇಲ್ಲ.",
+   "heard": "ಸಂತೋಷದಿಂದ ನಾವು ಗೆದ್ದೆವು, ಈಗ ದುಃಖದಿಂದ ಆದರೆ ಅಜ್ಜ ಇಲ್ಲಿ ಇಲ್ಲ.",
+   "added": [],
+   "left_out": [],
+   "invented": [],
+   "lang": "kn",
+   "degraded": null,
+   "seconds": 6.88
+  },
+  {
+   "id": "kannada",
+   "set": "held_out",
+   "voice": 2,
+   "cond": "fan_5",
+   "score": [
+    [
+     "ನಾವು ಗೆದ್ದೆವು",
+     true
+    ],
+    [
+     "ಆದರೆ ಅಜ್ಜ ಇಲ್ಲಿ ಇಲ್ಲ",
+     true
+    ]
+   ],
+   "script": "(ಸಂತೋಷದಿಂದ) ನಾವು ಗೆದ್ದೆವು,\n(ಈಗ ದುಃಖದಿಂದ) ಆದರೆ ಅಜ್ಜ ಇಲ್ಲಿ ಇಲ್ಲ.",
+   "heard": "ಸಂತೋಷದಿಂದ ನಾವು ಗೆದ್ದೆವು, ಈಗ ದುಃಖದಿಂದ ಆದರೆ ಅಜ್ಜ ಇಲ್ಲಿ ಇಲ್ಲ.",
+   "added": [],
+   "left_out": [],
+   "invented": [],
+   "lang": "kn",
+   "degraded": null,
+   "seconds": 6.88
+  },
+  {
+   "id": "kannada",
+   "set": "held_out",
+   "voice": 2,
+   "cond": "tv_10",
+   "score": [
+    [
+     "ನಾವು ಗೆದ್ದೆವು",
+     true
+    ],
+    [
+     "ಆದರೆ ಅಜ್ಜ ಇಲ್ಲಿ ಇಲ್ಲ",
+     true
+    ]
+   ],
+   "script": "(ಸಂತೋಷದಿಂದ) ನಾವು ಗೆದ್ದೆವು, (ಈಗ ದುಃಖದಿಂದ) ಆದರೆ ಅಜ್ಜ ಇಲ್ಲಿ ಇಲ್ಲ.",
+   "heard": "ಸಂತೋಷದಿಂದ ನಾವು ಗೆದ್ದೆವು, ಈಗ ದುಃಖದಿಂದ. ಆದರೆ ಅಜ್ಜ ಇಲ್ಲಿ ಇಲ್ಲ.",
+   "added": [],
+   "left_out": [],
+   "invented": [],
+   "lang": "kn",
+   "degraded": null,
+   "seconds": 6.88
+  },
+  {
+   "id": "kannada",
+   "set": "held_out",
+   "voice": 2,
+   "cond": "tv_5",
+   "score": [
+    [
+     "ನಾವು ಗೆದ್ದೆವು",
+     true
+    ],
+    [
+     "ಆದರೆ ಅಜ್ಜ ಇಲ್ಲಿ ಇಲ್ಲ",
+     true
+    ]
+   ],
+   "script": "(ಸಂತೋಷದಿಂದ) ನಾವು ಗೆದ್ದೆವು,\n(ಈಗ ದುಃಖದಿಂದ) ಆದರೆ ಅಜ್ಜ ಇಲ್ಲಿ ಇಲ್ಲ.",
+   "heard": "ಸಂತೋಷದಿಂದ ನಾವು ಗೆದ್ದೆವು, ಈಗ ದುಃಖದಿಂದ ಆದರೆ ಅಜ್ಜ ಇಲ್ಲಿ ಇಲ್ಲ.",
+   "added": [],
+   "left_out": [],
+   "invented": [],
+   "lang": "kn",
+   "degraded": null,
+   "seconds": 6.88
+  },
+  {
+   "id": "kemi_party",
+   "set": "new",
+   "voice": 0,
+   "cond": "clean",
+   "score": [
+    [
+     "The guests are already in the garden",
+     true
+    ],
+    [
+     "Surprise, Kemi",
+     true
+    ],
+    [
+     "I knew you were all hiding",
+     true
+    ]
+   ],
+   "script": "(Whispering) The guests are already in the garden.\n(Now shouting) Surprise, Kemi!\n(Then she laughs) I knew you were all hiding.",
+   "heard": "Whispering, \"The guests are already in the garden.\" Now shouting, \"Surprise, Kemi!\" Then she laughs, \"I knew you were all hiding.\"",
+   "added": [],
+   "left_out": [],
+   "invented": [],
+   "missing_names": [],
+   "lang": "en",
+   "degraded": null,
+   "seconds": 8.72
+  },
+  {
+   "id": "kemi_party",
+   "set": "new",
+   "voice": 0,
+   "cond": "fan_10",
+   "score": [
+    [
+     "The guests are already in the garden",
+     true
+    ],
+    [
+     "Surprise, Kemi",
+     true
+    ],
+    [
+     "I knew you were all hiding",
+     true
+    ]
+   ],
+   "script": "(Whispering) The guests are already in the garden.\n(Now shouting) Surprise, Kemi.\n(Then she laughs) I knew you were all hiding.",
+   "heard": "Whispering, the guests are already in the garden. Now shouting, surprise, Kemi. Then she laughs, I knew you were all hiding.",
+   "added": [],
+   "left_out": [],
+   "invented": [],
+   "lang": "en",
+   "degraded": null,
+   "seconds": 8.72
+  },
+  {
+   "id": "kemi_party",
+   "set": "new",
+   "voice": 0,
+   "cond": "fan_5",
+   "score": [
+    [
+     "The guests are already in the garden",
+     true
+    ],
+    [
+     "Surprise, Kemi",
+     true
+    ],
+    [
+     "I knew you were all hiding",
+     true
+    ]
+   ],
+   "script": "(Whispering) The guests are already in the garden.\n(Now shouting) Surprise, Kemi.\n(Then she laughs) I knew you were all hiding.",
+   "heard": "Whispering, the guests are already in the garden. Now shouting, surprise, Kemi. Then she laughs, I knew you were all hiding.",
+   "added": [],
+   "left_out": [],
+   "invented": [],
+   "lang": "en",
+   "degraded": null,
+   "seconds": 8.72
+  },
+  {
+   "id": "kemi_party",
+   "set": "new",
+   "voice": 0,
+   "cond": "tv_10",
+   "score": [
+    [
+     "The guests are already in the garden",
+     true
+    ],
+    [
+     "Surprise, Kemi",
+     true
+    ],
+    [
+     "I knew you were all hiding",
+     true
+    ]
+   ],
+   "script": "(Whispering) The guests are already in the garden.\n(Now shouting) Surprise, Kemi!\n(Then she laughs) I knew you were all hiding.",
+   "heard": "Whispering, the guests are already in the garden. Now shouting, surprise, Kemi! Then she laughs, I knew you were all hiding.",
+   "added": [],
+   "left_out": [],
+   "invented": [],
+   "lang": "en",
+   "degraded": null,
+   "seconds": 8.72
+  },
+  {
+   "id": "kemi_party",
+   "set": "new",
+   "voice": 0,
+   "cond": "tv_5",
+   "score": [
+    [
+     "The guests are already in the garden",
+     true
+    ],
+    [
+     "Surprise, Kemi",
+     true
+    ],
+    [
+     "I knew you were all hiding",
+     true
+    ]
+   ],
+   "script": "(Whispering) The guests are already in the garden.\n(Now shouting) Surprise, Kemi!\n(Then she laughs) I knew you were all hiding.",
+   "heard": "Whispering, the guests are already in the garden. Now shouting, \"Surprise, Kemi!\" Then she laughs, \"I knew you were all hiding.\"",
+   "added": [],
+   "left_out": [],
+   "invented": [],
+   "lang": "en",
+   "degraded": null,
+   "seconds": 8.72
+  },
+  {
+   "id": "kemi_party",
+   "set": "new",
+   "voice": 1,
+   "cond": "clean",
+   "score": [
+    [
+     "The guests are already in the garden",
+     true
+    ],
+    [
+     "Surprise, Kemi",
+     true
+    ],
+    [
+     "I knew you were all hiding",
+     true
+    ]
+   ],
+   "script": "(Whispering) The guests are already in the garden.\n(Now shouting) Surprise, Kemi!\n(Then she laughs) I knew you were all hiding.",
+   "heard": "Whispering, the guests are already in the garden. Now shouting, \"Surprise, Kemi!\" Then she laughs, \"I knew you were all hiding.\"",
+   "added": [],
+   "left_out": [],
+   "invented": [],
+   "lang": "en",
+   "degraded": null,
+   "seconds": 9.2
+  },
+  {
+   "id": "kemi_party",
+   "set": "new",
+   "voice": 1,
+   "cond": "fan_10",
+   "score": [
+    [
+     "The guests are already in the garden",
+     true
+    ],
+    [
+     "Surprise, Kemi",
+     true
+    ],
+    [
+     "I knew you were all hiding",
+     true
+    ]
+   ],
+   "script": "(Whispering) The guests are already in the garden.\n(Now shouting) Surprise Kemi.\n(Then she laughs) I knew you were all hiding.",
+   "heard": "Whispering, the guests are already in the garden. Now shouting, surprise Kemi. Then she laughs, I knew you were all hiding.",
+   "added": [],
+   "left_out": [],
+   "invented": [],
+   "lang": "en",
+   "degraded": null,
+   "seconds": 9.2
+  },
+  {
+   "id": "kemi_party",
+   "set": "new",
+   "voice": 1,
+   "cond": "fan_5",
+   "score": [
+    [
+     "The guests are already in the garden",
+     true
+    ],
+    [
+     "Surprise, Kemi",
+     false
+    ],
+    [
+     "I knew you were all hiding",
+     true
+    ]
+   ],
+   "script": "(Whispering) The guests are already in the garden.\n(Now shouting) Surprise Kenny!\n(Then she laughs) I knew you were all hiding.",
+   "heard": "Whispering, the guests are already in the garden. Now shouting, surprise Kenny. Then she laughs, I knew you were all hiding.",
+   "added": [],
+   "left_out": [],
+   "invented": [],
+   "lang": "en",
+   "degraded": null,
+   "seconds": 9.2
+  },
+  {
+   "id": "kemi_party",
+   "set": "new",
+   "voice": 1,
+   "cond": "tv_10",
+   "score": [
+    [
+     "The guests are already in the garden",
+     true
+    ],
+    [
+     "Surprise, Kemi",
+     false
+    ],
+    [
+     "I knew you were all hiding",
+     true
+    ]
+   ],
+   "script": "(Whispering) The guests are already in the garden.\n(Now shouting) Surprise came me.\n(Then she laughs) I knew you were all hiding.",
+   "heard": "Whispering, the guests are already in the garden. Now shouting, surprise came me. Then she laughs, I knew you were all hiding.",
+   "added": [],
+   "left_out": [],
+   "invented": [],
+   "lang": "en",
+   "degraded": null,
+   "seconds": 9.2
+  },
+  {
+   "id": "kemi_party",
+   "set": "new",
+   "voice": 1,
+   "cond": "tv_5",
+   "score": [
+    [
+     "The guests are already in the garden",
+     true
+    ],
+    [
+     "Surprise, Kemi",
+     false
+    ],
+    [
+     "I knew you were all hiding",
+     true
+    ]
+   ],
+   "script": "(Whispering) The guests are already in the garden.\n(Now shouting) Surprise, Kenny!\n(Then she laughs) I knew you were all hiding.",
+   "heard": "Whispering, the guests are already in the garden. Now shouting, \"Surprise, Kenny!\" Then she laughs. \"I knew you were all hiding.\"",
+   "added": [],
+   "left_out": [],
+   "invented": [],
+   "lang": "en",
+   "degraded": null,
+   "seconds": 9.2
+  },
+  {
+   "id": "kemi_party",
+   "set": "new",
+   "voice": 2,
+   "cond": "clean",
+   "score": [
+    [
+     "The guests are already in the garden",
+     true
+    ],
+    [
+     "Surprise, Kemi",
+     true
+    ],
+    [
+     "I knew you were all hiding",
+     true
+    ]
+   ],
+   "script": "(Whispering) The guests are already in the garden.\n(Now shouting) Surprise, Kemi?\n(Then she laughs) I knew you were all hiding.",
+   "heard": "Whispering, the guests are already in the garden. Now shouting, surprise, Kemi? Then she laughs, I knew you were all hiding.",
+   "added": [],
+   "left_out": [],
+   "invented": [],
+   "missing_names": [],
+   "lang": "en",
+   "degraded": null,
+   "seconds": 11.28
+  },
+  {
+   "id": "kemi_party",
+   "set": "new",
+   "voice": 2,
+   "cond": "fan_10",
+   "score": [
+    [
+     "The guests are already in the garden",
+     true
+    ],
+    [
+     "Surprise, Kemi",
+     true
+    ],
+    [
+     "I knew you were all hiding",
+     true
+    ]
+   ],
+   "script": "(Whispering) The guests are already in the garden.\n(Now shouting) Surprise, Kemi?\n(Then she laughs) I knew you were all hiding.",
+   "heard": "Whispering. The guests are already in the garden. Now shouting. Surprise, Kemi? Then she laughs. I knew you were all hiding.",
+   "added": [],
+   "left_out": [],
+   "invented": [],
+   "missing_names": [],
+   "lang": "en",
+   "degraded": null,
+   "seconds": 11.28
+  },
+  {
+   "id": "kemi_party",
+   "set": "new",
+   "voice": 2,
+   "cond": "fan_5",
+   "score": [
+    [
+     "The guests are already in the garden",
+     true
+    ],
+    [
+     "Surprise, Kemi",
+     false
+    ],
+    [
+     "I knew you were all hiding",
+     true
+    ]
+   ],
+   "script": "(Whispering) The guests are already in the garden.\n(Now shouting) Surprise, Keni?\n(Then she laughs) I knew you were all hiding.",
+   "heard": "Whispering. The guests are already in the garden. Now shouting. Surprise, Keni? Then she laughs. I knew you were all hiding.",
+   "added": [],
+   "left_out": [],
+   "invented": [],
+   "lang": "en",
+   "degraded": null,
+   "seconds": 11.28
+  },
+  {
+   "id": "kemi_party",
+   "set": "new",
+   "voice": 2,
+   "cond": "tv_10",
+   "score": [
+    [
+     "The guests are already in the garden",
+     true
+    ],
+    [
+     "Surprise, Kemi",
+     false
+    ],
+    [
+     "I knew you were all hiding",
+     true
+    ]
+   ],
+   "script": "(Whispering) The guests are already in the garden.\n(Now shouting) Surprise came me.\n(Then she laughs) I knew you were all hiding.",
+   "heard": "Whispering, the guests are already in the garden. Now shouting, surprise came me. Then she laughs, I knew you were all hiding.",
+   "added": [],
+   "left_out": [],
+   "invented": [],
+   "lang": "en",
+   "degraded": null,
+   "seconds": 11.28
+  },
+  {
+   "id": "kemi_party",
+   "set": "new",
+   "voice": 2,
+   "cond": "tv_5",
+   "score": [
+    [
+     "The guests are already in the garden",
+     true
+    ],
+    [
+     "Surprise, Kemi",
+     false
+    ],
+    [
+     "I knew you were all hiding",
+     true
+    ]
+   ],
+   "script": "(Whispering) The guests are already in the garden.\n(Now shouting) Surprise Kevi.\n(Then she laughs) I knew you were all hiding.",
+   "heard": "Whispering. The guests are already in the garden. Now shouting. Surprise Kevi. Then she laughs. I knew you were all hiding.",
+   "added": [],
+   "left_out": [],
+   "invented": [],
+   "lang": "en",
+   "degraded": null,
+   "seconds": 11.28
+  },
+  {
+   "id": "kitchen",
+   "set": "new",
+   "voice": 0,
+   "cond": "clean",
+   "score": [
+    [
+     "Who finished the rice",
+     true
+    ],
+    [
+     "I am sorry, it smelled so good",
+     true
+    ],
+    [
+     "Let us cook another pot together",
+     true
+    ]
+   ],
+   "script": "(In an angry voice) Who finished the rice?\n(Then softly) I am sorry, it smelled so good.\n(Now excited) Let us cook another pot together.",
+   "heard": "In an angry voice, \"Who finished the rice?\" Then softly, \"I am sorry, it smelled so good. Now excited, let us cook another pot together.\"",
+   "added": [],
+   "left_out": [],
+   "invented": [],
+   "lang": "en",
+   "degraded": null,
+   "seconds": 9.36
+  },
+  {
+   "id": "kitchen",
+   "set": "new",
+   "voice": 0,
+   "cond": "fan_10",
+   "score": [
+    [
+     "Who finished the rice",
+     true
+    ],
+    [
+     "I am sorry, it smelled so good",
+     true
+    ],
+    [
+     "Let us cook another pot together",
+     true
+    ]
+   ],
+   "script": "(In an angry voice) Who finished the rice?\n(Then softly) I am sorry, it smelled so good.\n(Now excited) Let us cook another pot together.",
+   "heard": "In an angry voice, who finished the rice? Then softly, I am sorry, it smelled so good. Now excited, let us cook another pot together.",
+   "added": [],
+   "left_out": [],
+   "invented": [],
+   "lang": "en",
+   "degraded": null,
+   "seconds": 9.36
+  },
+  {
+   "id": "kitchen",
+   "set": "new",
+   "voice": 0,
+   "cond": "fan_5",
+   "score": [
+    [
+     "Who finished the rice",
+     true
+    ],
+    [
+     "I am sorry, it smelled so good",
+     true
+    ],
+    [
+     "Let us cook another pot together",
+     true
+    ]
+   ],
+   "script": "(In an angry voice) Who finished the rice?\n(Then softly) I am sorry, it smelled so good.\n(Now excited) Let us cook another pot together.",
+   "heard": "In an angry voice, who finished the rice? Then softly, I am sorry, it smelled so good. Now excited, let us cook another pot together.",
+   "added": [],
+   "left_out": [],
+   "invented": [],
+   "lang": "en",
+   "degraded": null,
+   "seconds": 9.36
+  },
+  {
+   "id": "kitchen",
+   "set": "new",
+   "voice": 0,
+   "cond": "tv_10",
+   "score": [
+    [
+     "Who finished the rice",
+     true
+    ],
+    [
+     "I am sorry, it smelled so good",
+     true
+    ],
+    [
+     "Let us cook another pot together",
+     true
+    ]
+   ],
+   "script": "(In an angry voice) Who finished the rice?\n(Then softly) I am sorry, it smelled so good.\n(Now excited) Let us cook another pot together.",
+   "heard": "In an angry voice, \"Who finished the rice?\" Then softly, \"I am sorry, it smelled so good. Now excited, let us cook another pot together.\"",
+   "added": [],
+   "left_out": [],
+   "invented": [],
+   "lang": "en",
+   "degraded": null,
+   "seconds": 9.36
+  },
+  {
+   "id": "kitchen",
+   "set": "new",
+   "voice": 0,
+   "cond": "tv_5",
+   "score": [
+    [
+     "Who finished the rice",
+     true
+    ],
+    [
+     "I am sorry, it smelled so good",
+     false
+    ],
+    [
+     "Let us cook another pot together",
+     true
+    ]
+   ],
+   "script": "(In an angry voice) Who finished the rice?\n(Then softly) I am sorry. It smelled so good.\n(Now excited) Let us cook another pot together.",
+   "heard": "In an angry voice, \"Who finished the rice?\" Then softly, \"I am sorry. It smelled so good. Now excited, let us cook another pot together.\"",
+   "added": [],
+   "left_out": [],
+   "invented": [],
+   "lang": "en",
+   "degraded": null,
+   "seconds": 9.36
+  },
+  {
+   "id": "kitchen",
+   "set": "new",
+   "voice": 1,
+   "cond": "clean",
+   "score": [
+    [
+     "Who finished the rice",
+     true
+    ],
+    [
+     "I am sorry, it smelled so good",
+     false
+    ],
+    [
+     "Let us cook another pot together",
+     true
+    ]
+   ],
+   "script": "(In an angry voice) Who finished the rice?\n(Then, softly) I am sorry. It smells so good.\n(Now excited) Let us cook another pot together.",
+   "heard": "In an angry voice, \"Who finished the rice?\" Then, softly, \"I am sorry. It smells so good.\" Now excited, \"Let us cook another pot together.\"",
+   "added": [],
+   "left_out": [],
+   "invented": [],
+   "lang": "en",
+   "degraded": null,
+   "seconds": 9.92
+  },
+  {
+   "id": "kitchen",
+   "set": "new",
+   "voice": 1,
+   "cond": "fan_10",
+   "score": [
+    [
+     "Who finished the rice",
+     true
+    ],
+    [
+     "I am sorry, it smelled so good",
+     false
+    ],
+    [
+     "Let us cook another pot together",
+     true
+    ]
+   ],
+   "script": "(In an angry voice) Who finished the rice?\n(Then, softly) I am sorry. It smelled so good.\n(Now excited) Let us cook another pot together.",
+   "heard": "In an angry voice, who finished the rice? Then, softly, I am sorry. It smelled so good. Now excited. Let us cook another pot together.",
+   "added": [],
+   "left_out": [],
+   "invented": [],
+   "lang": "en",
+   "degraded": null,
+   "seconds": 9.92
+  },
+  {
+   "id": "kitchen",
+   "set": "new",
+   "voice": 1,
+   "cond": "fan_5",
+   "score": [
+    [
+     "Who finished the rice",
+     true
+    ],
+    [
+     "I am sorry, it smelled so good",
+     false
+    ],
+    [
+     "Let us cook another pot together",
+     true
+    ]
+   ],
+   "script": "(In an angry voice) Who finished the rice?\n(Then, softly) I am sorry. It smells so good.\n(Now excited) Let us cook another pot together.",
+   "heard": "In an angry voice, \"Who finished the rice?\" Then, softly, \"I am sorry. It smells so good.\" Now excited, \"Let us cook another pot together.\"",
+   "added": [],
+   "left_out": [],
+   "invented": [],
+   "lang": "en",
+   "degraded": null,
+   "seconds": 9.92
+  },
+  {
+   "id": "kitchen",
+   "set": "new",
+   "voice": 1,
+   "cond": "tv_10",
+   "score": [
+    [
+     "Who finished the rice",
+     true
+    ],
+    [
+     "I am sorry, it smelled so good",
+     false
+    ],
+    [
+     "Let us cook another pot together",
+     true
+    ]
+   ],
+   "script": "(In an angry voice) Who finished the rice?\n(Then softly) I am sorry. It smells so good.\n(Now excited) Let us cook another pot together.",
+   "heard": "In an angry voice, \"Who finished the rice?\" Then softly, \"I am sorry. It smells so good.\" Now excited, \"Let us cook another pot together.\"",
+   "added": [],
+   "left_out": [],
+   "invented": [],
+   "lang": "en",
+   "degraded": null,
+   "seconds": 9.92
+  },
+  {
+   "id": "kitchen",
+   "set": "new",
+   "voice": 1,
+   "cond": "tv_5",
+   "score": [
+    [
+     "Who finished the rice",
+     true
+    ],
+    [
+     "I am sorry, it smelled so good",
+     false
+    ],
+    [
+     "Let us cook another pot together",
+     true
+    ]
+   ],
+   "script": "(In an angry voice) Who finished the rice?\n(Then softly) I am sorry. It smells so good.\n(Now excited) Let us cook another pot together.",
+   "heard": "In an angry voice, \"Who finished the rice?\" Then softly, \"I am sorry. It smells so good.\" Now excited, \"Let us cook another pot together.\"",
+   "added": [],
+   "left_out": [],
+   "invented": [],
+   "lang": "en",
+   "degraded": null,
+   "seconds": 9.92
+  },
+  {
+   "id": "kitchen",
+   "set": "new",
+   "voice": 2,
+   "cond": "clean",
+   "score": [
+    [
+     "Who finished the rice",
+     true
+    ],
+    [
+     "I am sorry, it smelled so good",
+     false
+    ],
+    [
+     "Let us cook another pot together",
+     true
+    ]
+   ],
+   "script": "(In an angry voice) Who finished the rice?\n(Then, softly) I am sorry. It smells so good.\n(Now excited) Let us cook another pot together.",
+   "heard": "In an angry voice, \"Who finished the rice?\" Then, softly, \"I am sorry. It smells so good. Now excited, let us cook another pot together.\"",
+   "added": [],
+   "left_out": [],
+   "invented": [],
+   "missing_names": [],
+   "lang": "en",
+   "degraded": null,
+   "seconds": 11.36
+  },
+  {
+   "id": "kitchen",
+   "set": "new",
+   "voice": 2,
+   "cond": "fan_10",
+   "score": [
+    [
+     "Who finished the rice",
+     true
+    ],
+    [
+     "I am sorry, it smelled so good",
+     false
+    ],
+    [
+     "Let us cook another pot together",
+     true
+    ]
+   ],
+   "script": "(In an angry voice) Who finished the rice?\n(Then, softly) I am sorry. It smells so good.\n(Now excited) Let us cook another pot together.",
+   "heard": "In an angry voice, who finished the rice? Then, softly, I am sorry. It smells so good. Now excited, let us cook another pot together.",
+   "added": [],
+   "left_out": [],
+   "invented": [],
+   "lang": "en",
+   "degraded": null,
+   "seconds": 11.36
+  },
+  {
+   "id": "kitchen",
+   "set": "new",
+   "voice": 2,
+   "cond": "fan_5",
+   "score": [
+    [
+     "Who finished the rice",
+     true
+    ],
+    [
+     "I am sorry, it smelled so good",
+     false
+    ],
+    [
+     "Let us cook another pot together",
+     true
+    ]
+   ],
+   "script": "(In an angry voice) Who finished the rice?\n(Then, softly) I am sorry. It smells so good.\n(Now excited) Let us cook another pot together.",
+   "heard": "In an angry voice, who finished the rice? Then, softly, I am sorry. It smells so good. Now excited, let us cook another pot together.",
+   "added": [],
+   "left_out": [],
+   "invented": [],
+   "lang": "en",
+   "degraded": null,
+   "seconds": 11.36
+  },
+  {
+   "id": "kitchen",
+   "set": "new",
+   "voice": 2,
+   "cond": "tv_10",
+   "score": [
+    [
+     "Who finished the rice",
+     true
+    ],
+    [
+     "I am sorry, it smelled so good",
+     false
+    ],
+    [
+     "Let us cook another pot together",
+     true
+    ]
+   ],
+   "script": "(In an angry voice) Who finished the rice?\n(Then, softly) I am sorry. It smells so good.\n(Now excited) Let us cook another pot together.",
+   "heard": "In an angry voice, \"Who finished the rice?\" Then, softly, \"I am sorry. It smells so good. Now excited, let us cook another pot together.\"",
+   "added": [],
+   "left_out": [],
+   "invented": [],
+   "lang": "en",
+   "degraded": null,
+   "seconds": 11.36
+  },
+  {
+   "id": "kitchen",
+   "set": "new",
+   "voice": 2,
+   "cond": "tv_5",
+   "score": [
+    [
+     "Who finished the rice",
+     true
+    ],
+    [
+     "I am sorry, it smelled so good",
+     false
+    ],
+    [
+     "Let us cook another pot together",
+     true
+    ]
+   ],
+   "script": "(In an angry voice) Who finished the rice?\n(Then softly) I am sorry. It smells so good.\n(Now excited) Let us cook another pot together.",
+   "heard": "In an angry voice, \"Who finished the rice?\" Then softly, \"I am sorry. It smells so good. Now excited, let us cook another pot together.\"",
+   "added": [],
+   "left_out": [],
+   "invented": [],
+   "lang": "en",
+   "degraded": null,
+   "seconds": 11.36
+  },
+  {
+   "id": "team",
+   "set": "new",
+   "voice": 0,
+   "cond": "clean",
+   "score": [
+    [
+     "The coach told us to stop shouting",
+     true
+    ],
+    [
+     "What if we lose tomorrow",
+     true
+    ],
+    [
+     "We have practised all year",
+     true
+    ]
+   ],
+   "script": "The coach told us to stop shouting.\n(Now nervous) What if we lose tomorrow?\n(Then, cheerfully) We have practiced all year.",
+   "heard": "The coach told us to stop shouting. Now nervous. What if we lose tomorrow? Then, cheerfully, we have practiced all year.",
+   "added": [],
+   "left_out": [],
+   "invented": [],
+   "lang": "en",
+   "degraded": null,
+   "seconds": 8.16
+  },
+  {
+   "id": "team",
+   "set": "new",
+   "voice": 0,
+   "cond": "fan_10",
+   "score": [
+    [
+     "The coach told us to stop shouting",
+     true
+    ],
+    [
+     "What if we lose tomorrow",
+     true
+    ],
+    [
+     "We have practised all year",
+     true
+    ]
+   ],
+   "script": "The coach told us to stop shouting.\n(Now nervous) What if we lose tomorrow?\n(Then, cheerfully) We have practiced all year.",
+   "heard": "The coach told us to stop shouting. Now nervous. What if we lose tomorrow? Then, cheerfully, we have practiced all year.",
+   "added": [],
+   "left_out": [],
+   "invented": [],
+   "lang": "en",
+   "degraded": null,
+   "seconds": 8.16
+  },
+  {
+   "id": "team",
+   "set": "new",
+   "voice": 0,
+   "cond": "fan_5",
+   "score": [
+    [
+     "The coach told us to stop shouting",
+     true
+    ],
+    [
+     "What if we lose tomorrow",
+     true
+    ],
+    [
+     "We have practised all year",
+     true
+    ]
+   ],
+   "script": "The coach told us to stop shouting.\n(Now nervous) What if we lose tomorrow?\n(Then cheerfully) We have practiced all year.",
+   "heard": "The coach told us to stop shouting. Now nervous. What if we lose tomorrow? Then cheerfully, we have practiced all year.",
+   "added": [],
+   "left_out": [],
+   "invented": [],
+   "lang": "en",
+   "degraded": null,
+   "seconds": 8.16
+  },
+  {
+   "id": "team",
+   "set": "new",
+   "voice": 0,
+   "cond": "tv_10",
+   "score": [
+    [
+     "The coach told us to stop shouting",
+     true
+    ],
+    [
+     "What if we lose tomorrow",
+     true
+    ],
+    [
+     "We have practised all year",
+     true
+    ]
+   ],
+   "script": "The coach told us to stop shouting.\n(Now nervous) What if we lose tomorrow?\n(Then, cheerfully) We have practiced all year.",
+   "heard": "The coach told us to stop shouting. Now nervous. What if we lose tomorrow? Then, cheerfully, we have practiced all year.",
+   "added": [],
+   "left_out": [],
+   "invented": [],
+   "lang": "en",
+   "degraded": null,
+   "seconds": 8.16
+  },
+  {
+   "id": "team",
+   "set": "new",
+   "voice": 0,
+   "cond": "tv_5",
+   "score": [
+    [
+     "The coach told us to stop shouting",
+     true
+    ],
+    [
+     "What if we lose tomorrow",
+     true
+    ],
+    [
+     "We have practised all year",
+     true
+    ]
+   ],
+   "script": "The coach told us to stop shouting.\n(Now nervous) What if we lose tomorrow?\n(Then, cheerfully) We have practiced all year.",
+   "heard": "The coach told us to stop shouting. Now nervous. What if we lose tomorrow? Then, cheerfully, we have practiced all year.",
+   "added": [],
+   "left_out": [],
+   "invented": [],
+   "lang": "en",
+   "degraded": null,
+   "seconds": 8.16
+  },
+  {
+   "id": "team",
+   "set": "new",
+   "voice": 1,
+   "cond": "clean",
+   "score": [
+    [
+     "The coach told us to stop shouting",
+     true
+    ],
+    [
+     "What if we lose tomorrow",
+     true
+    ],
+    [
+     "We have practised all year",
+     true
+    ]
+   ],
+   "script": "The coach told us to stop shouting.\n(Now nervous) What if we lose tomorrow?\n(Then, cheerfully) We have practiced all year.",
+   "heard": "The coach told us to stop shouting. Now nervous. What if we lose tomorrow? Then, cheerfully, we have practiced all year.",
+   "added": [],
+   "left_out": [],
+   "invented": [],
+   "lang": "en",
+   "degraded": null,
+   "seconds": 8.48
+  },
+  {
+   "id": "team",
+   "set": "new",
+   "voice": 1,
+   "cond": "fan_10",
+   "score": [
+    [
+     "The coach told us to stop shouting",
+     true
+    ],
+    [
+     "What if we lose tomorrow",
+     true
+    ],
+    [
+     "We have practised all year",
+     true
+    ]
+   ],
+   "script": "The coach told us to stop shouting.\n(Now nervous) What if we lose tomorrow?\n(Then, cheerfully) We have practiced all year.",
+   "heard": "The coach told us to stop shouting. Now nervous. What if we lose tomorrow? Then, cheerfully, we have practiced all year.",
+   "added": [],
+   "left_out": [],
+   "invented": [],
+   "lang": "en",
+   "degraded": null,
+   "seconds": 8.48
+  },
+  {
+   "id": "team",
+   "set": "new",
+   "voice": 1,
+   "cond": "fan_5",
+   "score": [
+    [
+     "The coach told us to stop shouting",
+     true
+    ],
+    [
+     "What if we lose tomorrow",
+     true
+    ],
+    [
+     "We have practised all year",
+     true
+    ]
+   ],
+   "script": "The coach told us to stop shouting.\n(Now nervous) What if we lose tomorrow?\n(Then, cheerfully) We have practiced all year.",
+   "heard": "The coach told us to stop shouting. Now nervous. What if we lose tomorrow? Then, cheerfully, we have practiced all year.",
+   "added": [],
+   "left_out": [],
+   "invented": [],
+   "lang": "en",
+   "degraded": null,
+   "seconds": 8.48
+  },
+  {
+   "id": "team",
+   "set": "new",
+   "voice": 1,
+   "cond": "tv_10",
+   "score": [
+    [
+     "The coach told us to stop shouting",
+     true
+    ],
+    [
+     "What if we lose tomorrow",
+     true
+    ],
+    [
+     "We have practised all year",
+     true
+    ]
+   ],
+   "script": "The coach told us to stop shouting.\n(Now nervous) What if we lose tomorrow?\n(Then, cheerfully) We have practiced all year.",
+   "heard": "The coach told us to stop shouting. Now nervous. What if we lose tomorrow? Then, cheerfully, we have practiced all year.",
+   "added": [],
+   "left_out": [],
+   "invented": [],
+   "lang": "en",
+   "degraded": null,
+   "seconds": 8.48
+  },
+  {
+   "id": "team",
+   "set": "new",
+   "voice": 1,
+   "cond": "tv_5",
+   "score": [
+    [
+     "The coach told us to stop shouting",
+     true
+    ],
+    [
+     "What if we lose tomorrow",
+     true
+    ],
+    [
+     "We have practised all year",
+     true
+    ]
+   ],
+   "script": "The coach told us to stop shouting.\n(Now nervous) What if we lose tomorrow?\n(Then cheerfully) We have practiced all year.",
+   "heard": "The coach told us to stop shouting. Now nervous. What if we lose tomorrow? Then cheerfully, we have practiced all year.",
+   "added": [],
+   "left_out": [],
+   "invented": [],
+   "lang": "en",
+   "degraded": null,
+   "seconds": 8.48
+  },
+  {
+   "id": "team",
+   "set": "new",
+   "voice": 2,
+   "cond": "clean",
+   "score": [
+    [
+     "The coach told us to stop shouting",
+     true
+    ],
+    [
+     "What if we lose tomorrow",
+     true
+    ],
+    [
+     "We have practised all year",
+     true
+    ]
+   ],
+   "script": "The coach told us to stop shouting.\n(Now nervous) What if we lose tomorrow?\n(Then, cheerfully) We have practiced all year.",
+   "heard": "The coach told us to stop shouting. Now nervous. What if we lose tomorrow? Then, cheerfully, we have practiced all year.",
+   "added": [],
+   "left_out": [],
+   "invented": [],
+   "lang": "en",
+   "degraded": null,
+   "seconds": 8.32
+  },
+  {
+   "id": "team",
+   "set": "new",
+   "voice": 2,
+   "cond": "fan_10",
+   "score": [
+    [
+     "The coach told us to stop shouting",
+     true
+    ],
+    [
+     "What if we lose tomorrow",
+     true
+    ],
+    [
+     "We have practised all year",
+     true
+    ]
+   ],
+   "script": "The coach told us to stop shouting.\n(Now nervous?) What if we lose tomorrow?\n(Then, cheerfully) We have practiced all year.",
+   "heard": "The coach told us to stop shouting. Now nervous? What if we lose tomorrow? Then, cheerfully, we have practiced all year.",
+   "added": [],
+   "left_out": [],
+   "invented": [],
+   "lang": "en",
+   "degraded": null,
+   "seconds": 8.32
+  },
+  {
+   "id": "team",
+   "set": "new",
+   "voice": 2,
+   "cond": "fan_5",
+   "score": [
+    [
+     "The coach told us to stop shouting",
+     true
+    ],
+    [
+     "What if we lose tomorrow",
+     true
+    ],
+    [
+     "We have practised all year",
+     true
+    ]
+   ],
+   "script": "The coach told us to stop shouting.\n(Now nervous) What if we lose tomorrow?\n(Then, cheerfully) We have practiced all year.",
+   "heard": "The coach told us to stop shouting. Now nervous. What if we lose tomorrow? Then, cheerfully, we have practiced all year.",
+   "added": [],
+   "left_out": [],
+   "invented": [],
+   "lang": "en",
+   "degraded": null,
+   "seconds": 8.32
+  },
+  {
+   "id": "team",
+   "set": "new",
+   "voice": 2,
+   "cond": "tv_10",
+   "score": [
+    [
+     "The coach told us to stop shouting",
+     true
+    ],
+    [
+     "What if we lose tomorrow",
+     true
+    ],
+    [
+     "We have practised all year",
+     true
+    ]
+   ],
+   "script": "The coach told us to stop shouting.\n(Now nervous) What if we lose tomorrow?\n(Then, cheerfully) We have practiced all year.",
+   "heard": "The coach told us to stop shouting. Now nervous. What if we lose tomorrow? Then, cheerfully, we have practiced all year.",
+   "added": [],
+   "left_out": [],
+   "invented": [],
+   "lang": "en",
+   "degraded": null,
+   "seconds": 8.32
+  },
+  {
+   "id": "team",
+   "set": "new",
+   "voice": 2,
+   "cond": "tv_5",
+   "score": [
+    [
+     "The coach told us to stop shouting",
+     true
+    ],
+    [
+     "What if we lose tomorrow",
+     true
+    ],
+    [
+     "We have practised all year",
+     true
+    ]
+   ],
+   "script": "The coach told us to stop shouting.\n(Now nervous) What if we lose tomorrow?\n(Then, cheerfully) We have practiced all year.",
+   "heard": "The coach told us to stop shouting. Now nervous, what if we lose tomorrow? Then, cheerfully, we have practiced all year.",
+   "added": [],
+   "left_out": [],
+   "invented": [],
+   "lang": "en",
+   "degraded": null,
+   "seconds": 8.32
+  }
+ ]
+}
