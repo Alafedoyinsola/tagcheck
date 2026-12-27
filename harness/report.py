@@ -198,7 +198,8 @@ PAGE_JS = r"""
         (!fs.length && text.trim() ? `<span class="pill ok">Ready to send</span>` : "");
       $("out-check").innerHTML = !text.trim() ? `<p class=empty>Paste a script to check it.</p>` : fs.length ?
         fs.map(f => `<div class="finding ${f.level}"><b>${f.level}</b>${esc(f.message)}<div class=ev>${esc(f.evidence)}</div></div>`).join("") :
-        `<div class=clean>No problems found. Every tag is supported and nothing will be read aloud.</div>`;
+        `<div class=clean>No problems found. The tags are supported, so they will not be read out as words.</div>`;
+      if (text.trim() && $("hear")) $("out-check").innerHTML += `<p class=next>This box checks your text. It does not speak it. <a href="#hear">Hear what the tags sound like &darr;</a></p>`;
       const r = TagCheckLint.fix(text);
       const ch = r.changes.map(c => `<li><s>${esc(c.before)}</s> &rarr; ${c.after ? `<ins>${esc(c.after)}</ins>` : "<i>removed</i>"}</li>`).join("");
       $("out-fix").innerHTML = !text.trim() ? `<p class=empty>Paste a script to fix it.</p>` :
@@ -207,7 +208,7 @@ PAGE_JS = r"""
         r.remaining.map(f => `<div class="finding ${f.level}"><b>still</b>${esc(f.message)}</div>`).join("") +
         r.advice.map(t => `<div class="finding tip"><b>tip</b>${esc(t)}</div>`).join("") +
         `<button type=button class="btn small" id=copyfix>Copy ${r.requests.length} request${r.requests.length === 1 ? "" : "s"} as JSON</button> <span id=copied class=empty></span>`;
-      $("copyfix").onclick = () => navigator.clipboard.writeText(JSON.stringify(r.requests, null, 1))
+      if ($("copyfix")) $("copyfix").onclick = () => navigator.clipboard.writeText(JSON.stringify(r.requests, null, 1))
         .then(() => { $("copied").textContent = "Copied."; }, () => { $("copied").textContent = "Copy blocked by the browser."; });
       $("tab-fix").textContent = `Fixed: ${r.requests.length} request${r.requests.length === 1 ? "" : "s"}`;
     }
@@ -431,7 +432,7 @@ def write(res, run_dir, out_name="report.html", note="", demo=False):
     if rk:
         top = max(abs(a["voiced"]) for a in rk) or 1
         bars = "".join(
-            f"<div class=barrow><span class=rank>{i + 1}</span><code>{E(a['voice'])}</code>"
+            f"<div class=barrow><span class=rank>{i + 1}</span><code>{E(a['voice']).replace('_', '_<wbr>')}</code>"
             f"<span class=track><i style='width:{100 * abs(a['voiced']) / top:.0f}%'></i></span>"
             f"<span class=num><b>{a['met']}/{a['n']}</b> &middot; {a['loud']:+} dB</span></div>" for i, a in enumerate(rk))
         bars = (f"<section class=block id=voices><div class=kicker>Voices</div><h2>Which voices actually whisper?</h2>"

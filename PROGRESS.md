@@ -65,3 +65,4 @@
 - A person listened to the dubbed whispers on the demo page and still heard whispers, although our breathiness measure passed only 8 of 20. The page and README now say so.
 - **Dictate warnings:** Dictate can put part of a line in brackets, and those words would then never be spoken. TagCheck said nothing; now it warns. It also points out a name you gave that never turned up.
 - **Dictate with noise** (`harness/dictate_noise_eval.py`): the 8 unseen scripts again, with noise made by code. 42 of 51 lines right without noise, 35 and 36 with a fan, 39 and 38 with a TV in the next room. AI voices only; no real person or room is scored.
+- **Stranger test:** a friend used TagCheck alone on a phone, with nothing explained. They typed their own whisper line and got "Ready to send", but nothing said the box cannot play it. It now says so and links to the clips. The recording also showed two voice scores running off the phone screen; fixed.

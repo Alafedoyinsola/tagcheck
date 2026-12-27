@@ -128,6 +128,7 @@ textarea#script:focus { outline: 2px solid var(--accent); outline-offset: 1px; b
 .finding.error { border-left-color: var(--fails); } .finding.tip { border-left-color: var(--accent); }
 .finding b { text-transform: uppercase; font-size: 11.5px; letter-spacing: .06em; margin-right: 6px; }
 .finding .ev { color: var(--muted); font-size: 13px; margin-top: 3px; }
+.next { margin: 14px 0 0; color: var(--muted); font-size: 15px; }
 .clean { background: var(--ok-bg); color: var(--holds); border-radius: 10px; padding: 14px; font-weight: 650; }
 ol.reqs { list-style: none; counter-reset: r; padding: 0; margin: 0 0 12px; }
 ol.reqs li { counter-increment: r; display: grid; grid-template-columns: 28px 1fr; gap: 8px; align-items: start; margin-bottom: 8px; }
@@ -206,7 +207,8 @@ footer p { max-width: 80ch; }
   .products { grid-template-columns: repeat(2, 1fr); }
   .studio { grid-template-columns: 1fr; }
   .studio .pane + .pane { border-left: 0; border-top: 1px solid var(--line); }
-  .barrow { grid-template-columns: 22px 1fr 96px; }
+  .barrow { grid-template-columns: 22px minmax(0, 1fr) auto; }
+  .barrow code { overflow-wrap: anywhere; }
   .barrow .track { grid-column: 2 / 4; grid-row: 2; }
   .nav .wrap { flex-wrap: wrap; gap: 4px 16px; height: auto; padding-top: 10px; padding-bottom: 10px; }
   .nav nav { order: 3; width: 100%; padding: 4px 0; }
