@@ -40,6 +40,11 @@ SSML, a closing sound tag and an unknown sound tag were read out as words, and t
 
 The docs warn about this, and we can see it clearly. In one four-sentence request with a single `<whisper>`, the voiced share (the part of the audio that is voice rather than breath) jumped after the first sentence. Sent one sentence per request, it was lower in 6 of 8 sentences, so per-sentence requests help but do not guarantee a whisper. Like for like (the same 2 voices and languages, different lines), `<whisper>` passed in 6 of 6 one-sentence takes but 3 of 6 three-sentence takes, judged on their opening words (neha_en_latenight, simran_hi_latenight). Across all seven soft voices, 41 of 42 one-sentence takes passed.
 
+| Lang | One request, sentence 1 → 4 | One request per sentence |
+| --- | --- | --- |
+| en | 0.30 → 0.64 → 0.81 → 0.72 | 0.51 / 0.37 / 0.49 / 0.74 |
+| hi | 0.35 → 0.77 → 0.75 → 0.73 | 0.25 / 0.54 / 0.65 / 0.63 |
+
 - **one request** (en-IN, `neha_en_latenight`) · [clip](https://alafedoyinsola.github.io/tagcheck/audio/fade_en_one_request_t0_50d4b9c462de.mp3)
   - sent: `<whisper>Shh, listen carefully. The guard changes at midnight. When the light goes out, you walk to the gate. Do not run, and do not look back.`
   - heard: Shh. Listen carefully. The guard changes at midnight. When the light goes out, you walk to the gate. Do not run and do not look back.
@@ -60,7 +65,17 @@ Among the seven voices the docs call soft and whisper-like, the voiced share fel
 
 ## 5. Happy, angry and sad often sound no different from an untagged line (Medium)
 
-We compared tagged takes with several untagged takes of the same line, so normal take-to-take variation does not count as a change. Shout and whisper stood out every time. Angry, happy and sad often did not, although the docs list happy and angry among the most reliable tags. Ten one-sentence lines in English and Hindi, two voices each, four takes per voice:Our measures are loudness, pitch, pace and breathiness, so a listener may hear an emotion they miss.
+We compared tagged takes with several untagged takes of the same line, so normal take-to-take variation does not count as a change. Shout and whisper stood out every time. Angry, happy and sad often did not, although the docs list happy and angry among the most reliable tags. Ten one-sentence lines in English and Hindi, two voices each, four takes per voice:
+
+| Tag | Tagged takes that stand out | Untagged takes that do (false alarms) |
+| --- | --- | --- |
+| `<shout>` | 16 of 16 | 0 of 16 |
+| `<whisper>` | 16 of 16 | 2 of 16 |
+| `<angry>` | 7 of 16 | 1 of 16 |
+| `<happy>` | 4 of 16 | 0 of 16 |
+| `<sad>` | 1 of 16 | 0 of 16 |
+
+Our measures are loudness, pitch, pace and breathiness, so a listener may hear an emotion they miss.
 
 
 **Suggested fix:** Publish a success rate per tag and voice, measured against untagged takes. An intensity setting, or a seed so that a good take can be reproduced, would also help.

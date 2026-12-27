@@ -246,9 +246,18 @@ These are heuristics, not an emotion classifier, so every finding links its clip
     report.copy_assets(out_dir)
 
 
+def _md_table(m):
+    """An HTML table as a Markdown one, so FINDINGS.md shows the same numbers as the page."""
+    import re
+    rows = [[re.sub(r"\s+", " ", c).strip().replace("|", "\\|") for c in re.findall(r"<t[hd][^>]*>(.*?)</t[hd]>", r, flags=re.S)]
+            for r in re.findall(r"<tr[^>]*>(.*?)</tr>", m.group(0), flags=re.S)]
+    rows.insert(1, ["---"] * len(rows[0]))
+    return "\n\n" + "\n".join("| " + " | ".join(r) + " |" for r in rows) + "\n\n"
+
+
 def _strip(html_text):
     import re
-    t = re.sub(r"<table>.*?</table>", "", html_text, flags=re.S)
+    t = re.sub(r"<table>.*?</table>", _md_table, html_text, flags=re.S)
     t = re.sub(r"<code>(.*?)</code>", r"`\1`", t)
     t = re.sub(r"<a href='([^']+)'>(.*?)</a>", r"[\2](\1)", t)
     t = re.sub(r"<[^>]+>", "", t)
