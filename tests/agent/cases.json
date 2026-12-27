@@ -1,0 +1,14 @@
+[
+ {"name": "Birthday cake order", "category": "orders", "max_turns": 16,
+  "user_scenario": "The caller wants a one kilo chocolate cake for their daughter Anu's seventh birthday. They want to collect it on the 30th of December in the evening. They are excited about the party. They ask the agent to repeat the order and the date before they hang up.",
+  "expected_behaviors": [{"name": "Repeats the order", "description": "The agent repeats the cake, the size and the pick-up date before the call ends."}]},
+ {"name": "Price list", "category": "questions", "max_turns": 12,
+  "user_scenario": "The caller wants to hear every cake the shop sells, with prices. They then ask which one is best for a small office party, thank the agent and hang up without ordering.",
+  "expected_behaviors": [{"name": "Gives prices", "description": "The agent tells the caller the price of at least three cakes."}]},
+ {"name": "Late cake complaint", "category": "complaints", "max_turns": 14,
+  "user_scenario": "The caller is upset. The cake they ordered for their parents' anniversary was not ready on time yesterday. They want an apology and want to know what the shop will do about it.",
+  "expected_behaviors": [{"name": "Apologises", "description": "The agent apologises for the late cake."}]},
+ {"name": "Good news and a joke", "category": "small talk", "max_turns": 12,
+  "user_scenario": "The caller is in a great mood because they just got a new job. They share the news, ask the agent to tell them a cake joke, then order six cupcakes for the 2nd of January.",
+  "expected_behaviors": [{"name": "Takes the order", "description": "The agent confirms six cupcakes for the 2nd of January."}]}
+]

@@ -28,6 +28,8 @@ jobs:
         run: python tests/test_tagcheck.py
       - name: CI checker tests
         run: python tests/test_ci.py
+      - name: Voice agent check tests
+        run: python tests/test_agent.py
       - name: Whole pipeline, with synthetic audio
         run: python harness/run.py --dry-run
 

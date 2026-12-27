@@ -41,6 +41,7 @@ text with tags ──► Sarvam TTS (Bulbul) ──► audio
 | Dictate | Writes down a script you say out loud, with the directions in brackets |
 | Token Factory | Two open-weight models (GLM-5.3 Flash, DeepSeek V4.1 Flash) give a second opinion on the directions and vote with Sarvam 105B |
 | Content Studio (Dubbing API) | Dubs whispered and shouted lines into another language, so TagCheck can test whether the delivery survives |
+| Voice Agents (Tests API) | Plays simulated callers against your phone agent, so TagCheck can check every line it said |
 | Sarvam Translate | Writes the test lines for the 9 languages we can't write ourselves |
 
 **Indian languages (11):** English (en-IN), Hindi (hi-IN), Bengali (bn-IN), Gujarati (gu-IN), Kannada (kn-IN), Malayalam (ml-IN), Marathi (mr-IN), Odia (od-IN), Punjabi (pa-IN), Tamil (ta-IN) and Telugu (te-IN). Each one is spoken by the TTS model, neutral and with `<happy>`, and heard back by Saaras. The emotion, fade and date tests run in English and Hindi, and the fixer writes dates in English or Hindi month names.
@@ -181,6 +182,29 @@ On 12 lines and 40 dubbed takes (English to Hindi and Tamil, Hindi to English, t
 
 So the dub copies how loud a line is, but by our measure most whispers lose their breathiness. One person then played the dubbed whispers on the demo page and still heard whispers, so that measure looks too strict for dubs: trust your ears over it. We added the breathiness check after the first results looked too good; a second measure of voicing agreed with it. Prism was unsure about the words of 5 takes, and some of those may be Saaras mishearing the dub. This is a small test, so listen before you trust it. [Every take](docs/dub_eval.json); [listen](https://alafedoyinsola.github.io/tagcheck/demo.html#dub).
 
+### Check what your voice agent says
+
+```bash
+python harness/agent.py --calls docs/agent_calls.json --greeting "Hello, this is Meera's Bakes. How can I help you today?"   # our 16 calls, no key
+python harness/agent.py --version 1 --version 2 --greeting "..." --speak                                                    # your own agent
+```
+
+A voice agent writes its own lines, so nobody reads them before a caller hears them. Sarvam Voice Agents plays simulated callers against a saved version of your agent. TagCheck then checks every line the agent said for things a voice may read out, such as "(laughs)", "\*\*Total\*\*" or "30/12", and checks that each call opens with the greeting you wrote. It prints the cost first (Rs 2 a call) and keeps finished calls, so a rerun is free.
+
+We tried it on a practice cake shop agent: 4 situations, 2 calls each, two versions (after one trial call that is not counted). Version 2 had four extra lines of advice about writing for the ear.
+
+| | Version 1 | Version 2, with our advice |
+| --- | --- | --- |
+| Agent lines with a mark a voice may read out | 0 of 49 | 0 of 49 |
+| Calls that opened with the wrong greeting | **8 of 8** | **8 of 8** |
+| Calls that passed Sarvam's own test | 8 of 8 | 7 of 8 |
+
+- **Our advice made no measurable difference.** The agent already wrote clean lines without it.
+- **Every call opened with the wrong greeting**, "Hi, I am Shubh calling from Sarvam". We had changed the greeting but not refreshed its saved English translation, and the calls used that one. The editor shows a small warning; the automated tests still passed 15 of 16 calls. We found this by reading the calls, then added the greeting check.
+- **What it can't catch:** promises the agent makes up. In both version 1 complaint calls it offered a full refund that its instructions never mention. Read your calls too.
+
+This is one agent and 16 short calls, all in English. We don't know whether the platform cleans the text before we get it. [Every call](docs/agent_calls.json); the instructions are in `tests/agent/`.
+
 ### Start from a PDF or a photo
 
 ```bash
@@ -224,6 +248,7 @@ Open `runs/day1/report.html`. Clips and API answers are cached in `runs/<name>/c
 - `harness/direct.py`: Sarvam 105B picks the tags; `harness/direct_eval.py` and `tests/direct_scripts.json` score it
 - `harness/panel.py`: three models vote on the tags; `harness/director_eval.py` compares six models
 - `harness/dub.py`: does the delivery survive a dub; `harness/dub_eval.py` scores it
+- `harness/agent.py`: checks what a voice agent said in test calls; `tests/agent/` has the cases and instructions, `tests/test_agent.py` the tests
 - `harness/dictate.py`: script from a recording; `harness/dictate_eval.py`, `harness/dictate_noise_eval.py` and `tests/spoken_scripts.json` score it
 - `TRY.md`: a short guided tour
 - `VIDEO.md`: shot list for the demo video

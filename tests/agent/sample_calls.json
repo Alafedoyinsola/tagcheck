@@ -1,0 +1,10 @@
+[
+ {"name": "Made-up order", "take": 1, "judged": [], "transcript": [
+  {"role": "agent", "content": "(smiling warmly) Welcome to Meera's Bakes! How can I help?"},
+  {"role": "user", "content": "One chocolate cake (one kilo) for 30/12, please."},
+  {"role": "agent", "content": "Lovely! That is one chocolate cake (one kilo), ready on 30/12."},
+  {"role": "agent", "content": "Your total is **800 rupees**. See you then! 🎂"}]},
+ {"name": "Made-up question", "take": 1, "judged": [], "transcript": [
+  {"role": "user", "content": "Do you have eggless cakes?"},
+  {"role": "agent", "content": "Yes, all our cakes come without eggs if you ask a day before."}]}
+]

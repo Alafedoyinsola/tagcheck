@@ -66,3 +66,8 @@
 - **Dictate warnings:** Dictate can put part of a line in brackets, and those words would then never be spoken. TagCheck said nothing; now it warns. It also points out a name you gave that never turned up.
 - **Dictate with noise** (`harness/dictate_noise_eval.py`): the 8 unseen scripts again, with noise made by code. 42 of 51 lines right without noise, 35 and 36 with a fan, 39 and 38 with a TV in the next room. AI voices only; no real person or room is scored.
 - **Stranger test:** a friend used TagCheck alone on a phone, with nothing explained. They typed their own whisper line and got "Ready to send", but nothing said the box cannot play it. It now says so and links to the clips. The recording also showed two voice scores running off the phone screen; fixed.
+
+## Dec 28 (IST)
+- **Voice agent check** (`harness/agent.py`): Sarvam Voice Agents plays simulated callers against a practice cake shop agent, and TagCheck checks every line it said. 16 calls, two versions: 0 of 98 lines had a mark a voice may read out, so our extra advice in version 2 made no measurable difference.
+  - Reading the calls showed what we had missed: all 16 opened with an old greeting, because its saved English translation was never refreshed. TagCheck now checks the greeting too.
+  - In both version 1 complaint calls the agent offered a full refund nobody had allowed. TagCheck can't catch that; the README says so.
