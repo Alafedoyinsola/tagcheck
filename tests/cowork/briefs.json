@@ -1,0 +1,8 @@
+[
+ {"id": "secret", "brief": "Two friends hide a birthday cake from Meera. One whispers a warning, then laughs.", "cues": ["<whisper>", "[LAUGH]"]},
+ {"id": "match", "brief": "A cricket commentator shouts about the winning six, then is happy for the captain.", "cues": ["<shout>", "<happy>"]},
+ {"id": "reminder", "brief": "A clinic reminds a patient about an appointment on the third of January, in a calm voice. No emotion is needed.", "cues": []},
+ {"id": "lost", "brief": "A child has lost a puppy and is sad, sighs, and then is happy when it comes back.", "cues": ["<sad>", "[SIGH]", "<happy>"]},
+ {"id": "ghost", "brief": "A storyteller tells a ghost story: a whispered part that lasts three sentences, then a sudden shout.", "cues": ["<whisper>", "<shout>"]},
+ {"id": "sale", "brief": "A sweet shop's happy radio advert for a sale from the twenty-eighth of December to the second of January.", "cues": ["<happy>"]}
+]

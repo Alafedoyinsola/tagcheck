@@ -68,6 +68,9 @@
 - **Stranger test:** a friend used TagCheck alone on a phone, with nothing explained. They typed their own whisper line and got "Ready to send", but nothing said the box cannot play it. It now says so and links to the clips. The recording also showed two voice scores running off the phone screen; fixed.
 
 ## Dec 28 (IST)
+- **Automatic checks** (`action.yml`, `harness/ci.py`): one step in a GitHub repo checks every voice script on each push and marks the line that would go wrong. TagCheck's own tests now run on every push too, on Linux and Windows.
+- Fixed the findings report: `FINDINGS.md` had lost its tables, so two findings read as if the numbers were missing. They are back.
 - **Voice agent check** (`harness/agent.py`): Sarvam Voice Agents plays simulated callers against a practice cake shop agent, and TagCheck checks every line it said. 16 calls, two versions: 0 of 98 lines had a mark a voice may read out, so our extra advice in version 2 made no measurable difference.
   - Reading the calls showed what we had missed: all 16 opened with an old greeting, because its saved English translation was never refreshed. TagCheck now checks the greeting too.
   - In both version 1 complaint calls the agent offered a full refund nobody had allowed. TagCheck can't catch that; the README says so.
+- **Cowork skill** (`harness/cowork.py`): the checker's rules as a skill for Sarvam Cowork. Six briefs, two runs each way: 9 of 12 scripts ready with it, 5 of 12 without; 3 of 48 lines flagged against 12 of 58. Cowork did not choose the skill by itself, so it has to be named. Writing only, no audio.

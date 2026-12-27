@@ -42,6 +42,7 @@ text with tags ──► Sarvam TTS (Bulbul) ──► audio
 | Token Factory | Two open-weight models (GLM-5.3 Flash, DeepSeek V4.1 Flash) give a second opinion on the directions and vote with Sarvam 105B |
 | Content Studio (Dubbing API) | Dubs whispered and shouted lines into another language, so TagCheck can test whether the delivery survives |
 | Voice Agents (Tests API) | Plays simulated callers against your phone agent, so TagCheck can check every line it said |
+| Cowork | Runs TagCheck's rules as a skill, so scripts are written cleaner before TagCheck checks them |
 | Sarvam Translate | Writes the test lines for the 9 languages we can't write ourselves |
 
 **Indian languages (11):** English (en-IN), Hindi (hi-IN), Bengali (bn-IN), Gujarati (gu-IN), Kannada (kn-IN), Malayalam (ml-IN), Marathi (mr-IN), Odia (od-IN), Punjabi (pa-IN), Tamil (ta-IN) and Telugu (te-IN). Each one is spoken by the TTS model, neutral and with `<happy>`, and heard back by Saaras. The emotion, fade and date tests run in English and Hindi, and the fixer writes dates in English or Hindi month names.
@@ -205,6 +206,27 @@ We tried it on a practice cake shop agent: 4 situations, 2 calls each, two versi
 
 This is one agent and 16 short calls, all in English. We don't know whether the platform cleans the text before we get it. [Every call](docs/agent_calls.json); the instructions are in `tests/agent/`.
 
+### Give the rules to Sarvam Cowork
+
+```
+python harness/cowork.py check "cowork/replies/*.md"   # check the four saved replies, no key
+python harness/cowork.py skill                      # rebuild cowork/SKILL.md after a rule changes
+```
+
+The checker finds problems after a script is written. [`cowork/SKILL.md`](cowork/SKILL.md) is a skill for Sarvam Cowork that gives it the same rules, with the reasons, before it writes. It is built from the checker's own code, so the two can't drift apart. In Cowork, open Skills > New Skill > Upload, choose the file, then start a chat with `/tagcheck-voice-script`.
+
+We gave Cowork the same six short briefs four times. A script is ready when the checker flags nothing and every tag the brief needs is there.
+
+| | Scripts ready | Lines flagged |
+|---|---|---|
+| Without the skill, 2 runs | 5 of 12 | 12 of 58 |
+| With the skill, 2 runs | 9 of 12 | 3 of 48 |
+
+- Every flagged line had the same problem: more than one sentence under one emotion tag, which can fade after the first. Cowork used no wrong tags in any run, with or without the skill.
+- All three misses with the skill were short shouts, such as "Run! Run out of the house now!"
+- Cowork did not pick the skill by itself the one time we left it to choose, so start the chat with its name. That run is counted as "without".
+- This is a small test of the writing only. We did not turn these scripts into audio.
+
 ### Start from a PDF or a photo
 
 ```bash
@@ -249,6 +271,7 @@ Open `runs/day1/report.html`. Clips and API answers are cached in `runs/<name>/c
 - `harness/panel.py`: three models vote on the tags; `harness/director_eval.py` compares six models
 - `harness/dub.py`: does the delivery survive a dub; `harness/dub_eval.py` scores it
 - `harness/agent.py`: checks what a voice agent said in test calls; `tests/agent/` has the cases and instructions, `tests/test_agent.py` the tests
+- `harness/cowork.py`: builds the Cowork skill and checks what Cowork writes; `cowork/` has the skill and the four replies, `tests/cowork/` the briefs, `tests/test_cowork.py` the tests
 - `harness/dictate.py`: script from a recording; `harness/dictate_eval.py`, `harness/dictate_noise_eval.py` and `tests/spoken_scripts.json` score it
 - `TRY.md`: a short guided tour
 - `VIDEO.md`: shot list for the demo video
