@@ -1,0 +1,17 @@
+name: TagCheck voice scripts
+description: Flags lines that Sarvam's latest TTS model would read aloud or get wrong. No API key.
+inputs:
+  files:
+    description: Script files or patterns, separated by spaces. One line is one TTS request.
+    required: true
+runs:
+  using: composite
+  steps:
+    - shell: bash
+      env:
+        TAGCHECK_FILES: ${{ inputs.files }}
+        PYTHONIOENCODING: utf-8
+      run: |
+        set -f  # ci.py expands the patterns
+        py="$(command -v python3 || command -v python)"
+        "$py" "$GITHUB_ACTION_PATH/harness/ci.py" $TAGCHECK_FILES

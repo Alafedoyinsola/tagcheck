@@ -1,5 +1,7 @@
 # TagCheck
 
+[![tests](https://github.com/Alafedoyinsola/tagcheck/actions/workflows/tests.yml/badge.svg)](https://github.com/Alafedoyinsola/tagcheck/actions/workflows/tests.yml)
+
 **Do the docs' promises about Sarvam's latest TTS model hold up? TagCheck tests each one, in 11 languages, and shows you the evidence.**
 
 Built for the Sarvam AI Year-End Hackathon, Beta Testers track.
@@ -82,6 +84,14 @@ The findings become a checker. It flags unknown or closed tags, SSML, stage dire
 ```bash
 python harness/lint.py "<whisper> Shh. Don't wake the baby. We leave on 3/11 [LAUGH][/LAUGH]"
 python harness/lint.py -f script.txt --json   # exit code 1 on errors, for CI
+```
+
+**In your own repo**, one step checks every script on each push and marks the exact line that would go wrong. One line in a file is one request; no key and no packages needed. Copy [`examples/check-scripts.yml`](examples/check-scripts.yml):
+
+```yaml
+- uses: Alafedoyinsola/tagcheck@main
+  with:
+    files: scripts/*.txt
 ```
 
 ### Fix it, then prove the fix
@@ -218,7 +228,8 @@ Open `runs/day1/report.html`. Clips and API answers are cached in `runs/<name>/c
 - `TRY.md`: a short guided tour
 - `VIDEO.md`: shot list for the demo video
 - `harness/findings.py`: the beta findings page and `FINDINGS.md`, generated from the results
-- `tests/test_tagcheck.py`: offline tests for scoring and the checker
+- `harness/ci.py`, `action.yml`: the checker as a GitHub Action; `examples/` has a good script, a bad one and a workflow to copy
+- `tests/test_tagcheck.py`, `tests/test_ci.py`: offline tests, run on every push on Linux and Windows (`.github/workflows/tests.yml`)
 - `PROGRESS.md`: daily build log
 
 ## Licence

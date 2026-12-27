@@ -1,0 +1,14 @@
+# Copy to .github/workflows/check-scripts.yml in your own repo.
+# One line in a script file is one TTS request.
+name: check voice scripts
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  tagcheck:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: Alafedoyinsola/tagcheck@main
+        with:
+          files: scripts/*.txt

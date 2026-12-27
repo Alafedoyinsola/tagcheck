@@ -1,0 +1,48 @@
+name: tests
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  tests:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+        python: ["3.11", "3.13"]
+    runs-on: ${{ matrix.os }}
+    env:
+      PYTHONIOENCODING: utf-8
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: ${{ matrix.python }}
+          cache: pip
+      - run: python -m pip install -r requirements.txt
+      - name: Offline tests
+        run: python tests/test_tagcheck.py
+      - name: CI checker tests
+        run: python tests/test_ci.py
+      - name: Whole pipeline, with synthetic audio
+        run: python harness/run.py --dry-run
+
+  action:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: A good script passes
+        uses: ./
+        with:
+          files: examples/good.txt
+      - name: A bad script is stopped
+        shell: bash
+        # Plain text output, so the expected errors don't mark the run.
+        run: |
+          if env -u GITHUB_ACTIONS python3 harness/ci.py examples/bad.txt; then
+            echo "bad.txt should have failed"; exit 1
+          fi
