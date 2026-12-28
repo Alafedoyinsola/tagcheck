@@ -340,13 +340,20 @@ def test_findings_markdown_stays_clean(tmp=ROOT / "runs" / "_test_findings.md"):
 
 def test_home_page_numbers_match_the_results():
     rows = home.products(409, 0, 93)
-    assert len(rows) == 9
+    assert len(rows) == 11
     said = {n: r for n, _, r, _ in rows}
     d = json.loads((ROOT / "docs/direct_eval.json").read_text(encoding="utf-8"))["summary"]["held_out"]
+    assert said["Voice Agents"].startswith("16 of 16 ") and said["Cowork"].startswith("9 of 12 scripts ready, 5 ")
     assert said["Sarvam 105B"].startswith(f"{d['cues_hit']} of {d['cues']} ")
     pages = {"": (ROOT / "docs/index.html").read_text(encoding="utf-8"), "demo.html": (ROOT / "docs/demo.html").read_text(encoding="utf-8")}
+    readme = (ROOT / "README.md").read_text(encoding="utf-8")
+    slugs = {h[4:].strip().lower().replace(" ", "-") for h in readme.splitlines() if h.startswith("### ")}
+    assert home.products_html(rows) in pages[""], "docs/index.html has old product cards"
     for _, _, _, link in rows:
         page, anchor = link.split("#")
+        if page == home.README:
+            assert anchor in slugs, link
+            continue
         assert f"id={anchor}" in pages[page], link
     assert home.mark("We won, Whispering, <b>") == "We won, <mark>Whispering</mark>, &lt;b&gt;"
 

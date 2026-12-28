@@ -5,15 +5,22 @@ Every number comes from the result files in docs/, so the page cannot drift from
 import html
 import io
 import json
+import sys
 from pathlib import Path
 
 import numpy as np
 import soundfile as sf
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import agent  # noqa: E402
+import cowork  # noqa: E402
+
 E = html.escape
 ROOT = Path(__file__).resolve().parent.parent
 SITE = "https://alafedoyinsola.github.io/tagcheck/"
 VIDEO = "https://youtu.be/YgT6_usXYkA"
+README = "https://github.com/Alafedoyinsola/tagcheck"
+GREETING = "Hello, this is Meera's Bakes. How can I help you today?"  # what the practice agent was told to say
 BEFORE, AFTER = "try-demo-before", "try-demo-after-soft"
 MISREAD = ("whispering", "three by eleven", "chuckle by")  # words nobody wrote to be spoken
 GAP_S = 0.45
@@ -82,15 +89,27 @@ def _load(name):
     return json.loads(p.read_text(encoding="utf-8")) if p.exists() else None
 
 
+def cowork_ready(kind):
+    """(scripts ready, scripts) over the saved Cowork replies of one kind."""
+    briefs = json.loads(cowork.BRIEFS.read_text(encoding="utf-8"))
+    done = [cowork.check(p.read_text(encoding="utf-8-sig"), briefs) for p in sorted((ROOT / "cowork" / "replies").glob(f"*-{kind}.md"))]
+    return sum(r["ready"] for r in done), sum(r["scripts"] for r in done)
+
+
 def products(n_clips, leaked, tagged):
     """(product, what it does here, one result, link) for each Sarvam product the code uses."""
     direct, panel, said, dub, read = (_load(f"{n}_eval.json") for n in ("direct", "director", "dictate", "dub", "read"))
-    if not all((direct, panel, said, dub, read)):
+    calls = _load("agent_calls.json")
+    if not all((direct, panel, said, dub, read, calls)):
         return []
     d, s = direct["summary"]["held_out"], said["summary"]["held_out"]
     made = [r for r in read if r["page"] != "handwritten.jpg"]
     exact = sum(r["cer"] == 0 and r["same_lines"] for r in made)
     whispers, quieter = dub["summary"]["emotion"]["whisper"]["takes"], dub["summary"]["emotion"]["whisper"]["kept"]
+    calls = [c for version in calls.values() for c in version]
+    greeted = agent.check_calls(calls, GREETING)["by_rule"].get("greeting", 0)
+    ready, scripts = cowork_ready("with-skill")
+    ready_alone, _ = cowork_ready("without-skill")
     return [
         ("Latest TTS model", "Speaks every line, with and without its tag", f"{n_clips} clips to play", "#clips"),
         ("Saaras", "Listens back and times every word", "hears each clip we test", "#findings"),
@@ -100,6 +119,10 @@ def products(n_clips, leaked, tagged):
         ("Dictate", "Writes down a script you say out loud", f"{s['right']} of {s['lines']} lines right on new scripts", "demo.html#spoken"),
         ("Document AI", "Reads a script from a photo or PDF", f"{exact} of {len(made)} test pages exact", "demo.html#handwriting"),
         ("Content Studio", "Dubs a line, so we can test the delivery", f"{quieter} of {whispers} whispers stayed quieter", "demo.html#dub"),
+        ("Voice Agents", "Plays test callers for a voice agent",
+         f"{greeted} of {len(calls)} had the wrong greeting", f"{README}#check-what-your-voice-agent-says"),
+        ("Cowork", "Writes scripts with our rules as a skill",
+         f"{ready} of {scripts} scripts ready, {ready_alone} without it", f"{README}#give-the-rules-to-sarvam-cowork"),
         ("Sarvam Translate", "Writes our test lines", "9 of the 11 languages", "#clips"),
     ]
 
@@ -108,5 +131,5 @@ def products_html(rows):
     if not rows:
         return ""
     cards = "".join(f"<a class='card product' href='{h}'><b>{E(n)}</b><span>{E(what)}</span><em>{E(res)} &rarr;</em></a>" for n, what, res, h in rows)
-    return (f"<section class=block id=sarvam><div class=kicker>Built on Sarvam</div><h2>{len(rows)} Sarvam products, one round trip</h2>"
-            f"<p class=intro>Each one has a job, and each job has a result you can check.</p><div class=products>{cards}</div></section>")
+    return (f"<section class=block id=sarvam><div class=kicker>Built on Sarvam</div><h2>{len(rows)} Sarvam products, one job each</h2>"
+            f"<p class=intro>Each job has a result you can check.</p><div class=products>{cards}</div></section>")
